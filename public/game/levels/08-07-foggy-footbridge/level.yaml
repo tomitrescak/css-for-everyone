@@ -1,0 +1,27 @@
+schemaVersion: 1
+levelId: 08-07-foggy-footbridge
+kind: runner
+learningObjectives:
+  - Add a solid top border to the broken bridge to support the runner.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 20
+  htmlBudget: 46
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .bridge
+  allowedProperties:
+    - "border-top: 3px solid #251d4b"

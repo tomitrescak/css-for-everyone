@@ -1,0 +1,118 @@
+schemaVersion: 1
+levelId: 09-13-quiz-grid-tracks-check
+kind: quiz
+learningObjectives:
+  - Identify the direct children placed in grid column tracks.
+  - Predict item positions and remaining space when fixed track or item widths change.
+quiz:
+  instructions: Choose one answer for each question. Start each question from the original example. Check your answer for feedback.
+  example:
+    title: Library event cards
+    description: Three fixed-width cards advertise library events. The pale background shows the grid area.
+    html: |
+      <div class="events">
+        <div class="card"><span>Art</span></div>
+        <div class="card music"><span>Music</span></div>
+        <div class="card"><span>Film</span></div>
+      </div>
+    css: |
+      .events {
+        display: grid;
+        grid-template-columns: 60px 120px 60px;
+        background: #e4e9ec;
+      }
+      .card {
+        box-sizing: border-box;
+        width: 60px;
+        min-height: 40px;
+        padding: 4px;
+        border: 2px solid #31516a;
+        background: #d6eef5;
+        color: #172f40;
+        font-size: 14px;
+      }
+  questions:
+    - prompt: In the original HTML, which elements are the direct children of `.events` and therefore its grid items?
+      choices:
+        - The three `.card` divs.
+        - The three `span` elements inside the cards.
+        - The `.events` div and the three spans.
+      answer: 0
+      explanation: The three card divs are directly inside `.events`, so they are its grid items. The spans are inside the cards, not direct children of `.events`.
+    - prompt: In the original example, what are the three column track widths from left to right?
+      choices:
+        - 60px, 60px, 60px.
+        - 60px, 120px, 60px.
+        - 120px, 60px, 120px.
+      answer: 1
+      explanation: The three values of `grid-template-columns` set the track widths in order. Each card itself is 60px wide, including its padding and border.
+    - prompt: Change only the middle track from 120px to 60px. Compared with the original, what happens to the Film card?
+      choices:
+        - It moves 60px left and remains 60px wide.
+        - It stays in place and becomes 60px wider.
+        - It moves 60px right and remains 60px wide.
+      answer: 0
+      explanation: The second track becomes 60px narrower. Film still starts at the third track's left edge, so it moves left by 60px. Its own fixed width stays 60px.
+      explanationExample:
+        css: |
+          .events {
+            display: grid;
+            grid-template-columns: 60px 60px 60px;
+            background: #e4e9ec;
+          }
+          .card {
+            box-sizing: border-box;
+            width: 60px;
+            min-height: 40px;
+            padding: 4px;
+            border: 2px solid #31516a;
+            background: #d6eef5;
+            color: #172f40;
+            font-size: 14px;
+          }
+    - prompt: Swap the Art and Music card divs in the HTML, leaving Film last and all CSS unchanged. Which track does Art occupy?
+      choices:
+        - The first, 60px track.
+        - The second, 120px track.
+        - The third, 60px track.
+      answer: 1
+      explanation: Art is now the second direct child, so it starts in the second track, which is 120px wide. The card stays 60px wide; the track widths themselves do not change.
+      explanationExample:
+        html: |
+          <div class="events">
+            <div class="card music"><span>Music</span></div>
+            <div class="card"><span>Art</span></div>
+            <div class="card"><span>Film</span></div>
+          </div>
+    - prompt: "Add `.music { width: 90px; }` after the existing rules, changing only the Music card's width. How much of the 120px middle track remains after Music, and does Film move?"
+      choices:
+        - 30px remains; Film stays at the start of the third track.
+        - 60px remains; Film moves 30px right.
+        - No space remains; Film moves 30px left.
+      answer: 0
+      explanation: Music's border-box width becomes 90px, leaving 120 − 90 = 30px in its track. Film still starts at the third track's left edge because the track widths did not change.
+      explanationExample:
+        css: |
+          .events {
+            display: grid;
+            grid-template-columns: 60px 120px 60px;
+            background: #e4e9ec;
+          }
+          .card {
+            box-sizing: border-box;
+            width: 60px;
+            min-height: 40px;
+            padding: 4px;
+            border: 2px solid #31516a;
+            background: #d6eef5;
+            color: #172f40;
+            font-size: 14px;
+          }
+          .music { width: 90px; }
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 90
+  htmlBudget: 0
+  cssBudget: 0

@@ -1,0 +1,29 @@
+schemaVersion: 1
+levelId: 08-01-sprite-station
+kind: runner
+learningObjectives:
+  - Match a teleport start's computed background color to the intended destination.
+  - Restore a crossing with a nonzero solid top border.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 25
+  htmlBudget: 120
+  cssBudget: 6
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  allowedSelectors:
+    - ".block.teleport.launch"
+    - ".crossing"
+  allowedProperties:
+    - background-color
+    - border-top
+  forbiddenSelectors: []
+  forbiddenProperties: []

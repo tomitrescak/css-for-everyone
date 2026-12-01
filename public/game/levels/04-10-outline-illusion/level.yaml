@@ -1,0 +1,32 @@
+schemaVersion: 1
+levelId: 04-10-outline-illusion
+kind: runner
+learningObjectives:
+  - Apply a nonzero solid top border to support the bridge.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 20
+  htmlBudget: 76
+  cssBudget: 4
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .bridge
+    - "#bridge"
+  allowedProperties:
+    - "border-top: 0 solid #251d4b"
+    - "border-top: 3px solid #251d4b"
+    - "border: 3px solid #251d4b"
+    - "outline: 4px solid #ffdc61"
+    - "outline: 8px solid #ffdc61"

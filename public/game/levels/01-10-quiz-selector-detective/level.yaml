@@ -1,0 +1,135 @@
+schemaVersion: 1
+levelId: 01-10-quiz-selector-detective
+learningObjectives:
+  - Predict odd and even body row matches from one-based sibling positions.
+  - Compare exact and space-separated word attribute matches.
+  - Choose before and after decorations with quoted content.
+  - Keep essential information in HTML instead of generated content alone.
+kind: quiz
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original schedule. Check for feedback; after finishing, use Start over to retry. Revisit Festival Schedule Selectors or Attribute Route if needed.
+  example:
+    title: Festival schedule
+    description: This is the completed schedule from Festival Schedule Selectors. Use its HTML and CSS for every question.
+    html: |
+      <main class="level">
+        <h1>Festival Schedule</h1>
+        <table class="schedule">
+          <caption>Campus Arts events</caption>
+          <thead>
+            <tr><th scope="col">Time</th><th scope="col">Event</th></tr>
+          </thead>
+          <tbody>
+            <tr data-audience="family"><td>10:00</td><td>Paper theatre</td></tr>
+            <tr data-audience="adult"><td>11:00</td><td>Print studio</td></tr>
+            <tr data-audience="family evening"><td>12:00</td><td>Lantern making</td></tr>
+            <tr data-audience="family"><td>13:00</td><td>Garden music</td></tr>
+          </tbody>
+        </table>
+      </main>
+    css: |
+      .level {
+        padding: 16px;
+        color: #24213b;
+      }
+      h1 {
+        font-size: 24px;
+        margin: 0 0 16px;
+      }
+      table { width: 100%; font-size: 16px; }
+      caption { text-align: left; }
+      thead { background-color: #a08fc7; }
+      tbody > tr:nth-child(odd) { background-color: #ede5fa; }
+      tbody > tr:nth-child(even) { background-color: #e0f3ef; }
+      tbody > tr[data-audience="family"] {
+        color: #64236e;
+        font-weight: bold;
+      }
+      h1::before { content: "★ "; }
+      h1::after { content: " ✦"; }
+  questions:
+    - prompt: In the original HTML, which rows are the four siblings inside `tbody`?
+      choices:
+        - Paper theatre, Print studio, Lantern making, and Garden music.
+        - The header, Paper theatre, Print studio, and Lantern making.
+        - Only Paper theatre and Garden music.
+      answer: 0
+      explanation: The four event rows share the `tbody` parent. The header row is in `thead`, and all four event rows are siblings regardless of audience. Revisit Rows count within their parent in Festival Schedule Selectors.
+    - prompt: "Starting from the original, swap `odd` and `even` in the two body stripe selectors, leaving their colors unchanged. Which event rows now have the lavender `#ede5fa` background?"
+      choices:
+        - Paper theatre and Lantern making.
+        - Print studio and Garden music.
+        - The header and Print studio.
+      answer: 1
+      explanation: The lavender rule now uses `even`, so it matches body siblings 2 and 4, Print studio and Garden music. Counting starts at 1; the header is in `thead`, not `tbody`. The original odd rows, Paper theatre and Lantern making, now have the other color. Revisit Rows count within their parent in Festival Schedule Selectors.
+      explanationExample:
+        css: |
+          .level { padding: 16px; color: #24213b; }
+          h1 { font-size: 24px; margin: 0 0 16px; }
+          table { width: 100%; font-size: 16px; }
+          caption { text-align: left; }
+          thead { background-color: #a08fc7; }
+          tbody > tr:nth-child(even) { background-color: #ede5fa; }
+          tbody > tr:nth-child(odd) { background-color: #e0f3ef; }
+          tbody > tr[data-audience="family"] { color: #64236e; font-weight: bold; }
+          h1::before { content: "★ "; }
+          h1::after { content: " ✦"; }
+    - prompt: "Starting from the original, replace `tbody > tr[data-audience=\"family\"]` with `tbody > tr[data-audience~=\"family\"]`, leaving the declarations unchanged. Which event rows get the purple bold emphasis?"
+      choices:
+        - Paper theatre and Garden music only.
+        - Paper theatre, Lantern making, and Garden music.
+        - All four event rows.
+      answer: 1
+      explanation: "`~=` matches `family` as a space-separated word, including in `family evening`, so Lantern making joins the two exact-family rows. Print studio has `adult`, so it does not match. The original `=` rule matches only the whole value `family`. Revisit Exact value is not a word in Attribute Route."
+      explanationExample:
+        css: |
+          .level { padding: 16px; color: #24213b; }
+          h1 { font-size: 24px; margin: 0 0 16px; }
+          table { width: 100%; font-size: 16px; }
+          caption { text-align: left; }
+          thead { background-color: #a08fc7; }
+          tbody > tr:nth-child(odd) { background-color: #ede5fa; }
+          tbody > tr:nth-child(even) { background-color: #e0f3ef; }
+          tbody > tr[data-audience~="family"] { color: #64236e; font-weight: bold; }
+          h1::before { content: "★ "; }
+          h1::after { content: " ✦"; }
+    - prompt: "A designer claims: 'Important ticket information belongs only in generated content.' Starting from the original, the schedule must say Tickets required in HTML and show a decorative `!` after the heading instead of the sparkle, keeping the star before it. Which change meets both requirements?"
+      choices:
+        - "Add `<p>Tickets required</p>` after the heading and change the `h1::after` declaration to `content: \" !\";`."
+        - "Add `<p>Tickets required</p>` after the heading and change `h1::before` to `content: \" !\";`."
+        - "Leave HTML unchanged and change `h1::after` to `content: \" Tickets required !\";`."
+      answer: 0
+      explanation: The paragraph keeps the important ticket message in HTML; generated text may not be read reliably by assistive technology. `::after` places the quoted decoration after the heading while `::before` keeps the star at the start. Changing `::before` replaces the star instead, and generated-only ticket text does not satisfy the HTML requirement. Revisit Add something after in Festival Schedule Selectors.
+      explanationExample:
+        html: |
+          <main class="level">
+            <h1>Festival Schedule</h1>
+            <p>Tickets required</p>
+            <table class="schedule">
+              <caption>Campus Arts events</caption>
+              <thead>
+                <tr><th scope="col">Time</th><th scope="col">Event</th></tr>
+              </thead>
+              <tbody>
+                <tr data-audience="family"><td>10:00</td><td>Paper theatre</td></tr>
+                <tr data-audience="adult"><td>11:00</td><td>Print studio</td></tr>
+                <tr data-audience="family evening"><td>12:00</td><td>Lantern making</td></tr>
+                <tr data-audience="family"><td>13:00</td><td>Garden music</td></tr>
+              </tbody>
+            </table>
+          </main>
+        css: |
+          .level { padding: 16px; color: #24213b; }
+          h1 { font-size: 24px; margin: 0 0 16px; }
+          table { width: 100%; font-size: 16px; }
+          caption { text-align: left; }
+          thead { background-color: #a08fc7; }
+          tbody > tr:nth-child(odd) { background-color: #ede5fa; }
+          tbody > tr:nth-child(even) { background-color: #e0f3ef; }
+          tbody > tr[data-audience="family"] { color: #64236e; font-weight: bold; }
+          h1::before { content: "★ "; }
+          h1::after { content: " !"; }
+scoring:
+  parSeconds: 180
+  htmlBudget: 0
+  cssBudget: 0

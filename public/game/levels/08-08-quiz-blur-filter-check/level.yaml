@@ -1,0 +1,89 @@
+schemaVersion: 1
+levelId: 08-08-quiz-blur-filter-check
+kind: quiz
+learningObjectives:
+  - Predict how a nonnegative blur radius changes an element's rendered appearance.
+  - Distinguish blur's visible effect from changes to the image file, layout size, and runner collision.
+quiz:
+  instructions: Choose one answer for each question. Start each question from the original example. Check your answer to see the feedback.
+  example:
+    title: Library walk photographs
+    description: A library page shows two copies of a landscape photograph, each with a separate caption.
+    html: |
+      <main>
+        <h1>Library walks</h1>
+        <figure>
+          <img class="soft-photo" src="/tiles/bg-3.png" alt="Landscape">
+          <figcaption>Walk preview</figcaption>
+        </figure>
+        <figure>
+          <img class="clear-photo" src="/tiles/bg-3.png" alt="Landscape">
+          <figcaption>Walk photograph</figcaption>
+        </figure>
+      </main>
+    css: |
+      main { padding: 16px; }
+      figure { margin: 0 0 16px; }
+      img { width: 180px; height: 100px; object-fit: cover; }
+      .soft-photo { filter: blur(4px); }
+  questions:
+    - prompt: In the original example, which photograph is softened by the `blur(4px)` rule?
+      choices:
+        - Only Walk preview.
+        - Only Walk photograph.
+        - Both photographs.
+      answer: 0
+      explanation: Only Walk preview has the `soft-photo` class. The `.soft-photo` rule blurs that image; the other image and the separate captions do not match it.
+    - prompt: "For the original `.soft-photo` rule, which of these is a valid blur radius?"
+      choices:
+        - "`-4px`"
+        - "`4%`"
+        - "`0px`"
+      answer: 2
+      explanation: A blur radius must be a nonnegative length. `0px` is valid and produces no blur; negative lengths and percentages are invalid.
+    - prompt: "Change only `.soft-photo` from `blur(4px)` to `blur(8px)`. How do the two photographs look compared with the original example?"
+      choices:
+        - Walk preview is softer; Walk photograph stays unchanged.
+        - Both photographs become softer.
+        - Walk preview becomes sharper; Walk photograph stays unchanged.
+      answer: 0
+      explanation: The larger nonnegative radius, `8px`, makes Walk preview more blurred than `4px`. Walk photograph does not match `.soft-photo` and stays unchanged.
+      explanationExample:
+        css: |
+          main { padding: 16px; }
+          figure { margin: 0 0 16px; }
+          img { width: 180px; height: 100px; object-fit: cover; }
+          .soft-photo { filter: blur(8px); }
+    - prompt: "Change only `.soft-photo` from `blur(4px)` to `blur(0)`. What happens to Walk preview? If the same blur-only change were made to the decorative image in Foggy Footbridge, would it alone change runner collision?"
+      choices:
+        - The photo is unblurred; its source file and layout size stay unchanged. The game collision stays unchanged.
+        - The photo is unblurred and its layout box shrinks; the game collision changes.
+        - The photo's source file is edited to remove blur; its layout size and the game collision stay unchanged.
+      answer: 0
+      explanation: "`blur(0)` has no visible blur. The filter changes rendering, not the source image file or the image's layout size. In Foggy Footbridge, changing the decorative image's blur alone does not change runner physics or collision."
+      explanationExample:
+        css: |
+          main { padding: 16px; }
+          figure { margin: 0 0 16px; }
+          img { width: 180px; height: 100px; object-fit: cover; }
+          .soft-photo { filter: blur(0); }
+    - prompt: "Keep Walk preview blurred, but make it less soft than the original `blur(4px)`, without changing Walk photograph. Which replacement declaration should you use in `.soft-photo`?"
+      choices:
+        - "`filter: blur(8px);`"
+        - "`filter: blur(-2px);`"
+        - "`filter: blur(2px);`"
+      answer: 2
+      explanation: "`2px` is a valid positive radius smaller than `4px`, so Walk preview remains blurred but is less soft. `8px` blurs it more, and a negative blur length is invalid. The other photograph does not match `.soft-photo`."
+      explanationExample:
+        css: |
+          main { padding: 16px; }
+          figure { margin: 0 0 16px; }
+          img { width: 180px; height: 100px; object-fit: cover; }
+          .soft-photo { filter: blur(2px); }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 0
+  cssBudget: 0

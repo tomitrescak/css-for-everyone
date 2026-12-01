@@ -1,0 +1,42 @@
+schemaVersion: 1
+levelId: 04-11-builder-festival-rounded-cards
+kind: builder
+learningObjectives:
+  - Apply shared border radii to event cards and action buttons.
+  - Predict which corners receive the values in a four-value border-radius declaration.
+  - Explain that rounded painting does not change the layout box.
+builder:
+  instructions: >-
+    Give both cards a 12px radius and both buttons a 6px radius. Compare
+    both viewport references and check keyboard focus separately.
+  viewports:
+    - width: 360
+      height: 500
+    - width: 640
+      height: 500
+  references:
+    - width: 360
+      height: 500
+      image: /game/levels/04-11-builder-festival-rounded-cards/references/360x500-reference.png
+      mask: /game/levels/04-11-builder-festival-rounded-cards/references/360x500-mask.png
+    - width: 640
+      height: 500
+      image: /game/levels/04-11-builder-festival-rounded-cards/references/640x500-reference.png
+      mask: /game/levels/04-11-builder-festival-rounded-cards/references/640x500-mask.png
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 240
+  htmlBudget: 60
+  cssBudget: 6
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .card
+    - .action
+  allowedProperties:
+    - border-radius

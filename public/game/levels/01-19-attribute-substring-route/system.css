@@ -1,0 +1,16 @@
+/* Keep the supporting ground in place when a spike is hidden. */
+.trap {
+  flex: none;
+  width: 120px;
+}
+
+.trap > .block {
+  --block-width: 120px;
+}
+
+/* Preserve the gap if the middle ground itself is hidden. */
+.decoy-slot {
+  flex: none;
+  width: 220px;
+  height: 20px;
+}

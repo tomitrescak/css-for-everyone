@@ -1,0 +1,15 @@
+.bridge {
+  border-top: 0px none #251d4b;
+}
+
+.fog {
+  position: absolute;
+  left: 110px;
+  top: 276px;
+  width: 330px;
+  height: 24px;
+  object-fit: cover;
+  filter: blur(4px);
+  pointer-events: none;
+  z-index: 2;
+}

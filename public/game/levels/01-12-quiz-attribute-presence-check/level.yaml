@@ -1,0 +1,174 @@
+schemaVersion: 1
+levelId: 01-12-quiz-attribute-presence-check
+kind: quiz
+learningObjectives:
+  - Predict which elements match an attribute-presence selector.
+  - Distinguish an empty attribute value from an absent attribute and an exact nonempty value.
+quiz:
+  instructions: The first two questions warm up with the original example. For each of the last three, apply the stated change independently to the original. Choose one answer, then check for feedback.
+  example:
+    title: Festival notice labels
+    description: Each question starts from this original HTML and CSS unless it describes a change. The notices use a `data-note` attribute to mark organizer notes.
+    html: |
+      <main class="notices">
+        <h1>Festival notices</h1>
+        <article class="notice" data-note="">Workshop</article>
+        <article class="notice" data-note="staff">Recital</article>
+        <article class="notice" data-note="access">Exhibition</article>
+        <article class="notice">Opening ceremony</article>
+      </main>
+    css: |
+      body {
+        margin: 0;
+        padding: 1rem;
+        background: #f3f5f7;
+        font: 16px/1.5 Arial, sans-serif;
+        color: #263238;
+      }
+      .notices {
+        max-width: 32rem;
+        margin: 0 auto;
+        padding: 1rem;
+        background: white;
+      }
+      h1 {
+        margin: 0 0 1rem;
+        font-size: 1.4rem;
+      }
+      .notice {
+        margin: 0.5rem 0;
+        padding: 0.65rem 0.8rem;
+        background: #edf2f4;
+      }
+      [data-note] {
+        border-left: 5px solid #6b4c9a;
+      }
+      [data-note="staff"] {
+        color: #542679;
+        font-weight: bold;
+      }
+  questions:
+    - prompt: In the original example, which notices receive the purple left border from `[data-note]`?
+      choices:
+        - Workshop, Recital, and Exhibition.
+        - Recital and Exhibition only.
+        - All four notices.
+      answer: 0
+      explanation: >-
+        `[data-note]` matches notices that have the `data-note`
+        attribute, whatever its value. Workshop's value is empty but the
+        attribute is present; Opening ceremony has no such attribute.
+    - prompt: In the original example, which notice gets purple, bold text from `[data-note="staff"]`?
+      choices:
+        - Workshop, because its `data-note` value is empty.
+        - Recital only, because its complete value is `staff`.
+        - Recital and Exhibition, because both have a nonempty value.
+      answer: 1
+      explanation: The `=` selector requires the complete value to be `staff`. Recital has that exact value; an empty value and the different value `access` do not match.
+    - prompt: >-
+        Apply this change to the original example: replace `[data-note]`
+        with `[data-note=""]` in the border rule. Which notice now gets
+        the purple left border?
+      choices:
+        - Workshop only.
+        - Workshop, Recital, and Exhibition.
+        - No notices, because an empty attribute is the same as a missing attribute.
+      answer: 0
+      explanation: >-
+        `[data-note=""]` matches an attribute whose complete value is the empty
+        string, so only Workshop gets the border. This differs from
+        `[data-note]`, which matches any present value, and from an absent
+        attribute.
+      explanationExample:
+        html: |
+          <main class="notices">
+            <h1>Festival notices</h1>
+            <article class="notice" data-note="">Workshop</article>
+            <article class="notice" data-note="staff">Recital</article>
+            <article class="notice" data-note="access">Exhibition</article>
+            <article class="notice">Opening ceremony</article>
+          </main>
+        css: |
+          body {
+            margin: 0;
+            padding: 1rem;
+            background: #f3f5f7;
+            font: 16px/1.5 Arial, sans-serif;
+            color: #263238;
+          }
+          .notices { max-width: 32rem; margin: 0 auto; padding: 1rem; background: white; }
+          h1 { margin: 0 0 1rem; font-size: 1.4rem; }
+          .notice { margin: 0.5rem 0; padding: 0.65rem 0.8rem; background: #edf2f4; }
+          [data-note=""] { border-left: 5px solid #6b4c9a; }
+          [data-note="staff"] { color: #542679; font-weight: bold; }
+    - prompt: >-
+        Apply this change to the original example: remove `data-note=""` from
+        Workshop, leaving its other HTML and all CSS unchanged. What happens to
+        the purple left borders?
+      choices:
+        - Workshop loses its border; Recital and Exhibition keep theirs.
+        - Workshop keeps its border because it used to have the attribute; the other two lose theirs.
+        - All four notices get a border because one `data-note` attribute was removed.
+      answer: 0
+      explanation: With the attribute removed, Workshop no longer matches `[data-note]`. Recital and Exhibition still have the attribute, so their borders remain; Opening ceremony remains unmarked.
+      explanationExample:
+        html: |
+          <main class="notices">
+            <h1>Festival notices</h1>
+            <article class="notice">Workshop</article>
+            <article class="notice" data-note="staff">Recital</article>
+            <article class="notice" data-note="access">Exhibition</article>
+            <article class="notice">Opening ceremony</article>
+          </main>
+        css: |
+          body {
+            margin: 0;
+            padding: 1rem;
+            background: #f3f5f7;
+            font: 16px/1.5 Arial, sans-serif;
+            color: #263238;
+          }
+          .notices { max-width: 32rem; margin: 0 auto; padding: 1rem; background: white; }
+          h1 { margin: 0 0 1rem; font-size: 1.4rem; }
+          .notice { margin: 0.5rem 0; padding: 0.65rem 0.8rem; background: #edf2f4; }
+          [data-note] { border-left: 5px solid #6b4c9a; }
+          [data-note="staff"] { color: #542679; font-weight: bold; }
+    - prompt: >-
+        Apply this change to the original example: in the text-color rule,
+        replace `[data-note="staff"]` with `[data-note]`. Which
+        notices now get purple, bold text?
+      choices:
+        - Recital only; the rule still requires the value `staff`.
+        - Workshop, Recital, and Exhibition; all have the attribute.
+        - All four notices, including Opening ceremony.
+      answer: 1
+      explanation: The changed selector checks only for the attribute's presence, not the value. Workshop, Recital, and Exhibition all have `data-note`; Opening ceremony does not. The separate border rule is unchanged.
+      explanationExample:
+        html: |
+          <main class="notices">
+            <h1>Festival notices</h1>
+            <article class="notice" data-note="">Workshop</article>
+            <article class="notice" data-note="staff">Recital</article>
+            <article class="notice" data-note="access">Exhibition</article>
+            <article class="notice">Opening ceremony</article>
+          </main>
+        css: |
+          body {
+            margin: 0;
+            padding: 1rem;
+            background: #f3f5f7;
+            font: 16px/1.5 Arial, sans-serif;
+            color: #263238;
+          }
+          .notices { max-width: 32rem; margin: 0 auto; padding: 1rem; background: white; }
+          h1 { margin: 0 0 1rem; font-size: 1.4rem; }
+          .notice { margin: 0.5rem 0; padding: 0.65rem 0.8rem; background: #edf2f4; }
+          [data-note] { border-left: 5px solid #6b4c9a; }
+          [data-note] { color: #542679; font-weight: bold; }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

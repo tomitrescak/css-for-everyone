@@ -1,0 +1,43 @@
+.level {
+  padding: 16px;
+  color: #24213b;
+}
+
+h1 {
+  font-size: 24px;
+  margin: 0 0 16px;
+}
+
+table {
+  width: 100%;
+  font-size: 16px;
+}
+
+caption {
+  text-align: left;
+}
+
+thead {
+  background-color: #a08fc7;
+}
+
+tbody > tr:nth-child(odd) {
+  background-color: #ede5fa;
+}
+
+tbody > tr:nth-child(even) {
+  background-color: #e0f3ef;
+}
+
+tbody > tr[data-audience="family"] {
+  color: #64236e;
+  font-weight: bold;
+}
+
+h1::before {
+  content: "★ ";
+}
+
+h1::after {
+  content: " ✦";
+}

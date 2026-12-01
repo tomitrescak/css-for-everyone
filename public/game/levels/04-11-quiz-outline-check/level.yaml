@@ -1,0 +1,158 @@
+schemaVersion: 1
+levelId: 04-11-quiz-outline-check
+kind: quiz
+learningObjectives:
+  - Interpret outline shorthand and distinguish outlines from borders.
+  - Predict how outlines affect box dimensions and nearby content.
+  - Preserve a visible focus indicator when changing an outline.
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example. Check your answer for feedback, then finish the quiz.
+  example:
+    title: Library notices and a sign-up button
+    description: Two notices are followed by a sign-up button. Focus the button to see its focus indicator.
+    html: |
+      <div class="notice outlined">Library talk at 6</div>
+      <div class="notice">Book club at 7</div>
+      <button class="signup" type="button">Sign up</button>
+    css: |
+      body {
+        padding: 16px;
+        background: white;
+        color: #24213d;
+      }
+      .notice {
+        box-sizing: border-box;
+        width: 180px;
+        padding: 8px;
+        border: 2px solid #50357a;
+        background: white;
+        margin: 0;
+      }
+      .notice + .notice { margin-top: 2px; }
+      .outlined { outline: 2px solid #b05a00; }
+      .signup {
+        margin-top: 16px;
+        padding: 8px;
+        border: 2px solid #50357a;
+        background: white;
+        color: #24213d;
+      }
+      .signup:focus { outline: 2px solid #15528a; }
+  questions:
+    - prompt: In the original example, which notice has an orange line outside its purple border?
+      choices:
+        - Only Book club.
+        - Only Library talk.
+        - Both notices.
+      answer: 1
+      explanation: Library talk alone has the `outlined` class, so it gets the orange outline outside its purple border. Both notices have the purple border.
+    - prompt: "In Library talk's `outline: 2px solid #b05a00`, what do the three values specify?"
+      choices:
+        - Width, style, and color of the outline.
+        - Padding, border width, and background color.
+        - Margin, text style, and text color.
+      answer: 0
+      explanation: The shorthand gives the outline a `2px` width, a `solid` style, and the orange color `#b05a00`; it does not set padding or margin.
+    - prompt: "Change only Library talk's outline from `2px` to `8px`. What happens to the 2px gap between the notices' border edges?"
+      choices:
+        - The gap grows to 8px because the outline pushes Book club down.
+        - The gap disappears because the border boxes become taller.
+        - The border-edge gap stays 2px; the thicker outline can overlap the nearby notice.
+      answer: 2
+      explanation: An outline is painted outside the border and normally reserves no layout space. The 2px border-edge gap remains, so the thicker line can overlap nearby content rather than pushing Book club away.
+      explanationExample:
+        css: |
+          body {
+            padding: 16px;
+            background: white;
+            color: #24213d;
+          }
+          .notice {
+            box-sizing: border-box;
+            width: 180px;
+            padding: 8px;
+            border: 2px solid #50357a;
+            background: white;
+            margin: 0;
+          }
+          .notice + .notice { margin-top: 2px; }
+          .outlined { outline: 8px solid #b05a00; }
+          .signup {
+            margin-top: 16px;
+            padding: 8px;
+            border: 2px solid #50357a;
+            background: white;
+            color: #24213d;
+          }
+          .signup:focus { outline: 2px solid #15528a; }
+    - prompt: "In `.notice`, change the purple border from `2px` to `4px`, leaving all other CSS unchanged. What happens to Library talk's border box and content width?"
+      choices:
+        - Its border box becomes 184px wide; its content stays the same width.
+        - Its border box stays 180px wide; its content becomes 4px narrower.
+        - Its border box and content widths both stay the same.
+      answer: 1
+      explanation: "Both notices match `.notice`, so their purple borders become 4px thick. With `box-sizing: border-box`, the 180px width includes the border, so the extra 2px on each side reduces Library talk's content width by 4px. Its orange outline remains outside the border and does not add to that width."
+      explanationExample:
+        css: |
+          body {
+            padding: 16px;
+            background: white;
+            color: #24213d;
+          }
+          .notice {
+            box-sizing: border-box;
+            width: 180px;
+            padding: 8px;
+            border: 4px solid #50357a;
+            background: white;
+            margin: 0;
+          }
+          .notice + .notice { margin-top: 2px; }
+          .outlined { outline: 2px solid #b05a00; }
+          .signup {
+            margin-top: 16px;
+            padding: 8px;
+            border: 2px solid #50357a;
+            background: white;
+            color: #24213d;
+          }
+          .signup:focus { outline: 2px solid #15528a; }
+    - prompt: "Replace `outline: 2px solid #15528a;` in `.signup:focus` with `outline: none;`. This removes the button's outline while it is focused. Without adding another focus indicator, what is the accessibility concern when Sign up receives focus?"
+      choices:
+        - Book club will lose its purple border.
+        - The button will become wider to reserve space for focus.
+        - The button may have no visible focus indicator to show where focus is.
+      answer: 2
+      explanation: "`:focus` matches the focused button. Removing its outline without a visible replacement can leave people unable to see where focus is. The purple border is present even when the button is not focused, so it does not show the change of focus. Try focusing Sign up in the changed example."
+      explanationExample:
+        css: |
+          body {
+            padding: 16px;
+            background: white;
+            color: #24213d;
+          }
+          .notice {
+            box-sizing: border-box;
+            width: 180px;
+            padding: 8px;
+            border: 2px solid #50357a;
+            background: white;
+            margin: 0;
+          }
+          .notice + .notice { margin-top: 2px; }
+          .outlined { outline: 2px solid #b05a00; }
+          .signup {
+            margin-top: 16px;
+            padding: 8px;
+            border: 2px solid #50357a;
+            background: white;
+            color: #24213d;
+          }
+          .signup:focus { outline: none; }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 90
+  htmlBudget: 0
+  cssBudget: 0

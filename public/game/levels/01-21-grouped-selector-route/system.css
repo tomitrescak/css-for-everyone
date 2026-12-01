@@ -1,0 +1,16 @@
+/* The decoy overlaps the route, but has no collider until it gains a border. */
+.decoy {
+  position: absolute;
+  left: 450px;
+  bottom: 40px;
+  width: 30px;
+  height: 120px;
+  background: repeating-linear-gradient(
+    45deg, #e75071 0 6px, #6652a5 6px 12px
+  );
+}
+
+/* Keep infrastructure and generated gem artwork out of the collision test. */
+html, body, main.level, .tile-art, .pickup {
+  border: 0;
+}

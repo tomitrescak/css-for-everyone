@@ -3,12 +3,13 @@
   "worlds": [
     {
       "id": "selectors",
-      "name": "Selectors",
+      "name": "Basic Selectors",
       "levels": [
         {
           "id": "01-01-introduction",
           "name": "Introduction",
-          "shortDescription": "Learn the rules of the game and some basic CSS syntax"
+          "shortDescription": "Learn the rules of the game and some basic CSS syntax",
+          "version": "9"
         },
         {
           "id": "01-01-quiz-introduction",
@@ -21,29 +22,34 @@
           "id": "01-01-builder-backgrounds-borders",
           "name": "Color and Border Builder",
           "shortDescription": "Recreate three blocks using background colors and borders.",
-          "kind": "boss",
-          "version": "4"
-        },
-        {
-          "id": "01-02-class-selector",
-          "name": "Class Selector",
-          "shortDescription": "Add a shared class to make both platforms safe for the runner."
+          "kind": "builder",
+          "version": "9"
         },
         {
           "id": "01-02-simple-selectors",
           "name": "Simple Selectors",
-          "shortDescription": "Collect the gem and reach the portal by using the simple selectors."
+          "shortDescription": "Collect the gem and reach the portal by using the simple selectors.",
+          "version": "5"
         },
         {
           "id": "01-02-quiz-simple-selectors",
           "name": "Simple Selectors Quiz",
           "shortDescription": "Check element, ID and class selectors",
-          "kind": "quiz"
+          "kind": "quiz",
+          "version": "5"
+        },
+        {
+          "id": "01-03-builder-festival-notice-board",
+          "name": "Festival Notice Board",
+          "shortDescription": "Use type, class, and ID selectors to style festival notices.",
+          "kind": "builder",
+          "version": "5"
         },
         {
           "id": "01-04-css-combinators",
           "name": "CSS Combinators",
-          "shortDescription": "Use child and sibling relationships to cross three gaps and collect gems."
+          "shortDescription": "Use child and sibling relationships to cross three gaps and collect gems.",
+          "version": "4"
         },
         {
           "id": "01-04-quiz-css-combinators",
@@ -53,9 +59,30 @@
           "version": "4"
         },
         {
+          "id": "01-13-universal-crossing",
+          "name": "Universal Crossing",
+          "shortDescription": "Use the universal selector to support a descending crossing.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "01-14-quiz-universal-selector-check",
+          "name": "Universal Selector Check",
+          "shortDescription": "Predict which nested and unrelated elements match the universal selector.",
+          "kind": "quiz",
+          "version": "2"
+        }
+      ]
+    },
+    {
+      "id": "advanced-selectors",
+      "name": "Advanced Selectors",
+      "levels": [
+        {
           "id": "01-05-interactive-pseudo-classes",
           "name": "Interactive Pseudo-Classes",
-          "shortDescription": "Use hover or focus to retract the spikes, then run safely to the portal."
+          "shortDescription": "Open timed gates with :hover and redirect a teleport with :focus",
+          "version": "6"
         },
         {
           "id": "01-05-quiz-interactive-pseudo-classes",
@@ -67,7 +94,7 @@
           "id": "01-06-position-and-language",
           "name": "Position & Language Selectors",
           "shortDescription": "Make every gap in five rows safe with child-position and language selectors",
-          "version": "4"
+          "version": "6"
         },
         {
           "id": "01-06-quiz-position-and-language",
@@ -78,12 +105,606 @@
         {
           "id": "01-07-before-spikes",
           "name": "Before the Spikes",
-          "shortDescription": "Target generated spikes with a pseudo-element and clear the route"
+          "shortDescription": "Target generated spikes with a pseudo-element and clear the route",
+          "version": "5"
         },
         {
           "id": "01-08-attribute-route",
           "name": "Attribute Route",
-          "shortDescription": "Use an exact-value attribute selector to support both bridges and exclude scenery and decoys"
+          "shortDescription": "Use an exact-value attribute selector to support both bridges and exclude scenery and decoys",
+          "version": "5"
+        },
+        {
+          "id": "01-11-attribute-presence-crossing",
+          "name": "Attribute Presence Crossing",
+          "shortDescription": "Use attribute presence to support marked bridges and collect the gem.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "01-12-quiz-attribute-presence-check",
+          "name": "Attribute Presence Check",
+          "shortDescription": "Predict matches for present, empty, absent, and exact-value attributes.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "01-15-attribute-prefix-route",
+          "name": "Attribute Prefix Route",
+          "shortDescription": "Use a shared attribute-value prefix to support both bridges and avoid a decoy.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "01-16-quiz-attribute-prefix-check",
+          "name": "Attribute Prefix Check",
+          "shortDescription": "Predict matches for attribute prefixes, presence, and exact values.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "01-17-attribute-suffix-route",
+          "name": "Attribute Suffix Route",
+          "shortDescription": "Pair teleport endpoints by their shared attribute-value ending while excluding a decoy.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "01-18-quiz-attribute-suffix-check",
+          "name": "Attribute Suffix Check",
+          "shortDescription": "Predict matches for suffix, prefix, presence, and exact-value attribute selectors.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "01-19-attribute-substring-route",
+          "name": "Attribute Substring Route",
+          "shortDescription": "Use a shared attribute-value substring to clear spikes without removing the middle ground.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "01-20-quiz-attribute-substring-check",
+          "name": "Attribute Substring Check",
+          "shortDescription": "Predict matches for substring, prefix, suffix, presence, and exact-value attribute selectors.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "01-22-not-selector-route",
+          "name": "Not Selector Route",
+          "shortDescription": "Repair platforms while excluding a striped decoy with :not().",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "01-23-quiz-not-selector-check",
+          "name": "Not Selector Check",
+          "shortDescription": "Predict class exclusions and compare same-element and descendant selectors.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "01-09-builder-festival-schedule-selectors",
+          "name": "Festival Schedule Selectors",
+          "shortDescription": "Style a festival schedule with row positions, exact attributes, and generated decorations.",
+          "kind": "builder",
+          "version": "4"
+        },
+        {
+          "id": "01-10-quiz-selector-detective",
+          "name": "Selector Detective",
+          "shortDescription": "Predict schedule changes using row positions, attribute selectors, and generated decorations.",
+          "kind": "quiz",
+          "version": "4"
+        }
+      ]
+    },
+    {
+      "id": "css-foundations",
+      "name": "CSS Foundations",
+      "levels": [
+        {
+          "id": "03-01-comment-cave",
+          "name": "Comment Cave",
+          "shortDescription": "Close a CSS comment to restore the bridge and collect the gem.",
+          "version": "4"
+        },
+        {
+          "id": "03-02-quiz-css-comments-check",
+          "name": "CSS Comments Check",
+          "shortDescription": "Predict and repair CSS comments in a festival notice.",
+          "kind": "quiz",
+          "version": "4"
+        },
+        {
+          "id": "03-03-builder-festival-style-notes",
+          "name": "Festival Style Notes",
+          "shortDescription": "Restore a shared notice background and explain it with a useful CSS comment.",
+          "kind": "builder",
+          "version": "4"
+        },
+        {
+          "id": "03-04-cascade-clash",
+          "name": "Cascade Clash",
+          "shortDescription": "Resolve a specificity clash to repair the bridge and collect the gem.",
+          "version": "4"
+        },
+        {
+          "id": "03-05-quiz-cascade-detective",
+          "name": "Cascade Detective",
+          "shortDescription": "Predict cascade winners, inheritance, and importance in festival styles.",
+          "kind": "quiz",
+          "version": "4"
+        },
+        {
+          "id": "03-06-builder-repair-festival-theme",
+          "name": "Repair the Festival Theme",
+          "shortDescription": "Resolve competing event-title styles and preserve inherited text colors.",
+          "kind": "builder",
+          "version": "4"
+        },
+        {
+          "id": "03-07-color-code-express",
+          "name": "Color-Code Express",
+          "shortDescription": "Match a teleport's background color to collect the gem and reach the portal.",
+          "version": "4"
+        },
+        {
+          "id": "03-08-quiz-color-and-contrast-check",
+          "name": "Color and Contrast Check",
+          "shortDescription": "Predict color results and improve readable, color-independent labels.",
+          "kind": "quiz",
+          "version": "4"
+        },
+        {
+          "id": "03-09-builder-festival-palette-studio",
+          "name": "Festival Palette Studio",
+          "shortDescription": "Apply festival page and card colors, then share one inherited accent across the heading, card rule, and status.",
+          "kind": "builder",
+          "version": "4"
+        },
+        {
+          "id": "03-13-current-color-connections",
+          "name": "Current Color Connections",
+          "shortDescription": "Reuse inherited colors to connect a teleport and collect the gem.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "03-10-vanishing-bridge",
+          "name": "Vanishing Bridge",
+          "shortDescription": "Restore a hidden bridge with display, collect the gem, and reach the portal.",
+          "version": "4"
+        },
+        {
+          "id": "03-11-quiz-display-and-flow-check",
+          "name": "Display and Flow Check",
+          "shortDescription": "Predict how display values change flow and layout space.",
+          "kind": "quiz",
+          "version": "4"
+        },
+        {
+          "id": "03-12-builder-festival-page-flow",
+          "name": "Festival Page Flow",
+          "shortDescription": "Repair a festival notice's flow so its heading stands apart and both links stay visible and keyboard reachable.",
+          "kind": "builder",
+          "version": "4"
+        }
+      ]
+    },
+    {
+      "id": "boxes-and-decorations",
+      "name": "Boxes and Decorations",
+      "levels": [
+        {
+          "id": "04-01-cushion-bridge",
+          "name": "The Cushion Bridge",
+          "shortDescription": "Test padding and margin in a fixed route slot.",
+          "kind": "runner",
+          "version": "4"
+        },
+        {
+          "id": "04-02-quiz-space-detective",
+          "name": "Space Detective",
+          "shortDescription": "Predict festival card spacing, backgrounds, and box widths.",
+          "kind": "quiz",
+          "version": "4"
+        },
+        {
+          "id": "04-03-builder-festival-cards-space-to-breathe",
+          "name": "Festival Cards: Space to Breathe",
+          "shortDescription": "Give festival cards padding, borders, and room between them.",
+          "kind": "builder",
+          "version": "4"
+        },
+        {
+          "id": "04-04-collapsing-gap",
+          "name": "The Collapsing Gap",
+          "shortDescription": "Use collapsed margins to place the gem platform at a measured 40px gap.",
+          "kind": "runner",
+          "version": "4"
+        },
+        {
+          "id": "04-05-quiz-margin-mystery",
+          "name": "Margin Mystery",
+          "shortDescription": "Predict collapsed notice margins and compare them with flex-item spacing.",
+          "kind": "quiz",
+          "version": "4"
+        },
+        {
+          "id": "04-06-border-box-ferry",
+          "name": "Border-Box Ferry",
+          "shortDescription": "Change the ferry's box sizing to reach the gem landing.",
+          "version": "4"
+        },
+        {
+          "id": "04-10-outline-illusion",
+          "name": "The Outline Illusion",
+          "shortDescription": "Repair an outlined bridge with a solid border.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "04-11-quiz-outline-check",
+          "name": "Outline Check",
+          "shortDescription": "Predict outline, border, and focus-indicator changes.",
+          "kind": "quiz",
+          "version": "2"
+        }
+      ]
+    },
+    {
+      "id": "sizing-and-controls",
+      "name": "Sizing and Controls",
+      "levels": [
+        {
+          "id": "05-01-resize-the-route",
+          "name": "Resize the Route",
+          "shortDescription": "Resize a bridge and step, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "05-02-pin-the-badge",
+          "name": "Pin the Badge",
+          "shortDescription": "Raise the badge platform, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "05-05-percentage-platform",
+          "name": "Percentage Platform",
+          "shortDescription": "Fill a parent-sized bridge, collect the gem, and climb to the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "05-08-quiz-percentage-width-check",
+          "name": "Percentage Width Check",
+          "shortDescription": "Predict percentage and fixed label widths in a library notice.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "05-06-max-width-route",
+          "name": "Max-Width Route",
+          "shortDescription": "Limit the panel, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "05-07-quiz-max-width-check",
+          "name": "Max-Width Check",
+          "shortDescription": "Predict width limits and check whether notice content fits.",
+          "kind": "quiz",
+          "version": "2"
+        }
+      ]
+    },
+    {
+      "id": "content-and-typography",
+      "name": "Content and Typography",
+      "levels": [
+        {
+          "id": "06-17-list-lanterns",
+          "name": "List Lanterns",
+          "shortDescription": "Support a list bridge without supporting the outside decoy.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "06-18-quiz-list-nesting-check",
+          "name": "List Nesting Check",
+          "shortDescription": "Predict list nesting and child and descendant selector matches.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "06-04-timetable-trestle",
+          "name": "Timetable Trestle",
+          "shortDescription": "Reduce a table cell's padding, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "06-16-quiz-timetable-padding-check",
+          "name": "Timetable Padding Check",
+          "shortDescription": "Predict how padding changes the space inside table cells.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "06-10-float-route",
+          "name": "Float Route",
+          "shortDescription": "Float a solid bridge into place, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "06-11-quiz-float-check",
+          "name": "Float Check",
+          "shortDescription": "Predict how floats change a notice and its text wrapping.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "06-12-clear-the-float",
+          "name": "Clear the Float",
+          "shortDescription": "Clear a landing below a float, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "06-13-quiz-clear-float-check",
+          "name": "Clear Float Check",
+          "shortDescription": "Predict clearance and text wrapping around floats.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "06-14-line-height-lift",
+          "name": "Line-Height Lift",
+          "shortDescription": "Give an event label room, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "06-15-quiz-line-height-check",
+          "name": "Line-Height Check",
+          "shortDescription": "Predict line spacing and text box height.",
+          "kind": "quiz",
+          "version": "2"
+        }
+      ]
+    },
+    {
+      "id": "text-images-and-backgrounds",
+      "name": "Text, Images, and Backgrounds",
+      "levels": [
+        {
+          "id": "07-01-word-wrap-rescue",
+          "name": "Word-Wrap Rescue",
+          "shortDescription": "Wrap a long label to collect the gem and reach the portal.",
+          "version": "2"
+        },
+        {
+          "id": "07-07-quiz-word-wrap-check",
+          "name": "Word-Wrap Check",
+          "shortDescription": "Predict how long names wrap, shrink, or get clipped.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "07-02-picture-frame-lift",
+          "name": "Picture-Frame Lift",
+          "shortDescription": "Shorten a picture proportionally, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "07-08-builder-festival-text-polish",
+          "name": "Festival Text Polish",
+          "shortDescription": "Polish a readable festival heading with a restrained text shadow.",
+          "kind": "builder",
+          "version": "2"
+        },
+        {
+          "id": "07-09-quiz-text-shadow-check",
+          "name": "Text Shadow Check",
+          "shortDescription": "Predict text shadow direction, blur, color, and readability.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "07-03-gallery-squeeze",
+          "name": "Gallery Squeeze",
+          "shortDescription": "Fit a gallery picture to its carrier, collect the gem, and reach the portal.",
+          "version": "2"
+        },
+        {
+          "id": "07-03-quiz-image-sizing-check",
+          "name": "Image Sizing Check",
+          "shortDescription": "Predict proportional image sizes, percentage limits, and image fit.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "07-04-painted-portal",
+          "name": "Painted Portal",
+          "shortDescription": "Match a painted destination's background color to collect the gem and reach the portal.",
+          "version": "2"
+        }
+      ]
+    },
+    {
+      "id": "images-and-effects",
+      "name": "Images and Effects",
+      "levels": [
+        {
+          "id": "08-02-painted-gap",
+          "name": "Painted Gap",
+          "shortDescription": "Repair a pictured crossing, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "08-04-invisible-is-not-gone",
+          "name": "Invisible Is Not Gone",
+          "shortDescription": "Move a solid bridge beneath a faded hazard, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "08-05-rgba-teleport-route",
+          "name": "RGBA Teleport Route",
+          "shortDescription": "Match a teleport's alpha to collect the gem and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "08-06-quiz-rgba-alpha-check",
+          "name": "RGBA Alpha Check",
+          "shortDescription": "Predict how RGBA alpha changes a notice's background and visible blend.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "08-07-foggy-footbridge",
+          "name": "Foggy Footbridge",
+          "shortDescription": "Inspect a foggy crossing, repair its border, and collect the gem.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "08-08-quiz-blur-filter-check",
+          "name": "Blur Filter Check",
+          "shortDescription": "Predict blur changes to photographs, layout, and collision.",
+          "kind": "quiz",
+          "version": "2"
+        }
+      ]
+    },
+    {
+      "id": "modern-layouts",
+      "name": "Modern Layouts",
+      "levels": [
+        {
+          "id": "09-01-flex-alignment-route",
+          "name": "The Flex Alignment Route",
+          "shortDescription": "Align a flex bridge, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "09-14-quiz-flex-alignment-check",
+          "name": "Flex Alignment Check",
+          "shortDescription": "Predict flex axes and button alignment.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "09-04-page-button-train",
+          "name": "Page-Button Train",
+          "shortDescription": "Close the gaps between page-button platforms, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "09-07-grid-switchyard",
+          "name": "Grid Switchyard",
+          "shortDescription": "Resize a grid track to join the bridge, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "09-13-quiz-grid-tracks-check",
+          "name": "Grid Tracks Check",
+          "shortDescription": "Predict grid track widths and card positions.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "09-11-grid-track-route",
+          "name": "Grid Gap Route",
+          "shortDescription": "Close grid gutters, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "09-12-quiz-grid-gap-check",
+          "name": "Grid Gap Check",
+          "shortDescription": "Predict grid track spacing and widths with gap and column-gap.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "09-10-narrow-screen-crossing",
+          "name": "Narrow-Screen Crossing",
+          "shortDescription": "Constrain the panel, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        }
+      ]
+    },
+    {
+      "id": "responsive-functions",
+      "name": "Responsive Functions",
+      "levels": [
+        {
+          "id": "10-02-calculator-causeway",
+          "name": "Calculator Causeway",
+          "shortDescription": "Calculate a bridge width, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "10-11-min-function-route",
+          "name": "Minimum Width Route",
+          "shortDescription": "Size two bridges with min(), collect both gems, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "10-12-quiz-min-width-check",
+          "name": "Min Width Check",
+          "shortDescription": "Predict widths chosen by min() in a library notice.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "10-10-tilted-trail",
+          "name": "Tilted Trail",
+          "shortDescription": "Rotate a solid bridge, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        }
+      ]
+    },
+    {
+      "id": "depth-interaction-and-motion",
+      "name": "Depth, Interaction, and Motion",
+      "levels": [
+        {
+          "id": "11-01-depth-detective",
+          "name": "Depth Detective",
+          "shortDescription": "Distinguish a tilted decoration from a flat bridge, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
+        },
+        {
+          "id": "11-02-quiz-depth-check",
+          "name": "Depth Check",
+          "shortDescription": "Predict decorative depth effects and distinguish a flat supporting bridge.",
+          "kind": "quiz",
+          "version": "2"
+        },
+        {
+          "id": "11-07-backdrop-bridge",
+          "name": "Backdrop Bridge",
+          "shortDescription": "Align an absolutely positioned bridge, collect the gem, and reach the portal.",
+          "kind": "runner",
+          "version": "2"
         }
       ]
     },

@@ -1,0 +1,147 @@
+schemaVersion: 1
+levelId: 04-02-quiz-space-detective
+kind: quiz
+learningObjectives:
+  - Identify a card's content, padding, border, and margin.
+  - Predict where a card's background is visible.
+  - Choose padding for inside space and margin for outside separation.
+  - Calculate content width from a stated border-box width, padding, and border.
+quiz:
+  instructions: Choose one answer and check it before moving on. Each applied question starts from the original example.
+  example:
+    title: Festival cards
+    description: When there is room, the inline-block cards sit side by side. Their horizontal margins do not collapse.
+    html: |
+      <main aria-label="Festival cards">
+        <div class="card">Music</div><div class="card art">Art</div>
+      </main>
+    css: |
+      body {
+        padding: 8px;
+        background-color: white;
+        color: #24213d;
+      }
+
+      .card {
+        display: inline-block;
+        box-sizing: border-box;
+        width: 100px;
+        padding: 10px;
+        border: 2px solid #624b98;
+        margin: 0;
+        background-color: #fff3c4;
+      }
+
+      .art {
+        margin-left: 12px;
+      }
+  questions:
+    - prompt: For the Music card, which description correctly identifies its box regions?
+      choices:
+        - Music is content; space inside the border is padding; the purple line is the border; space outside it is margin.
+        - Music is padding; the purple line is margin; the outside space is content.
+        - Music is content; the inside space is margin; the outside space is padding.
+      answer: 0
+      explanation: The words are content. Padding separates them from the border; margin is outside the border. The other descriptions swap the regions.
+    - prompt: In the original cards, where is the pale card background visible?
+      choices:
+        - Behind the content and through the padding, but not in the margin.
+        - Only behind the words, not through the padding.
+        - Through the padding and into the margin.
+      answer: 0
+      explanation: The background extends through the padding. The opaque purple border covers it at the border, and the card's background does not paint its margin. White from the page appears outside the card.
+    - prompt: "Each original card has `box-sizing: border-box` and `width: 100px`. Here, the 100px includes content, left and right padding, and left and right borders; it does not include margin. Which width is fixed at 100px?"
+      choices:
+        - The content alone.
+        - The card from its left outer border edge to its right outer border edge.
+        - The card plus its margin.
+      answer: 1
+      explanation: With this fixed `border-box` width, the outer border-to-border width is 100px. The content width is `100 - 10 - 10 - 2 - 2 = 76px`; margin is outside that measurement.
+    - prompt: "Starting from the original example, change `.card` from `padding: 10px` to `padding: 14px`, leaving everything else unchanged. What happens?"
+      choices:
+        - Both cards gain inside space; their border-to-border widths remain 100px.
+        - Only Art gains inside space, and its width becomes 108px.
+        - Both cards gain 4px of outside margin.
+      answer: 0
+      explanation: Both cards match `.card`. Padding adds room inside each border; the fixed `border-box` width stays 100px, so content width becomes smaller. Margin is unchanged.
+      explanationExample:
+        css: |
+          body {
+            padding: 8px;
+            background-color: white;
+            color: #24213d;
+          }
+
+          .card {
+            display: inline-block;
+            box-sizing: border-box;
+            width: 100px;
+            padding: 14px;
+            border: 2px solid #624b98;
+            margin: 0;
+            background-color: #fff3c4;
+          }
+
+          .art {
+            margin-left: 12px;
+          }
+    - prompt: "Starting from the original example, assume both cards remain on the same line. Their horizontal margins do not collapse, and there is no whitespace between the elements. Change only the `.art` rule to increase the space between their border edges from 12px to 24px, without changing either card's inside spacing. Which edit works?"
+      choices:
+        - "Replace `margin-left: 12px` with `margin-left: 24px`."
+        - "Replace it with `padding-left: 24px`."
+        - "Replace it with `border-left: 24px solid #624b98`."
+      answer: 0
+      explanation: Art's left margin is outside its border and becomes the 24px separation. Padding and border are inside its fixed border-box width; neither supplies the requested outside gap. The card background does not paint the margin.
+      explanationExample:
+        css: |
+          body {
+            padding: 8px;
+            background-color: white;
+            color: #24213d;
+          }
+
+          .card {
+            display: inline-block;
+            box-sizing: border-box;
+            width: 100px;
+            padding: 10px;
+            border: 2px solid #624b98;
+            margin: 0;
+            background-color: #fff3c4;
+          }
+
+          .art {
+            margin-left: 24px;
+          }
+    - prompt: "Starting from the original example, change `.card` to `padding: 15px`; keep `width: 100px`, `box-sizing: border-box`, and the 2px border on every side. The 100px includes content, both horizontal paddings, and both horizontal borders. What is each card's content width?"
+      choices:
+        - 66px.
+        - 70px.
+        - 100px.
+      answer: 0
+      explanation: Each content width is `100 - 15 - 15 - 2 - 2 = 66px`. The 70px choice forgets the borders; 100px is the outer border-to-border width.
+      explanationExample:
+        css: |
+          body {
+            padding: 8px;
+            background-color: white;
+            color: #24213d;
+          }
+
+          .card {
+            display: inline-block;
+            box-sizing: border-box;
+            width: 100px;
+            padding: 15px;
+            border: 2px solid #624b98;
+            margin: 0;
+            background-color: #fff3c4;
+          }
+
+          .art {
+            margin-left: 12px;
+          }
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

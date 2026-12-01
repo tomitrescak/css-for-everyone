@@ -1,0 +1,29 @@
+.route {
+  position: relative;
+  flex: none;
+  width: 200px;
+  height: 120px;
+}
+
+.float-cue {
+  float: left;
+  width: 60px;
+  height: 80px;
+  background: #185e72;
+  color: white;
+  font: bold 10px sans-serif;
+}
+
+.landing {
+  width: 200px;
+  height: 20px;
+  overflow: visible;
+}
+
+.ceiling {
+  position: absolute;
+  left: 180px;
+  top: -60px;
+  width: 20px;
+  height: 60px;
+}

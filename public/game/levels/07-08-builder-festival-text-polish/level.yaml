@@ -1,0 +1,40 @@
+schemaVersion: 1
+levelId: 07-08-builder-festival-text-polish
+kind: builder
+learningObjectives:
+  - Apply text-shadow to a heading using offsets, blur, and color.
+builder:
+  instructions: >-
+    Add the specified shadow to the festival heading. Compare both references,
+    then inspect the CSS and check readability and reflow independently.
+  viewports:
+    - width: 320
+      height: 400
+    - width: 640
+      height: 400
+  references:
+    - width: 320
+      height: 400
+      image: /game/levels/07-08-builder-festival-text-polish/references/320x400-reference.png
+      mask: /game/levels/07-08-builder-festival-text-polish/references/320x400-mask.png
+    - width: 640
+      height: 400
+      image: /game/levels/07-08-builder-festival-text-polish/references/640x400-reference.png
+      mask: /game/levels/07-08-builder-festival-text-polish/references/640x400-mask.png
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 240
+  htmlBudget: 23
+  cssBudget: 3
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .festival-title
+  allowedProperties:
+    - "text-shadow: none"
+    - "text-shadow: 2px 3px 4px #624b98"

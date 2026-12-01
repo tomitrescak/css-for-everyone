@@ -1,0 +1,30 @@
+schemaVersion: 1
+levelId: 03-10-vanishing-bridge
+kind: runner
+learningObjectives:
+  - Distinguish display:none, which generates no box, from display:block, which generates a box.
+  - Restore an element's generated box using display:block or display:inline-block.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 12
+  htmlBudget: 45
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedProperties:
+    - "display: none"
+    - "display: block"
+    - "display: block !important"
+    - "display: inline-block"
+    - "display: inline-block !important"
+  readonlyHtml: true
+  readonlyCss: false

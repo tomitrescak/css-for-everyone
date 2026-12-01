@@ -1,0 +1,34 @@
+schemaVersion: 1
+levelId: 04-01-cushion-bridge
+kind: runner
+learningObjectives:
+  - Identify content, padding, border, and margin in a CSS box.
+  - Apply horizontal padding to widen the bridge and reduce the portal's left margin.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 15
+  htmlBudget: 94
+  cssBudget: 16
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  allowedSelectors:
+    - .worked
+    - .bridge
+    - "#portal"
+  allowedProperties:
+    - background-color
+    - padding
+    - "margin-left: 80px"
+    - "margin-left: 0px"
+    - "margin-left: 16px"
+    - "margin-left: 24px"
+    - "margin-left: 32px"
+  readonlyHtml: true
+  readonlyCss: false

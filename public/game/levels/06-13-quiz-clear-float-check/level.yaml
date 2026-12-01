@@ -1,0 +1,134 @@
+schemaVersion: 1
+levelId: 06-13-quiz-clear-float-check
+kind: quiz
+learningObjectives:
+  - Predict how a following block clears earlier left or right floats.
+  - Predict where text wraps when a following block has no relevant clearance.
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example. Check your answer for feedback, then finish the quiz.
+  example:
+    title: Community library notice
+    description: The Free entry badge comes before the details. Use the original HTML and CSS for each question.
+    html: |
+      <article class="notice">
+        <div class="badge">Free entry</div>
+        <div class="details">Visit the library book sale this Saturday.</div>
+      </article>
+    css: |
+      .notice {
+        width: 280px;
+        min-height: 110px;
+        background: #edf5eb;
+        color: #172b20;
+        font: 16px/1.35 Arial, sans-serif;
+      }
+      .badge {
+        float: left;
+        width: 90px;
+        height: 70px;
+        background: #b7e5d7;
+      }
+      .details {
+        clear: both;
+        border: 2px solid #375b89;
+      }
+  questions:
+    - prompt: In the original HTML, which element comes first inside the notice?
+      choices:
+        - The Free entry badge.
+        - The details about the book sale.
+        - Neither; they are in separate notices.
+      answer: 0
+      explanation: The badge `div` comes before the details `div`, and both are inside the same notice.
+    - prompt: In the original rendered example, where does the bordered details block start relative to the badge?
+      choices:
+        - At the top of the badge, with text wrapping to its right.
+        - Below the badge, while the badge stays floated left.
+        - Above the badge, which is hidden.
+      answer: 1
+      explanation: "`clear: both` on the following details block clears earlier floats on either side, including this left-floated badge. The badge remains visible and floated."
+    - prompt: "Change only `.details` from `clear: both` to `clear: none`. What happens to the details block and its text?"
+      choices:
+        - The block starts below the badge, which stops floating.
+        - The badge disappears and the details take its place.
+        - The block starts at the top of the badge; its text can wrap to the right of the badge.
+      answer: 2
+      explanation: "`clear: none` requests no clearance. The badge still floats left, so the bordered details block starts at the badge's top and its text can wrap on the right."
+      explanationExample:
+        css: |
+          .notice {
+            width: 280px;
+            min-height: 110px;
+            background: #edf5eb;
+            color: #172b20;
+            font: 16px/1.35 Arial, sans-serif;
+          }
+          .badge {
+            float: left;
+            width: 90px;
+            height: 70px;
+            background: #b7e5d7;
+          }
+          .details {
+            clear: none;
+            border: 2px solid #375b89;
+          }
+    - prompt: "Change `.badge` to `float: right` and `.details` to `clear: left`; leave everything else as in the original. What happens?"
+      choices:
+        - The badge floats right; the details block starts at its top and its text can wrap on the left.
+        - "The badge floats right; the details block starts below it because `clear: left` clears right floats."
+        - The badge floats left and the details block starts below it.
+      answer: 0
+      explanation: "`clear: left` clears earlier left floats, not this right-floated badge. The details block therefore starts at the badge's top, and its text can wrap to the badge's left."
+      explanationExample:
+        css: |
+          .notice {
+            width: 280px;
+            min-height: 110px;
+            background: #edf5eb;
+            color: #172b20;
+            font: 16px/1.35 Arial, sans-serif;
+          }
+          .badge {
+            float: right;
+            width: 90px;
+            height: 70px;
+            background: #b7e5d7;
+          }
+          .details {
+            clear: left;
+            border: 2px solid #375b89;
+          }
+    - prompt: "Change `.badge` to `float: right` and `.details` to `clear: right`; leave everything else as in the original. What happens?"
+      choices:
+        - The badge disappears and the details fill its place.
+        - The badge floats right; the bordered details block starts below it.
+        - The badge floats right; the details block starts at its top and its text wraps on the left.
+      answer: 1
+      explanation: "`clear: right` on the following details block moves it below the earlier right-floated badge. The badge remains visible and continues to float."
+      explanationExample:
+        css: |
+          .notice {
+            width: 280px;
+            min-height: 110px;
+            background: #edf5eb;
+            color: #172b20;
+            font: 16px/1.35 Arial, sans-serif;
+          }
+          .badge {
+            float: right;
+            width: 90px;
+            height: 70px;
+            background: #b7e5d7;
+          }
+          .details {
+            clear: right;
+            border: 2px solid #375b89;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 90
+  htmlBudget: 100
+  cssBudget: 40

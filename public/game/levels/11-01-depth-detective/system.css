@@ -1,0 +1,20 @@
+.scene {
+  position: absolute;
+  left: 145px;
+  bottom: 90px;
+  width: 150px;
+  height: 80px;
+  perspective: 500px;
+  pointer-events: none;
+}
+
+.panel {
+  width: 150px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  background: #5276b5;
+  color: white;
+  font: bold 16px sans-serif;
+  transform: rotateY(-32deg);
+}

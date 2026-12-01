@@ -1,0 +1,56 @@
+schemaVersion: 1
+levelId: 04-03-builder-festival-cards-space-to-breathe
+kind: builder
+learningObjectives:
+  - Apply padding and a border around shared card content.
+  - Create and measure outside separation between card borders.
+  - Compare content-box and border-box dimensions in a controlled example.
+builder:
+  instructions: >-
+    Give both cards 16px padding and a 2px solid #624b98 border, with
+    24px between their border edges. Keep the heading and card text intact.
+    Compare both viewport references and inspect the box model.
+  viewports:
+    - width: 360
+      height: 500
+    - width: 640
+      height: 500
+  references:
+    - width: 360
+      height: 500
+      image: /game/levels/04-03-builder-festival-cards-space-to-breathe/references/360x500-reference.png
+      mask: /game/levels/04-03-builder-festival-cards-space-to-breathe/references/360x500-mask.png
+    - width: 640
+      height: 500
+      image: /game/levels/04-03-builder-festival-cards-space-to-breathe/references/640x500-reference.png
+      mask: /game/levels/04-03-builder-festival-cards-space-to-breathe/references/640x500-mask.png
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 240
+  htmlBudget: 43
+  cssBudget: 8
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .card
+    - .card + .card
+  allowedProperties:
+    - padding
+    - padding-top
+    - padding-right
+    - padding-bottom
+    - padding-left
+    - border
+    - border-width
+    - border-style
+    - border-color
+    - margin
+    - margin-top
+    - margin-right
+    - margin-bottom
+    - margin-left

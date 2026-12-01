@@ -1,0 +1,103 @@
+schemaVersion: 1
+levelId: 03-14-quiz-current-color-check
+kind: quiz
+learningObjectives:
+  - Predict border and background colors that reuse an element's inherited color with currentColor.
+  - Predict how a directly set color changes that element's currentColor.
+quiz:
+  instructions: Choose one answer for each question and check it for feedback. Start each question from the original example.
+  example:
+    title: Library notices
+    description: Each notice has a text-free decorative color swatch. Start each question from this original example.
+    html: |
+      <section class="ocean">
+        <p class="notice">Library hours: 9 to 5</p>
+        <div class="swatch ocean-swatch" aria-hidden="true"></div>
+      </section>
+      <section class="berry">
+        <p class="notice">Story time: Saturday</p>
+        <div class="swatch" aria-hidden="true"></div>
+      </section>
+    css: |
+      .ocean { color: navy; }
+      .berry { color: purple; }
+      .notice { border: 3px solid currentColor; }
+      .swatch {
+        width: 40px;
+        height: 12px;
+        background-color: currentColor;
+      }
+  questions:
+    - prompt: In the original HTML, which section contains the notice "Library hours"?
+      choices:
+        - The section with class `ocean`.
+        - The section with class `berry`.
+        - Both sections.
+      answer: 0
+      explanation: The Library hours paragraph is inside the section with class `ocean`; Story time is inside `berry`.
+    - prompt: In the original example, what colors are the Story time notice's border and the swatch beneath it?
+      choices:
+        - The border is purple and the swatch is navy.
+        - Both are purple.
+        - Both are navy.
+      answer: 1
+      explanation: Both elements inherit purple from `.berry`. Each uses its own color through `currentColor` for its border or background.
+    - prompt: "Change only `.ocean { color: navy; }` to `.ocean { color: teal; }`. What happens to the Library hours notice and its swatch?"
+      choices:
+        - Only the notice text becomes teal; its border and the swatch stay navy.
+        - The notice text and border become teal, but the swatch stays purple.
+        - The notice text and border and the swatch background become teal.
+      answer: 2
+      explanation: The notice and swatch inherit teal from `.ocean`. Their `currentColor` border and background therefore become teal too. The Berry section remains purple.
+      explanationExample:
+        css: |
+          .ocean { color: teal; }
+          .berry { color: purple; }
+          .notice { border: 3px solid currentColor; }
+          .swatch {
+            width: 40px;
+            height: 12px;
+            background-color: currentColor;
+          }
+    - prompt: "Add `color: teal;` to the existing `.notice` rule, changing nothing else. What colors are the notice borders and swatch backgrounds?"
+      choices:
+        - Both notice borders and both swatch backgrounds are teal.
+        - Both notice borders are teal; the swatches remain navy and purple.
+        - The borders remain navy and purple; both swatches are teal.
+      answer: 1
+      explanation: The direct teal color on each notice replaces its inherited color, so each notice's `currentColor` border is teal. The swatches are siblings of the notices, not their children; they still inherit navy and purple from their own sections.
+      explanationExample:
+        css: |
+          .ocean { color: navy; }
+          .berry { color: purple; }
+          .notice { border: 3px solid currentColor; color: teal; }
+          .swatch {
+            width: 40px;
+            height: 12px;
+            background-color: currentColor;
+          }
+    - prompt: "Add `.ocean-swatch { color: teal; }` to the original CSS, changing nothing else. What happens to the Library hours notice and its swatch?"
+      choices:
+        - The notice text, border, and swatch background all become teal.
+        - The notice border becomes teal, but the swatch background stays navy.
+        - The swatch background becomes teal; the notice text and border stay navy.
+      answer: 2
+      explanation: The ocean swatch has its own directly set teal color, so its `currentColor` background is teal instead of inherited navy. The notice is a sibling and still inherits navy, so its text and border stay navy.
+      explanationExample:
+        css: |
+          .ocean { color: navy; }
+          .berry { color: purple; }
+          .notice { border: 3px solid currentColor; }
+          .swatch {
+            width: 40px;
+            height: 12px;
+            background-color: currentColor;
+          }
+          .ocean-swatch { color: teal; }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

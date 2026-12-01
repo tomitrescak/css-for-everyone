@@ -1,0 +1,4 @@
+schemaVersion: 1
+levelId: 05-04-builder-festival-poster-badge
+title: Festival Poster Badge
+objective: Attach the badge to the poster without covering its title at two viewport sizes.

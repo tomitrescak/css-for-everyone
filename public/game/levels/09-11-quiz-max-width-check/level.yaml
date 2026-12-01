@@ -1,0 +1,105 @@
+schemaVersion: 1
+levelId: 09-11-quiz-max-width-check
+kind: quiz
+learningObjectives:
+  - Predict a requested width constrained by a maximum in a fixed-width parent.
+  - Choose a max-width value for a desired width in a fixed-width parent.
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 90
+  htmlBudget: 100
+  cssBudget: 40
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example. Check your answer for feedback.
+  example:
+    title: Library notice
+    description: The outline marks the shelf's content width. The colored notice has no padding, border, margin, or minimum width. Consider each change independently.
+    html: |
+      <div class="shelf">
+        <div class="notice">Library hours</div>
+      </div>
+    css: |
+      .shelf {
+        width: 160px;
+        outline: 2px solid #264653;
+      }
+      .notice {
+        width: 240px;
+        max-width: 100%;
+        background: #d7eee9;
+        color: #163d3b;
+      }
+  questions:
+    - prompt: In the original example, what width does the notice request before its maximum is applied?
+      choices:
+        - 160px
+        - 240px
+        - 100px
+      answer: 1
+      explanation: The notice requests 240px through its `width` declaration. Its `max-width` may limit the used width.
+    - prompt: In the original example, the notice has no padding, border, margin, or minimum width. How wide is it after the maximum is applied?
+      choices:
+        - 100px
+        - 160px
+        - 240px
+      answer: 1
+      explanation: "The shelf is 160px wide, so `max-width: 100%` caps the notice at 160px, below its requested 240px."
+    - prompt: Starting from the original example, change only the shelf's width to `120px`. The notice has no padding, border, margin, or minimum width. How wide is it?
+      choices:
+        - 120px
+        - 160px
+        - 240px
+      answer: 0
+      explanation: The 100% maximum is now 120px, the shelf's width. It limits the requested 240px notice to 120px.
+      explanationExample:
+        css: |
+          .shelf {
+            width: 120px;
+            outline: 2px solid #264653;
+          }
+          .notice {
+            width: 240px;
+            max-width: 100%;
+            background: #d7eee9;
+            color: #163d3b;
+          }
+    - prompt: Starting from the original example, change only the shelf's width to `400px`. The notice has no padding, border, margin, or minimum width. How wide is it?
+      choices:
+        - 160px
+        - 240px
+        - 400px
+      answer: 1
+      explanation: The maximum is 400px, but the notice requests only 240px. A maximum does not make a smaller requested width grow, so space remains in the shelf.
+      explanationExample:
+        css: |
+          .shelf {
+            width: 400px;
+            outline: 2px solid #264653;
+          }
+          .notice {
+            width: 240px;
+            max-width: 100%;
+            background: #d7eee9;
+            color: #163d3b;
+          }
+    - prompt: "Starting from the original example, keep the shelf at 160px and the requested notice width at 240px. The notice has no padding, border, margin, or minimum width. Which replacement for `max-width: 100%` makes the notice exactly 90px wide?"
+      choices:
+        - "`max-width: 160px;`"
+        - "`max-width: 90px;`"
+        - "`max-width: 100%;`"
+      answer: 1
+      explanation: A 90px maximum caps the requested 240px at 90px. Both 160px and 100% set a 160px maximum in this shelf instead.
+      explanationExample:
+        css: |
+          .shelf {
+            width: 160px;
+            outline: 2px solid #264653;
+          }
+          .notice {
+            width: 240px;
+            max-width: 90px;
+            background: #d7eee9;
+            color: #163d3b;
+          }

@@ -1,0 +1,111 @@
+schemaVersion: 1
+levelId: 09-12-quiz-grid-gap-check
+kind: quiz
+learningObjectives:
+  - Predict spacing between grid tracks when gap or column-gap changes.
+  - Calculate the total width of explicit column tracks and their gutters.
+quiz:
+  instructions: Choose one answer for each question. Start each question from the original example. Check your answer for feedback.
+  example:
+    title: Library activity cards
+    description: The six cards appear in two rows of three. Each card fills its track, with no margins or extra distributed space. Each question starts from this example.
+    html: |
+      <section class="cards" aria-label="Library activities">
+        <div>Art</div>
+        <div>Books</div>
+        <div>Film</div>
+        <div>Music</div>
+        <div>Chess</div>
+        <div>Craft</div>
+      </section>
+    css: |
+      .cards {
+        display: grid;
+        grid-template-columns: 80px 80px 80px;
+        gap: 10px;
+      }
+      .cards div {
+        padding: 8px;
+        color: white;
+        background: #315b70;
+      }
+  questions:
+    - prompt: "Warm-up 1: In the original example, where are the 10px gaps?"
+      choices:
+        - Between neighboring columns and between the two rows.
+        - Only before the first column and after the last column.
+        - Only between columns, not between rows.
+      answer: 0
+      explanation: The single `gap` value sets both column and row gaps. The two column gutters and the space between the two rows are 10px each; gap does not add space outside the tracks.
+    - prompt: "Warm-up 2: In the original example, how wide are the three column tracks and the gutters between them altogether? Do not count extra space outside the tracks."
+      choices:
+        - 250px
+        - 260px
+        - 270px
+      answer: 1
+      explanation: Three 80px tracks and two 10px gutters total 80 + 10 + 80 + 10 + 80 = 260px. There is no gutter before the first track or after the last.
+    - prompt: "Applied 1: Starting from the original, change only `gap: 10px` to `gap: 20px`. What is the total width of the three column tracks plus their gutters?"
+      choices:
+        - 260px
+        - 280px
+        - 300px
+      answer: 1
+      explanation: The tracks stay 80px wide. There are two 20px column gutters, so 80 + 20 + 80 + 20 + 80 = 280px. The single gap value also makes the row gap 20px.
+      explanationExample:
+        css: |
+          .cards {
+            display: grid;
+            grid-template-columns: 80px 80px 80px;
+            gap: 20px;
+          }
+          .cards div {
+            padding: 8px;
+            color: white;
+            background: #315b70;
+          }
+    - prompt: "Applied 2: Starting from the original, keep the 10px space between rows but make the space between columns 0px, without changing track widths. Which declaration would you add after `gap: 10px` inside `.cards`?"
+      choices:
+        - "`gap: 0px;`"
+        - "`column-gap: 0px;`"
+        - "`grid-template-columns: 0px 0px 0px;`"
+      answer: 1
+      explanation: "`column-gap: 0px` after `gap: 10px` changes only the column gutters. The row gap stays 10px and all three tracks stay 80px wide. `gap: 0px` would also close the row gap."
+      explanationExample:
+        css: |
+          .cards {
+            display: grid;
+            grid-template-columns: 80px 80px 80px;
+            gap: 10px;
+            column-gap: 0px;
+          }
+          .cards div {
+            padding: 8px;
+            color: white;
+            background: #315b70;
+          }
+    - prompt: "Applied 3: Starting from the original, change only `gap: 10px` to `gap: 16px`. What happens to the spaces between the cards?"
+      choices:
+        - Both the column gutters and the space between rows become 16px.
+        - The column gutters become 16px, but the space between rows stays 10px.
+        - The space between rows becomes 16px, but the column gutters stay 10px.
+      answer: 0
+      explanation: A single `gap` value sets both axes. Both column gutters and the gap between the rows become 16px; the 80px track widths stay the same.
+      explanationExample:
+        css: |
+          .cards {
+            display: grid;
+            grid-template-columns: 80px 80px 80px;
+            gap: 16px;
+          }
+          .cards div {
+            padding: 8px;
+            color: white;
+            background: #315b70;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

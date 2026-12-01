@@ -1,0 +1,53 @@
+.level {
+  padding: 16px;
+  background-color: #92bfd8;
+  color: #352a3b;
+  min-height: 400px;
+  font-family: Arial, sans-serif;
+}
+
+.level h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.level > p {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.level > div {
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 2px solid #8a638b;
+  border-radius: 10px;
+}
+
+.level > div h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #4d285a;
+}
+
+.level > div p {
+  margin: 4px 0;
+  line-height: 1.3;
+}
+
+.level > div strong {
+  color: #562a22;
+}
+
+.level > footer p {
+  margin: 0;
+  font-size: 13px;
+  padding-top: 8px;
+  border-top: 1px solid #a48f7a;
+}
+
+/* Warm shared notice background
+*/
+/* One shared warm fill connects both festival notices visually. */
+.notice-card {
+  background-color: #fff1d2;
+}

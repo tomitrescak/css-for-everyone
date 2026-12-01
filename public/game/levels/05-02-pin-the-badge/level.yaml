@@ -1,0 +1,31 @@
+schemaVersion: 1
+levelId: 05-02-pin-the-badge
+kind: runner
+learningObjectives:
+  - Set an absolute child's bottom offset relative to its positioned container.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 30
+  htmlBudget: 49
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .badge
+    - "#badge"
+  allowedProperties:
+    - "bottom: 0"
+    - "bottom: 0px"
+    - "bottom: 40px"
+    - "bottom: 40.0px"

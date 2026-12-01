@@ -1,0 +1,164 @@
+schemaVersion: 1
+levelId: 05-06-quiz-percentage-width-check
+kind: quiz
+learningObjectives:
+  - Predict a child's percentage width from its containing block's stated content width.
+  - Predict how border-box and content-box affect a child's outer width when padding and border are present.
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example unless stated otherwise. Check your answer for feedback, then continue.
+  example:
+    title: Campus Arts Festival program
+    description: The program's content width is 240px. The card is a normal-flow child; consider each question independently from this example.
+    html: |
+      <main>
+        <h1>Campus Arts Festival</h1>
+        <section class="program" aria-labelledby="program-title">
+          <h2 id="program-title">Today’s program</h2>
+          <article class="act-card">
+            <h3>Printmaking workshop</h3>
+            <p>Drop in and make a festival poster.</p>
+          </article>
+        </section>
+      </main>
+    css: |
+      body {
+        margin: 0;
+        padding: 16px;
+        color: #27213d;
+        background: #f4f3f8;
+        font-family: Arial, sans-serif;
+      }
+
+      .program {
+        box-sizing: content-box;
+        width: 240px;
+        padding: 12px;
+        border: 2px solid #624b98;
+        background: white;
+      }
+
+      .act-card {
+        box-sizing: border-box;
+        width: 50%;
+        padding: 8px;
+        border: 2px solid #287d8c;
+        background: #e8f4ee;
+      }
+  questions:
+    - prompt: What is the `.act-card` width of `50%` based on in this example?
+      choices:
+        - The viewport width.
+        - The `.program` content area, which is 240px wide.
+        - The full outer width of `.program`, including its padding and border.
+      answer: 1
+      explanation: The percentage width is based on the containing block's content width here. `.program` has a 240px content width; its padding and border are outside that width.
+    - prompt: In the original example, what is the `.act-card` border-to-border width?
+      choices:
+        - 120px.
+        - 50px.
+        - 140px.
+      answer: 0
+      explanation: "Half of the 240px containing-block content width is 120px. Because the card uses `box-sizing: border-box`, that width includes its padding and border."
+    - prompt: Starting from the original example, change only `.program`'s `width` from `240px` to `280px`. What is the card's border-to-border width?
+      choices:
+        - 154px.
+        - 280px.
+        - 140px.
+      answer: 2
+      explanation: The containing block's content width is now 280px, so `50%` is 140px. The card's `border-box` width includes its padding and border.
+      explanationExample:
+        css: |
+          body {
+            margin: 0;
+            padding: 16px;
+            color: #27213d;
+            background: #f4f3f8;
+            font-family: Arial, sans-serif;
+          }
+
+          .program {
+            box-sizing: content-box;
+            width: 280px;
+            padding: 12px;
+            border: 2px solid #624b98;
+            background: white;
+          }
+
+          .act-card {
+            box-sizing: border-box;
+            width: 50%;
+            padding: 8px;
+            border: 2px solid #287d8c;
+            background: #e8f4ee;
+          }
+    - prompt: Starting independently from the original example, change only `.act-card`'s `width` from `50%` to `75%`. What is its border-to-border width?
+      choices:
+        - 201px.
+        - 180px.
+        - 240px.
+      answer: 1
+      explanation: "`75%` of the containing block's 240px content width is 180px. With `border-box`, the card's padding and border are included in those 180px."
+      explanationExample:
+        css: |
+          body {
+            margin: 0;
+            padding: 16px;
+            color: #27213d;
+            background: #f4f3f8;
+            font-family: Arial, sans-serif;
+          }
+
+          .program {
+            box-sizing: content-box;
+            width: 240px;
+            padding: 12px;
+            border: 2px solid #624b98;
+            background: white;
+          }
+
+          .act-card {
+            box-sizing: border-box;
+            width: 75%;
+            padding: 8px;
+            border: 2px solid #287d8c;
+            background: #e8f4ee;
+          }
+    - prompt: "Starting independently from the original example, change only `.act-card` to `box-sizing: content-box`. What is its outer border-to-border width?"
+      choices:
+        - 136px.
+        - 120px.
+        - 140px.
+      answer: 2
+      explanation: The card's content width remains 120px. With `content-box`, its 8px padding on each side and 2px border on each side are added outside that width, making the outer width 140px.
+      explanationExample:
+        css: |
+          body {
+            margin: 0;
+            padding: 16px;
+            color: #27213d;
+            background: #f4f3f8;
+            font-family: Arial, sans-serif;
+          }
+
+          .program {
+            box-sizing: content-box;
+            width: 240px;
+            padding: 12px;
+            border: 2px solid #624b98;
+            background: white;
+          }
+
+          .act-card {
+            box-sizing: content-box;
+            width: 50%;
+            padding: 8px;
+            border: 2px solid #287d8c;
+            background: #e8f4ee;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 90
+  htmlBudget: 0
+  cssBudget: 0

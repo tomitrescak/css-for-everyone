@@ -1,0 +1,122 @@
+schemaVersion: 1
+levelId: 01-18-quiz-attribute-suffix-check
+kind: quiz
+learningObjectives:
+  - Predict which elements match an attribute-value suffix selector.
+  - Compare suffix, prefix, presence, and exact-value selectors for case-sensitive data attributes.
+quiz:
+  instructions: The first two questions use the original example. For each of the last three, apply the stated change independently to the original. Choose one answer and check it for feedback.
+  example:
+    title: Library event notices
+    description: A library page marks some event notices with a data-event value. Start each question from this original example.
+    html: |
+      <h1>Library events</h1>
+      <p data-event="art-evening">Painting</p>
+      <p data-event="music-evening">Drumming</p>
+      <p data-event="evening-preview">Preview</p>
+      <p data-event="dance-Evening">Dancing</p>
+      <p data-event="-evening">Evening welcome</p>
+      <p data-event="">Welcome desk</p>
+      <p>Opening</p>
+    css: |
+      body {
+        color: #222;
+        background: white;
+      }
+      [data-event$="-evening"] {
+        color: purple;
+      }
+  questions:
+    - prompt: In the original HTML, which notices match `[data-event]`?
+      choices:
+        - Painting, Drumming, Preview, Dancing, Evening welcome, and Welcome desk.
+        - Painting, Drumming, Preview, Dancing, and Evening welcome only.
+        - All seven notices, including Opening.
+      answer: 0
+      explanation: >-
+        `[data-event]` checks whether the attribute is present. The first six
+        notices have it, including Welcome desk with an empty value. Opening
+        does not have the attribute.
+    - prompt: In the original example, which notices have purple text?
+      choices:
+        - Painting and Drumming only.
+        - Painting, Drumming, Dancing, and Evening welcome.
+        - Painting, Drumming, and Evening welcome only.
+      answer: 2
+      explanation: Painting and Drumming end in lowercase `-evening`, and Evening welcome's whole value is `-evening`. Dancing ends in `-Evening` with a capital E, Preview has text after `evening`, and the empty or absent values do not match.
+    - prompt: >-
+        Starting from the original, replace `[data-event$="-evening"]` with
+        `[data-event^="evening"]`, leaving the declaration and HTML unchanged.
+        Which notices now have purple text?
+      choices:
+        - Preview only.
+        - Painting, Drumming, and Evening welcome only.
+        - Preview and Evening welcome only.
+      answer: 0
+      explanation: >-
+        `^=` matches values that start with `evening`. Only Preview starts with
+        that text. Evening welcome starts with a hyphen, and Painting and
+        Drumming start with other text, even though their values end in
+        `-evening`. The other notices do not match.
+      explanationExample:
+        css: |
+          body {
+            color: #222;
+            background: white;
+          }
+          [data-event^="evening"] {
+            color: purple;
+          }
+    - prompt: >-
+        Starting from the original, replace `[data-event$="-evening"]` with
+        `[data-event="-evening"]`, leaving the declaration and HTML unchanged.
+        Which notices now have purple text?
+      choices:
+        - Painting, Drumming, and Evening welcome.
+        - Evening welcome only.
+        - All six notices with `data-event`.
+      answer: 1
+      explanation: >-
+        `=` requires the whole value to be `-evening`, so only Evening welcome
+        matches. Painting and Drumming have extra text before that ending.
+        Presence alone would match all six marked notices.
+      explanationExample:
+        css: |
+          body {
+            color: #222;
+            background: white;
+          }
+          [data-event="-evening"] {
+            color: purple;
+          }
+    - prompt: >-
+        Starting from the original, change Dancing's value to `dance-evening`
+        and Drumming's value to `music-evening-extra`. Leave all other HTML
+        and all CSS unchanged. What happens to their text colors?
+      choices:
+        - Dancing becomes purple and Drumming becomes dark.
+        - Dancing stays dark and Drumming stays purple.
+        - Both become purple.
+      answer: 0
+      explanation: >-
+        These `data-event` values are case-sensitive. Dancing now ends in
+        lowercase `-evening` and becomes purple. Drumming has extra text after
+        `-evening`, so it no longer matches and becomes dark. Painting and
+        Evening welcome remain purple.
+      explanationExample:
+        html: |
+          <h1>Library events</h1>
+          <p data-event="art-evening">Painting</p>
+          <p data-event="music-evening-extra">Drumming</p>
+          <p data-event="evening-preview">Preview</p>
+          <p data-event="dance-evening">Dancing</p>
+          <p data-event="-evening">Evening welcome</p>
+          <p data-event="">Welcome desk</p>
+          <p>Opening</p>
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

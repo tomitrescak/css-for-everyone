@@ -1,0 +1,334 @@
+schemaVersion: 1
+levelId: 03-08-quiz-color-and-contrast-check
+kind: quiz
+learningObjectives:
+  - Predict when named, hexadecimal, and rgb() colors represent the same color.
+  - Predict how an alpha color appears over a stated background.
+  - Distinguish text color from background-color and choose a more readable text color.
+  - Identify when a status relies on color alone and add a visible text cue.
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example unless it says otherwise. Check your answer to see why and view the changed example.
+  example:
+    title: Garden concert poster
+    description: Read the Color and Contrast Check tutorial before answering. Each question starts from this original example unless it says otherwise.
+    html: |
+      <main class="poster">
+        <h1>Garden Concert</h1>
+
+        <p class="ticket-label">Early tickets</p>
+
+        <p class="chip named-chip">Named: navy</p>
+        <p class="chip hex-chip">Hex: #000080</p>
+        <p class="chip rgb-chip">RGB: rgb(0, 0, 128)</p>
+
+        <p class="shade">Half-black sample on the white poster</p>
+
+        <p class="status available">●</p>
+        <p class="status sold-out">●</p>
+      </main>
+    css: |
+      body {
+        margin: 0;
+        padding: 16px;
+        background-color: #f1eef5;
+        color: #30243b;
+        font: 16px/1.5 Arial, sans-serif;
+      }
+
+      .poster {
+        max-width: 30rem;
+        margin: 0 auto;
+        padding: 16px;
+        background-color: white;
+      }
+
+      h1 {
+        margin-top: 0;
+        color: navy;
+      }
+
+      .ticket-label {
+        padding: 8px;
+        color: white;
+        background-color: yellow;
+      }
+
+      .chip {
+        padding: 4px 8px;
+        color: white;
+      }
+
+      .named-chip { background-color: navy; }
+      .hex-chip { background-color: #000080; }
+      .rgb-chip { background-color: rgb(0, 0, 128); }
+
+      .shade {
+        padding: 8px;
+        color: black;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+
+      .status {
+        padding: 8px;
+        color: white;
+      }
+
+      .available { background-color: #166534; }
+      .sold-out { background-color: #b91c1c; }
+  questions:
+    - prompt: The three chips use `navy`, `#000080`, and `rgb(0, 0, 128)`. What do they show?
+      choices:
+        - All three show the same navy color.
+        - The `rgb()` chip is red because its first number is zero.
+        - Only `navy` sets a background color.
+      answer: 0
+      explanation: All three notations specify the same navy color. In `rgb(0, 0, 128)`, the numbers are red, green, and blue amounts; the last value produces the blue. The notation does not decide whether a value colors text or a background—that depends on the CSS property.
+    - prompt: >-
+        In the original example, what do `h1 { color: navy; }` and
+        `.poster { background-color: white; }` change?
+      choices:
+        - The heading text is navy; the poster's fill is white.
+        - The heading's fill is navy; the poster's text is white.
+        - Both declarations change text only.
+      answer: 0
+      explanation: >-
+        `color` sets text color; `background-color` sets an element's background
+        fill. The heading rule does not fill the heading's box, and the poster
+        rule does not set its text color.
+    - prompt: The poster behind `.shade` is white. What does `rgba(0, 0, 0, 0.5)` make the sample's background look like?
+      choices:
+        - Opaque black.
+        - Medium gray, as partly see-through black blends with white.
+        - White, because `0.5` makes the color invisible.
+      answer: 1
+      explanation: Alpha `0.5` is partly see-through, so the black blends with the white poster behind it and looks gray. Alpha `1` would be opaque; alpha `0` would be fully see-through.
+    - prompt: Start again from the original. Keep the label's yellow fill and markup, but make its white words easier to read. Which CSS change does that?
+      choices:
+        - Set `.ticket-label`'s `color` to `#30243b`.
+        - Set `.ticket-label`'s `background-color` to `#30243b`.
+        - Set `.ticket-label`'s `color` to `yellow`.
+      answer: 0
+      explanation: The label's white text does not stand out well against yellow. A dark text color contrasts more with the yellow while preserving the requested fill. Changing the background breaks the stated constraint; yellow text on a yellow background would be harder to distinguish.
+      explanationExample:
+        html: |
+          <main class="poster">
+            <h1>Garden Concert</h1>
+
+            <p class="ticket-label">Early tickets</p>
+
+            <p class="chip named-chip">Named: navy</p>
+            <p class="chip hex-chip">Hex: #000080</p>
+            <p class="chip rgb-chip">RGB: rgb(0, 0, 128)</p>
+
+            <p class="shade">Half-black sample on the white poster</p>
+
+            <p class="status available">●</p>
+            <p class="status sold-out">●</p>
+          </main>
+        css: |
+          body {
+            margin: 0;
+            padding: 16px;
+            background-color: #f1eef5;
+            color: #30243b;
+            font: 16px/1.5 Arial, sans-serif;
+          }
+
+          .poster {
+            max-width: 30rem;
+            margin: 0 auto;
+            padding: 16px;
+            background-color: white;
+          }
+
+          h1 {
+            margin-top: 0;
+            color: navy;
+          }
+
+          .ticket-label {
+            padding: 8px;
+            color: #30243b;
+            background-color: yellow;
+          }
+
+          .chip {
+            padding: 4px 8px;
+            color: white;
+          }
+
+          .named-chip { background-color: navy; }
+          .hex-chip { background-color: #000080; }
+          .rgb-chip { background-color: rgb(0, 0, 128); }
+
+          .shade {
+            padding: 8px;
+            color: black;
+            background-color: rgba(0, 0, 0, 0.5);
+          }
+
+          .status {
+            padding: 8px;
+            color: white;
+          }
+
+          .available { background-color: #166534; }
+          .sold-out { background-color: #b91c1c; }
+    - prompt: In this poster, green means tickets are available and red means sold out. The two bands currently contain only a dot. Starting again from the original, which HTML change makes the status understandable without relying on color?
+      choices:
+        - Put visible words—“Tickets available” and “Sold out”—inside the matching status bands.
+        - Make the green brighter and the red darker, but leave the bands without words.
+        - Add the same star symbol to both bands, but leave them without words.
+      answer: 0
+      explanation: Visible status words explain the meaning even when readers cannot distinguish the colors. Changing shades still relies on color alone, and identical stars do not say which status applies.
+      explanationExample:
+        html: |
+          <main class="poster">
+            <h1>Garden Concert</h1>
+
+            <p class="ticket-label">Early tickets</p>
+
+            <p class="chip named-chip">Named: navy</p>
+            <p class="chip hex-chip">Hex: #000080</p>
+            <p class="chip rgb-chip">RGB: rgb(0, 0, 128)</p>
+
+            <p class="shade">Half-black sample on the white poster</p>
+
+            <p class="status available">Tickets available</p>
+            <p class="status sold-out">Sold out</p>
+          </main>
+        css: |
+          body {
+            margin: 0;
+            padding: 16px;
+            background-color: #f1eef5;
+            color: #30243b;
+            font: 16px/1.5 Arial, sans-serif;
+          }
+
+          .poster {
+            max-width: 30rem;
+            margin: 0 auto;
+            padding: 16px;
+            background-color: white;
+          }
+
+          h1 {
+            margin-top: 0;
+            color: navy;
+          }
+
+          .ticket-label {
+            padding: 8px;
+            color: white;
+            background-color: yellow;
+          }
+
+          .chip {
+            padding: 4px 8px;
+            color: white;
+          }
+
+          .named-chip { background-color: navy; }
+          .hex-chip { background-color: #000080; }
+          .rgb-chip { background-color: rgb(0, 0, 128); }
+
+          .shade {
+            padding: 8px;
+            color: black;
+            background-color: rgba(0, 0, 0, 0.5);
+          }
+
+          .status {
+            padding: 8px;
+            color: white;
+          }
+
+          .available { background-color: #166534; }
+          .sold-out { background-color: #b91c1c; }
+    - prompt: Start again from the original. Change only the last number in `.shade` from `0.5` to `1`. The poster behind it is still white. What happens?
+      choices:
+        - The sample becomes opaque black.
+        - It stays medium gray.
+        - It becomes see-through, showing the white poster.
+      answer: 0
+      explanation: Alpha `1` is fully opaque. The sample's black background no longer blends with the white poster behind it. The medium-gray result came from the original, partly see-through `0.5` value.
+      explanationExample:
+        html: |
+          <main class="poster">
+            <h1>Garden Concert</h1>
+
+            <p class="ticket-label">Early tickets</p>
+
+            <p class="chip named-chip">Named: navy</p>
+            <p class="chip hex-chip">Hex: #000080</p>
+            <p class="chip rgb-chip">RGB: rgb(0, 0, 128)</p>
+
+            <p class="shade">Half-black sample on the white poster</p>
+
+            <p class="status available">●</p>
+            <p class="status sold-out">●</p>
+          </main>
+        css: |
+          body {
+            margin: 0;
+            padding: 16px;
+            background-color: #f1eef5;
+            color: #30243b;
+            font: 16px/1.5 Arial, sans-serif;
+          }
+
+          .poster {
+            max-width: 30rem;
+            margin: 0 auto;
+            padding: 16px;
+            background-color: white;
+          }
+
+          h1 {
+            margin-top: 0;
+            color: navy;
+          }
+
+          .ticket-label {
+            padding: 8px;
+            color: white;
+            background-color: yellow;
+          }
+
+          .chip {
+            padding: 4px 8px;
+            color: white;
+          }
+
+          .named-chip { background-color: navy; }
+          .hex-chip { background-color: #000080; }
+          .rgb-chip { background-color: rgb(0, 0, 128); }
+
+          .shade {
+            padding: 8px;
+            color: black;
+            background-color: rgba(0, 0, 0, 1);
+          }
+
+          .status {
+            padding: 8px;
+            color: white;
+          }
+
+          .available { background-color: #166534; }
+          .sold-out { background-color: #b91c1c; }
+scoring:
+  parSeconds: 60
+  htmlBudget: 100
+  cssBudget: 40
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+  interactive: false
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: false
+  readonlyCss: false

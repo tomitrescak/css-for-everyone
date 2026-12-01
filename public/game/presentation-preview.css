@@ -134,7 +134,48 @@ body>.reveal .slides ul,
 .presentationDeck .slides ol,
 body>.reveal .slides ol {
   margin: 0.5em 0;
-  padding-left: 1.25em;
+  padding-left: 2em;
+}
+
+.presentationDeck .slides .separator,
+body>.reveal .slides .separator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin: 1em 0;
+  color: #a9dceb;
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.presentationDeck .slides .separator::before,
+body>.reveal .slides .separator::before,
+.presentationDeck .slides .separator::after,
+body>.reveal .slides .separator::after {
+  content: "";
+  flex: 1 1 32px;
+  min-width: 12px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #5dd5ff99);
+}
+
+.presentationDeck .slides .separator::after,
+body>.reveal .slides .separator::after {
+  background: linear-gradient(to left, transparent, #5dd5ff99);
+}
+
+.presentationDeck .slides .separator > img,
+body>.reveal .slides .separator > img {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  margin: 0;
+  object-fit: contain;
 }
 
 .presentationDeck .slides code,
@@ -144,19 +185,128 @@ body>.reveal .slides code {
   font-size: 1em;
 }
 
+/* Code blocks can opt into a window card with .window. */
 .presentationDeck .slides pre,
 body>.reveal .slides pre {
+  --code-frame: 0px;
+  position: relative;
+  box-sizing: border-box;
   width: 100%;
   margin: 0.5em 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
   font-family: var(--r-code-font);
   font-size: 18px;
   line-height: 1.35;
+}
+
+.presentationDeck .slides pre:is(.window, :has(> code.window)),
+body>.reveal .slides pre:is(.window, :has(> code.window)) {
+  border-radius: 10px;
+}
+
+/* Traffic-light buttons */
+.presentationDeck .slides pre:is(.window.buttons, :has(> code.window.buttons))::before,
+body>.reveal .slides pre:is(.window.buttons, :has(> code.window.buttons))::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--code-frame) + 11px);
+  left: calc(var(--code-frame) + 14px);
+  width: 52px;
+  height: 12px;
+  background:
+    radial-gradient(circle at 6px 6px, #ff5f57 5.5px, transparent 6px),
+    radial-gradient(circle at 26px 6px, #febc2e 5.5px, transparent 6px),
+    radial-gradient(circle at 46px 6px, #28c840 5.5px, transparent 6px);
+  pointer-events: none;
+}
+
+/* Window title derived from the code language */
+.presentationDeck .slides pre:is(.window, :has(> code.window))::after,
+body>.reveal .slides pre:is(.window, :has(> code.window))::after {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--code-frame) + 8px);
+  right: var(--code-frame);
+  left: var(--code-frame);
+  color: #ffffffb3;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.presentationDeck .slides pre:is(.window, :has(> code.window)):has(> code.html)::after,
+body>.reveal .slides pre:is(.window, :has(> code.window)):has(> code.html)::after {
+  content: "index.html";
+}
+
+.presentationDeck .slides pre:is(.window, :has(> code.window)):has(> code.css)::after,
+body>.reveal .slides pre:is(.window, :has(> code.window)):has(> code.css)::after {
+  content: "styles.css";
+}
+
+.presentationDeck .slides pre:is(.window, :has(> code.window)):has(> code.javascript)::after,
+body>.reveal .slides pre:is(.window, :has(> code.window)):has(> code.javascript)::after,
+.presentationDeck .slides pre:is(.window, :has(> code.window)):has(> code.js)::after,
+body>.reveal .slides pre:is(.window, :has(> code.window)):has(> code.js)::after {
+  content: "script.js";
 }
 
 .presentationDeck .slides pre code,
 body>.reveal .slides pre code {
   font-size: 1em;
   line-height: inherit;
+}
+
+.presentationDeck .slides .rendered-result,
+body>.reveal .slides .rendered-result {
+  position: relative;
+  margin: 0.5em 0;
+  padding: 40px 18px 16px;
+  border: 1px solid #ffffff2e;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #2a2d3ee6 0%, #1a1c28eb 100%);
+  box-shadow: 0 10px 28px #00000066, inset 0 1px 0 #ffffff14;
+}
+
+.presentationDeck .slides .rendered-result::before,
+body>.reveal .slides .rendered-result::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 14px;
+  width: 52px;
+  height: 12px;
+  background:
+    radial-gradient(circle at 6px 6px, #ff5f57 5.5px, transparent 6px),
+    radial-gradient(circle at 26px 6px, #febc2e 5.5px, transparent 6px),
+    radial-gradient(circle at 46px 6px, #28c840 5.5px, transparent 6px);
+  pointer-events: none;
+}
+
+.presentationDeck .slides .rendered-result::after,
+body>.reveal .slides .rendered-result::after {
+  content: "Rendered result";
+  position: absolute;
+  top: 8px;
+  right: 0;
+  left: 0;
+  color: #ffffffb3;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.presentationDeckWide,
+.presentationDeckWide .slides p,
+.presentationDeckWide .slides li,
+.presentationDeckWide .slides pre {
+  font-size: 22px;
 }
 
 .presentationDeck .controls button,
@@ -249,7 +399,7 @@ body>.reveal .slides .info-block,
 .presentationDeck .slides .info-block p,
 body>.reveal .slides .info-block p {
   color: #c0d1e7;
-  font-size: 14px !important;
+  font-size: 18px !important;
 }
 
 .presentationDeck .slides blockquote img,
@@ -285,9 +435,43 @@ body>.reveal .slides section>iframe {
 body>.reveal pre code.hljs {
   display: block;
   overflow-x: auto;
-  padding: 0.5em;
-  background: #1e1e1e;
-  color: #d4d4d4;
+  box-sizing: border-box;
+  max-height: none;
+  padding: 16px 18px;
+  border-radius: 0;
+  background: #22232f;
+  box-shadow: 0 8px 20px #00000059;
+  color: #f1f5f9;
+}
+
+.presentationDeck pre:is(.window, :has(> code.window)) code.hljs,
+body>.reveal pre:is(.window, :has(> code.window)) code.hljs {
+  padding: 40px 18px 16px;
+  border: 1px solid #ffffff2e;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #2a2d3ee6 0%, #1a1c28eb 100%);
+  box-shadow: 0 10px 28px #00000066, inset 0 1px 0 #ffffff14;
+  backdrop-filter: blur(6px);
+  color: #f1f5f9;
+}
+
+.presentationDeck pre code.hljs::-webkit-scrollbar,
+body>.reveal pre code.hljs::-webkit-scrollbar {
+  height: 6px;
+}
+
+.presentationDeck pre code.hljs::-webkit-scrollbar-thumb,
+body>.reveal pre code.hljs::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #ffffff33;
+}
+
+.presentationDeck pre .hljs-ln-numbers,
+body>.reveal pre .hljs-ln-numbers {
+  padding-right: 0.9em;
+  color: #ffffff59;
+  text-align: right;
+  user-select: none;
 }
 
 /* Reveal injects this rule into document.head, outside the preview's shadow root. */
@@ -298,7 +482,7 @@ body>.reveal .hljs-ln-n::before {
 
 .presentationDeck .hljs-tag,
 body>.reveal .hljs-tag {
-  color: #808080;
+  color: #fbbf24;
 }
 
 .presentationDeck .hljs-name,
@@ -311,14 +495,14 @@ body>.reveal .hljs-selector-class,
 body>.reveal .hljs-selector-id,
 .presentationDeck .hljs-selector-pseudo,
 body>.reveal .hljs-selector-pseudo {
-  color: #569cd6;
+  color: #67e8f9;
 }
 
 .presentationDeck .hljs-attr,
 body>.reveal .hljs-attr,
 .presentationDeck .hljs-attribute,
 body>.reveal .hljs-attribute {
-  color: #9cdcfe;
+  color: #c4b5fd;
 }
 
 .presentationDeck .hljs-string,
@@ -329,19 +513,19 @@ body>.reveal .hljs-literal,
 body>.reveal .hljs-keyword,
 .presentationDeck .hljs-built_in,
 body>.reveal .hljs-built_in {
-  color: #ce9178;
+  color: #a3e635;
 }
 
 .presentationDeck .hljs-number,
 body>.reveal .hljs-number {
-  color: #b5cea8;
+  color: #f9a8d4;
 }
 
 .presentationDeck .hljs-comment,
 body>.reveal .hljs-comment,
 .presentationDeck .hljs-quote,
 body>.reveal .hljs-quote {
-  color: #6a9955;
+  color: #94a3b8;
   font-style: italic;
 }
 
@@ -349,12 +533,20 @@ body>.reveal .hljs-quote {
 body>.reveal .hljs-punctuation,
 .presentationDeck .hljs-operator,
 body>.reveal .hljs-operator {
-  color: #dcdcdc;
+  color: #fbbf24;
 }
 
-code.small {
-  font-size: 14px !important;
-}
+code.medium { font-size: 95% !important; }
+code.small,
+code.s { font-size: 90% !important; }
+code.xs { font-size: 85% !important; }
+code.\32 xs { font-size: 80% !important; }
+code.\33 xs { font-size: 75% !important; }
+code.\34 xs { font-size: 70% !important; }
+code.\35 xs { font-size: 65% !important; }
+code.\36 xs { font-size: 60% !important; }
+code.\37 xs { font-size: 55% !important; }
+code.\38 xs { font-size: 50% !important; }
 
 code.smaller {
   font-size: 12px !important;
@@ -413,11 +605,15 @@ code.tiny {
 .mb-4 {
   margin-bottom: 16px !important;
 }
-/* Question / answer blocks: the icon and label come from pseudo-elements, so both label columns share one width. */
+/* Callout labels share one column; their icons are decorative masks. */
 .presentationDeck .slides .qa,
-body>.reveal .slides .qa {
+body>.reveal .slides .qa,
+.presentationDeck .slides blockquote.info,
+body>.reveal .slides blockquote.info,
+.presentationDeck .slides blockquote.warning,
+body>.reveal .slides blockquote.warning {
   --qa-icon: url(/icons/question.svg);
-  --qa-label: "Question:";
+  --qa-label: "Question";
   position: relative;
   display: grid;
   grid-template-columns: 8.5em 1fr;
@@ -428,40 +624,108 @@ body>.reveal .slides .qa {
   border-radius: 6px;
   background: #ffffff0d;
   color: #c0d1e7;
-  font-size: 14px;
+  font-size: 18px !important;
   line-height: 1.45;
+}
+
+.presentationDeck .slides .qa.question,
+body>.reveal .slides .qa.question {
+  background: #5dd5ff33;
+  color: #e4f6ff;
 }
 
 .presentationDeck .slides .qa.answer,
 body>.reveal .slides .qa.answer {
   --qa-icon: url(/icons/brain.svg);
-  --qa-label: "Answer:";
+  --qa-label: "Answer";
   background: #519d5133;
 }
 
+.presentationDeck .slides blockquote.info,
+body>.reveal .slides blockquote.info {
+  --qa-icon: url(/icons/info.svg);
+  grid-template-columns: 24px 1fr;
+  background: #5dd5ff33;
+}
+
+.presentationDeck .slides blockquote.warning,
+body>.reveal .slides blockquote.warning {
+  --qa-icon: url(/icons/warning.svg);
+  --qa-label: "Warning:";
+  background: #d69a2733;
+}
+
 .presentationDeck .slides .qa::before,
-body>.reveal .slides .qa::before {
+body>.reveal .slides .qa::before,
+.presentationDeck .slides blockquote.info::before,
+body>.reveal .slides blockquote.info::before,
+.presentationDeck .slides blockquote.warning::before,
+body>.reveal .slides blockquote.warning::before {
   content: var(--qa-label);
+  align-self: center;
   padding-left: 32px;
   color: #e9f4ff;
+  font-size: 18px !important;
   font-weight: 700;
 }
 
+.presentationDeck .slides blockquote.info::before,
+body>.reveal .slides blockquote.info::before {
+  content: none;
+}
+
 .presentationDeck .slides .qa::after,
-body>.reveal .slides .qa::after {
+body>.reveal .slides .qa::after,
+.presentationDeck .slides blockquote.info::after,
+body>.reveal .slides blockquote.info::after,
+.presentationDeck .slides blockquote.warning::after,
+body>.reveal .slides blockquote.warning::after {
   content: "";
   position: absolute;
-  top: 10px;
+  top: 50%;
   left: 12px;
   width: 24px;
   height: 24px;
   background: #e9f4ff;
   mask: var(--qa-icon) center / contain no-repeat;
+  transform: translateY(-50%);
 }
 
 .presentationDeck .slides .qa p,
-body>.reveal .slides .qa p {
+body>.reveal .slides .qa p,
+.presentationDeck .slides blockquote.info p,
+body>.reveal .slides blockquote.info p,
+.presentationDeck .slides blockquote.warning p,
+body>.reveal .slides blockquote.warning p {
   margin: 0;
   color: inherit;
-  font-size: inherit;
+  font-size: 18px !important;
+}
+
+.presentationDeck .slides blockquote.qa,
+body>.reveal .slides blockquote.qa,
+.presentationDeck .slides blockquote.info,
+body>.reveal .slides blockquote.info,
+.presentationDeck .slides blockquote.warning,
+body>.reveal .slides blockquote.warning {
+  width: auto;
+  font-style: normal;
+  box-shadow: none;
+}
+
+.presentationDeck .slides blockquote.qa>p,
+body>.reveal .slides blockquote.qa>p,
+.presentationDeck .slides blockquote.info>p,
+body>.reveal .slides blockquote.info>p,
+.presentationDeck .slides blockquote.warning>p,
+body>.reveal .slides blockquote.warning>p {
+  display: block;
+  text-align: left;
+}
+
+.presentationDeck .slides blockquote.info>p,
+body>.reveal .slides blockquote.info>p,
+.presentationDeck .slides blockquote.warning>p,
+body>.reveal .slides blockquote.warning>p {
+  grid-column: 2;
 }

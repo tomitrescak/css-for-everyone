@@ -1,0 +1,41 @@
+/* Keep the route slots and landing in place, even for indirect selectors. */
+main.level > .left {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+main.level > #landing {
+  margin-left: 0 !important;
+  margin-right: 24px !important;
+}
+
+main.level > .left > .worked,
+main.level > .left > .bridge {
+  margin: 0 !important;
+}
+
+/* Removing the learner's portal rule must not remove the starting gap. */
+#portal {
+  margin-left: 80px;
+}
+
+/* Portal padding can otherwise create a step that bypasses the margin task. */
+main.level > #portal {
+  padding: 0 !important;
+}
+
+/* A width over 60px extends this lethal guard across the excess. Unlike
+   overflow clipping, the guard participates in runner collision detection. */
+.padding-guard {
+  position: absolute !important;
+  left: 54px !important;
+  top: -40px !important;
+  width: max(0px, calc(100% - 54px)) !important;
+  min-width: 0 !important;
+  height: 40px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: repeating-linear-gradient(135deg, #ed5466 0 6px, #4a1b30 6px 12px) !important;
+}

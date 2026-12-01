@@ -1,0 +1,28 @@
+schemaVersion: 1
+levelId: 04-07-outline-illusion
+kind: runner
+learningObjectives:
+  - Apply a non-zero solid border to the bridge so it supports the runner.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 20
+  htmlBudget: 51
+  cssBudget: 6
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  allowedSelectors:
+    - .bridge
+    - "#bridge"
+  allowedProperties:
+    - "border-top: 0 solid #251d4b"
+    - "border-top: 3px solid #251d4b"
+    - "border: 3px solid #251d4b"

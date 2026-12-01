@@ -1,0 +1,45 @@
+schemaVersion: 1
+levelId: 05-10-builder-festival-action-buttons
+kind: builder
+learningObjectives:
+  - Apply shared padding and borders to a link and buttons with a class selector.
+  - Use the disabled pseudo-class to style the supplied disabled button.
+  - Check keyboard focus and the supplied disabled control's native behavior.
+builder:
+  instructions: >-
+    Match the three controls at both viewport sizes. Set shared padding and
+    borders, then style the disabled button. Check keyboard focus, hover, and
+    the disabled state manually.
+  viewports:
+    - width: 360
+      height: 500
+    - width: 640
+      height: 500
+  references:
+    - width: 360
+      height: 500
+      image: /game/levels/05-10-builder-festival-action-buttons/references/360x500-reference.png
+      mask: /game/levels/05-10-builder-festival-action-buttons/references/360x500-mask.png
+    - width: 640
+      height: 500
+      image: /game/levels/05-10-builder-festival-action-buttons/references/640x500-reference.png
+      mask: /game/levels/05-10-builder-festival-action-buttons/references/640x500-mask.png
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 240
+  htmlBudget: 60
+  cssBudget: 7
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .control
+    - .control:disabled
+  allowedProperties:
+    - padding
+    - border
+    - background-color

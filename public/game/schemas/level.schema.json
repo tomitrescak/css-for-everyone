@@ -22,10 +22,10 @@
 			}
 		},
 		"kind": {
-			"enum": ["runner", "quiz", "boss"],
+			"enum": ["runner", "quiz", "builder", "boss"],
 			"default": "runner"
 		},
-		"boss": {
+		"builder": {
 			"type": "object",
 			"additionalProperties": false,
 			"required": ["instructions", "viewports"],
@@ -54,12 +54,14 @@
 						"properties": {
 							"width": { "type": "integer", "minimum": 200, "maximum": 2400 },
 							"height": { "type": "integer", "minimum": 200, "maximum": 1600 },
-							"image": { "type": "string", "minLength": 1 }
+							"image": { "type": "string", "minLength": 1 },
+							"mask": { "type": "string", "minLength": 1 }
 						}
 					}
 				}
 			}
 		},
+		"boss": { "$ref": "#/properties/builder", "deprecated": true },
 		"quiz": {
 			"type": "object",
 			"additionalProperties": false,
@@ -199,6 +201,16 @@
 			"additionalProperties": false,
 			"default": {},
 			"properties": {
+				"allowedSelectors": {
+					"type": "array",
+					"default": [],
+					"items": { "type": "string", "minLength": 1 }
+				},
+				"allowedProperties": {
+					"type": "array",
+					"default": [],
+					"items": { "type": "string", "minLength": 1 }
+				},
 				"forbiddenSelectors": {
 					"type": "array",
 					"default": [],

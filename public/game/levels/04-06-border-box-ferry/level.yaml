@@ -1,0 +1,35 @@
+schemaVersion: 1
+levelId: 04-06-border-box-ferry
+learningObjectives:
+  - Compare the border-box widths produced by the two box-sizing values for the
+    same dimensions.
+  - Apply content-box to the ferry while preserving its width and the reference
+    platform.
+kind: runner
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 20
+  htmlBudget: 57
+  cssBudget: 6
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: true
+  readonlyCss: false
+  allowedSelectors:
+    - .ferry
+    - "#ferry"
+  allowedProperties:
+    - "width: 100px"
+    - "height: 14px"
+    - "padding: 0 45px"
+    - "box-sizing: border-box"
+    - "box-sizing: content-box"

@@ -1,0 +1,14 @@
+/* The supplied variable lets an attribute selector color the teleport tile. */
+.block.teleport {
+  background-color: var(--route-color, transparent);
+}
+
+.block.teleport.route-decoy {
+  position: absolute;
+  left: 500px;
+  top: 180px;
+}
+
+:where(.route-decoy) {
+  --route-color: #7446a8;
+}

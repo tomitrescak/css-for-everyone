@@ -7,10 +7,12 @@ description: Design, review, or revise playable Gem Runner levels, web-design Tu
 
 Use the [Introduction case study and examples](references/introduction.md) as a style reference, not a template to copy literally. Use the activity-first lesson skill for course-level sequencing; a single runner challenge is not necessarily an entire lesson.
 
+For a builder, replace the runner-specific physics and run checks below with the builder contract in `games/gem-runner.md`: teach a small coherent increment in the tutorial, then apply it to the festival project using starter and reference designs. Prefer meaningful runners, but choose the order and number of runners and builders for the topic rather than requiring a fixed pattern; put the quiz last, after the instruction and practice it assesses. Split larger topics into manageable increments. Verify actual reference and mask generation, starter and solution scores at each viewport, and nonvisual criteria such as structure, keyboard access and reflow independently; a screenshot score alone cannot prove the CSS mechanism or accessibility.
+
 ## Design from the run backward
 
 1. Read the active campaign index, adjacent levels, [Gem Runner documentation](../../../games/gem-runner.md), schemas, and current runner behavior. Check the actual renderer and tile definitions instead of inheriting claims from old decks or examples.
-2. Pick one new CSS selector or property. Design a short, deterministic run where one visible failure makes that concept useful. The learner changes the world, not the runner's controls. For introductory levels, use an uncluttered route and one broken part next to a working example.
+2. Introduce a small coherent CSS idea or combine previously taught ideas in a meaningful challenge. Design a short, deterministic run where visible failures make the target outcomes useful. Check that winning demonstrates each assessed outcome, including by testing shortcuts that omit one. The learner changes the world, not the runner's controls. For introductory levels, use an uncluttered route and one broken part next to a working example.
 3. Before writing a new level, follow the runner authoring approval process: research the CSS topic, propose the full tutorial, objective and hint sequence, playable layout, editable code, reference solution and budgets, and ask for approval and world placement.
 4. On approval, author the registered level, starter HTML/CSS, referenced solution files, and localized Tutorial and Objective. Try the less elegant fix as well as the intended one if the hints teach a trade-off. Verify budgets with the whole-source counter. Do not equate reaching the portal with a perfect score.
 

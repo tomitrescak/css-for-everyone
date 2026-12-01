@@ -13,6 +13,10 @@ import {
 	useState,
 } from "react";
 import styles from "./game-screen.module.css";
+import {
+	MarkdownAttributes,
+	prepareMarkdownCodeAttributes,
+} from "./markdown-attributes";
 
 export interface PilotSlot {
 	region: string;
@@ -255,7 +259,8 @@ function RevealPresentation({
 				keyboardCondition: "focused",
 				transition: "fade",
 				backgroundTransition: "none",
-				plugins: [MarkdownModule.default],
+				markdown: { walkTokens: prepareMarkdownCodeAttributes },
+				plugins: [MarkdownModule.default, MarkdownAttributes],
 			});
 			deck = instance;
 			void instance.initialize({

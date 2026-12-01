@@ -1,0 +1,28 @@
+schemaVersion: 1
+levelId: 05-06-max-width-route
+kind: runner
+learningObjectives:
+  - Apply max-width to limit a requested width relative to a containing block.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 30
+  htmlBudget: 60
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  allowedSelectors:
+    - .panel
+    - "#panel"
+  allowedProperties:
+    - "max-width: none"
+    - "max-width: 200px"
+    - "max-width: 100%"

@@ -1,0 +1,29 @@
+schemaVersion: 1
+levelId: 08-05-rgba-teleport-route
+kind: runner
+learningObjectives:
+  - Choose the alpha in an rgba() background color to match a specified destination.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 15
+  htmlBudget: 78
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 1
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  allowedSelectors:
+    - .block.teleport.launch
+  allowedProperties:
+    - "background-color: rgba(32, 112, 180, 1)"
+    - "background-color: rgba(32, 112, 180, 0.5)"
+    - "background-color: rgba(32, 112, 180, 0.25)"
+  forbiddenSelectors: []
+  forbiddenProperties: []

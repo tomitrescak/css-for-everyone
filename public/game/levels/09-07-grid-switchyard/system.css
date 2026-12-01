@@ -1,0 +1,12 @@
+.route {
+  display: grid;
+  grid-template-columns: 70px 180px 70px;
+  grid-auto-rows: 20px;
+  width: max-content;
+  flex: none;
+}
+
+.route .bridge {
+  width: 70px;
+  height: 20px;
+}

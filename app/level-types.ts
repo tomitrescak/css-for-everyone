@@ -16,19 +16,20 @@ export interface LevelScoring {
   cssBudget: number;
 }
 
-export interface BossViewport {
+export interface BuilderViewport {
   width: number;
   height: number;
 }
 
-export interface BossReferenceImage extends BossViewport {
+export interface BuilderReferenceImage extends BuilderViewport {
   image: string;
+  mask?: string;
 }
 
-export interface BossLevelSettings {
+export interface BuilderLevelSettings {
   instructions: string;
-  viewports: BossViewport[];
-  references: BossReferenceImage[];
+  viewports: BuilderViewport[];
+  references: BuilderReferenceImage[];
 }
 
 export interface QuizQuestion {
@@ -62,6 +63,8 @@ export interface QuizLevelSettings {
 export interface LevelRestrictions {
   forbiddenSelectors: string[];
   forbiddenProperties: string[];
+  allowedSelectors?: string[];
+  allowedProperties?: string[];
   readonlyHtml?: boolean;
   readonlyCss?: boolean;
 }
@@ -90,6 +93,8 @@ export function normalizeLevelRestrictions(restrictions?: Partial<LevelRestricti
     ...restrictions,
     forbiddenSelectors: (restrictions?.forbiddenSelectors ?? []).map((entry) => entry.trim()).filter(Boolean),
     forbiddenProperties: (restrictions?.forbiddenProperties ?? []).map((entry) => entry.trim()).filter(Boolean),
+    allowedSelectors: (restrictions?.allowedSelectors ?? []).map((entry) => entry.trim()).filter(Boolean),
+    allowedProperties: (restrictions?.allowedProperties ?? []).map((entry) => entry.trim()).filter(Boolean),
     readonlyHtml: restrictions?.readonlyHtml ?? false,
     readonlyCss: restrictions?.readonlyCss ?? false,
   };
@@ -101,22 +106,32 @@ export interface CampaignLevelSummary {
   worldId?: string;
   worldName?: string;
   hidden?: boolean;
-  kind?: "runner" | "quiz" | "boss";
+  kind?: "runner" | "quiz" | "builder";
   title: string;
   shortDescription: string;
 }
 
 export function levelKindLabel(kind: CampaignLevelSummary["kind"]) {
-  return kind === "boss" ? "builder" : kind ?? "runner";
+  return kind ?? "runner";
 }
 
 export function levelTitleLabel(level: Pick<CampaignLevelSummary, "kind" | "title">) {
-  return level.kind === "boss" ? level.title.replace(/^boss(?=\s*:)/i, "Builder") : level.title;
+  return level.kind === "builder" ? level.title.replace(/^boss(?=\s*:)/i, "Builder") : level.title;
+}
+
+export function normalizeBuilderObjective(markdown: string, kind: LegacyLevelKind) {
+  return kind === "boss" ? markdown.replace(/^(#{1,6}\s+)boss(?=\s*:)/im, "$1Builder") : markdown;
+}
+
+export type LegacyLevelKind = CampaignLevelSummary["kind"] | "boss";
+
+export function normalizeLevelKind(kind: LegacyLevelKind): CampaignLevelSummary["kind"] {
+  return kind === "boss" ? "builder" : kind;
 }
 
 export interface CampaignLevel extends CampaignLevelSummary {
   learningObjectives: string[];
-  boss?: BossLevelSettings;
+  builder?: BuilderLevelSettings;
   quiz?: QuizLevelSettings;
   objectiveHtml: string;
   tutorialHtml: string;

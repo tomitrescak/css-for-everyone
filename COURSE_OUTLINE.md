@@ -28,11 +28,11 @@ Every lesson follows this pattern:
 7. Complete an end-of-lesson quiz.
 8. Apply the lesson through a project milestone.
 
-### Authoring quizzes and boss challenges
+### Authoring quizzes and builder challenges
 
-In the level admin, choose **Quiz** or **Boss** when creating a level. For quizzes, use the **Quiz** tab to add questions and options. Mark at least one correct option per question. If you mark several, learners must select all of them and no others. The optional stylesheet is confined to the question area; target `.quiz-question`, `.quiz-prompt`, or `.quiz-option`.
+In the level admin, choose **Quiz** or **Builder** when creating a level. For quizzes, use the **Quiz** tab to add questions and options. Mark at least one correct option per question. If you mark several, learners must select all of them and no others. The optional stylesheet is confined to the question area; target `.quiz-question`, `.quiz-prompt`, or `.quiz-option`.
 
-For boss challenges, edit the expected design in the **HTML** and **CSS** tabs. **Save** renders and stores a PNG comparison image for each viewport listed under **Options**. Save again after changing the design or viewport sizes.
+For builder challenges, edit the initial and expected designs in the **HTML** and **CSS** tabs. **Save** renders a PNG reference and a mask of changed pixels for each viewport listed under **Options**. Each viewport must have at least one changed pixel. Save again after changing either design or the viewport sizes.
 
 ## Lesson 1 — Introduction to CSS
 

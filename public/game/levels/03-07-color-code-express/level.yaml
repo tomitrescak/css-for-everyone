@@ -1,0 +1,28 @@
+schemaVersion: 1
+levelId: 03-07-color-code-express
+kind: runner
+learningObjectives:
+  - Set a platform's background-color using a named or hexadecimal color.
+  - Distinguish a computed background color from a background image and an HTML data attribute.
+  - Match the token-free teleport start to one unique grounded destination.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 12
+  htmlBudget: 77
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties:
+    - transform
+    - scale
+    - zoom
+  readonlyHtml: true
+  readonlyCss: false

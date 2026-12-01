@@ -1,0 +1,98 @@
+schemaVersion: 1
+levelId: 07-09-quiz-text-shadow-check
+kind: quiz
+learningObjectives:
+  - Predict text shadow direction, blur, and color from a declaration.
+  - Check heading readability without relying on its text shadow.
+quiz:
+  instructions: Choose one answer for each question. Start each question from the original example. Check your answer for feedback.
+  example:
+    title: Library event notice
+    description: A library page announces an evening event. The heading has a shadow; the event detail does not.
+    html: |
+      <section class="notice">
+        <h2 class="title">Evening music</h2>
+        <p>Friday at the library</p>
+      </section>
+    css: |
+      .notice {
+        padding: 16px;
+        background: #fff8e8;
+        color: #24213d;
+      }
+      .title {
+        text-shadow: 3px 4px 2px #8b4960;
+      }
+  questions:
+    - prompt: In the original heading's shadow, what do `3px` and `4px` specify?
+      choices:
+        - 3px right and 4px down.
+        - 3px down and 4px right.
+        - 3px blur and 4px right.
+      answer: 0
+      explanation: The first length is the horizontal offset, 3px right. The second is the vertical offset, 4px down. The third length sets blur.
+    - prompt: In the original example, what does the `.title` shadow appear behind?
+      choices:
+        - The heading's letters, not the surrounding notice box.
+        - The outside of the notice box, not the heading's letters.
+        - Both the heading's letters and every letter in the event detail.
+      answer: 0
+      explanation: The `.title` rule matches the heading. Its `text-shadow` paints behind the heading's letters, not around the notice box. The separate paragraph does not match `.title`.
+    - prompt: "Change only the heading's declaration to `text-shadow: -3px -4px 2px #8b4960;`. Where is its shadow relative to the letters?"
+      choices:
+        - 3px left and 4px up.
+        - 3px right and 4px down.
+        - 3px left and 4px down.
+      answer: 0
+      explanation: The first offset is horizontal and the second vertical. Their negative signs move the shadow 3px left and 4px up; blur and shadow color stay the same.
+      explanationExample:
+        css: |
+          .notice {
+            padding: 16px;
+            background: #fff8e8;
+            color: #24213d;
+          }
+          .title {
+            text-shadow: -3px -4px 2px #8b4960;
+          }
+    - prompt: "Change only the heading's declaration to `text-shadow: 3px 4px 8px blue;`. What shadow does the heading have now?"
+      choices:
+        - It is 3px right and 4px down, with 8px blur and a blue shadow color.
+        - It is 8px right and 3px down, with 4px blur and the original shadow color.
+        - The heading letters turn blue and the shadow disappears.
+      answer: 0
+      explanation: The first two lengths still place the shadow 3px right and 4px down. The third length now specifies 8px blur, and `blue` sets the shadow color, not the heading's text color.
+      explanationExample:
+        css: |
+          .notice {
+            padding: 16px;
+            background: #fff8e8;
+            color: #24213d;
+          }
+          .title {
+            text-shadow: 3px 4px 8px blue;
+          }
+    - prompt: "Change only the heading's declaration to `text-shadow: none;`. What remains, and what should you check?"
+      choices:
+        - The words and their text and background colors remain; check that the heading is readable without the shadow.
+        - The heading disappears; check whether the paragraph has moved up.
+        - The shadow remains around the notice box; no readability check is needed.
+      answer: 0
+      explanation: "`none` removes the heading's text shadow, not the words, text color, or notice background. Check contrast and readability with the effect removed; the shadow should not be needed to read the heading."
+      explanationExample:
+        css: |
+          .notice {
+            padding: 16px;
+            background: #fff8e8;
+            color: #24213d;
+          }
+          .title {
+            text-shadow: none;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

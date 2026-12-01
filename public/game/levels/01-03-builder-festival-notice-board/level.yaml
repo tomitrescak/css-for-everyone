@@ -1,0 +1,36 @@
+schemaVersion: 1
+levelId: 01-03-builder-festival-notice-board
+learningObjectives:
+  - Use a type selector to style every paragraph.
+  - Use a reusable class selector to style both event cards without styling the notes.
+  - Use a unique ID selector to border only the featured event.
+kind: builder
+builder:
+  instructions: Recreate the festival notice board with type, class, and ID selectors.
+    Compare the reference, inspect your CSS and check that the neighboring elements
+    remain unchanged.
+  viewports:
+    - width: 360
+      height: 400
+  references:
+    - width: 360
+      height: 400
+      image: /game/levels/01-03-builder-festival-notice-board/references/360x400-reference.png
+      mask: /game/levels/01-03-builder-festival-notice-board/references/360x400-mask.png
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 300
+  htmlBudget: 44
+  cssBudget: 15
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: true
+  readonlyCss: false

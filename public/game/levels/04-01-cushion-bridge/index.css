@@ -1,0 +1,11 @@
+.worked {
+  padding: 0 12px;
+}
+
+.worked, .bridge {
+  background-color: #6652a5;
+}
+
+#portal {
+  margin-left: 80px;
+}

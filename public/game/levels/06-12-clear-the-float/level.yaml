@@ -1,0 +1,30 @@
+schemaVersion: 1
+levelId: 06-12-clear-the-float
+kind: runner
+learningObjectives:
+  - Apply clear to a following block to move it below a preceding left float.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 20
+  htmlBudget: 45
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .landing
+  allowedProperties:
+    - "clear: none"
+    - "clear: left"
+    - "clear: right"
+    - "clear: both"

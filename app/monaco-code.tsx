@@ -45,6 +45,37 @@ globalThis.MonacoEnvironment = {
 
 loader.config({ monaco });
 
+const exampleTheme = "css-for-everyone-examples";
+monaco.editor.defineTheme(exampleTheme, {
+  base: "vs-dark",
+  inherit: true,
+  rules: [
+    { token: "comment.css", foreground: "94a3b8", fontStyle: "italic" },
+    { token: "comment.html", foreground: "94a3b8", fontStyle: "italic" },
+    { token: "comment.content.html", foreground: "94a3b8", fontStyle: "italic" },
+    { token: "tag.css", foreground: "67e8f9" },
+    { token: "tag.html", foreground: "67e8f9" },
+    { token: "attribute.name", foreground: "c4b5fd" },
+    { token: "attribute.value", foreground: "a3e635" },
+    { token: "attribute.value.number", foreground: "f9a8d4" },
+    { token: "attribute.value.hex", foreground: "f9a8d4" },
+    { token: "attribute.value.unit", foreground: "a3e635" },
+    { token: "string.css", foreground: "a3e635" },
+    { token: "delimiter.html", foreground: "fbbf24" },
+    { token: "delimiter.css", foreground: "fbbf24" },
+    { token: "delimiter.bracket.css", foreground: "fbbf24" },
+    { token: "delimiter.parenthesis.css", foreground: "fbbf24" },
+    { token: "keyword.css", foreground: "a3e635" },
+  ],
+  colors: {
+    "editor.background": "#1a1c28",
+    "editor.foreground": "#f1f5f9",
+    "editorCursor.foreground": "#60d9ff",
+    "editorLineNumber.foreground": "#ffffff59",
+    "editorLineNumber.activeForeground": "#ffffff",
+  },
+});
+
 export type SourceDiagnostic = { message: string; start: number; end: number };
 
 type FormatDiagnostic = { message: string; line: number; column: number } | null;
@@ -332,7 +363,7 @@ export default function MonacoCode({
         height="100%"
         path={path}
         language={language}
-        theme="vs-dark"
+        theme={exampleTheme}
         value={value}
         onMount={(editor) => {
           editorRef.current = editor;

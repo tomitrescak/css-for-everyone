@@ -16,6 +16,6 @@
   "revealjs.progress": false,
   "revealjs.transition": "fade",
   "revealjs.css": [
-    "http://localhost:3000/game/presentation-preview.css?v=liberation-mono-2.1.5-dark-1"
+    "http://localhost:3000/game/presentation-preview.css?v=rendered-result-1"
   ]
 }

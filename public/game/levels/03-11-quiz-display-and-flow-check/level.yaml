@@ -1,0 +1,335 @@
+schemaVersion: 1
+levelId: 03-11-quiz-display-and-flow-check
+kind: quiz
+learningObjectives:
+  - Predict how a block paragraph and its inline link flow in normal flow.
+  - Compare block, inline, and inline-block flow and their width and height behavior on text spans.
+  - Predict how inline-block elements wrap within a stated-width lane.
+  - Distinguish the layout effects of display:none and visibility:hidden.
+quiz:
+  instructions: Choose one answer and check it to see the explanation and changed example.
+  example:
+    title: Harbor Market
+    html: |
+      <main class="page" aria-labelledby="page-title">
+        <h1 id="page-title">Harbor Market</h1>
+        <p class="intro">See the <a class="hours-link" href="#hours">market hours</a> before you visit.</p>
+
+        <div class="samples" role="group" aria-label="Display samples">
+          <span class="sample sample-block">block</span>
+          <span class="sample sample-inline">inline</span>
+          <span class="sample sample-inline-block">inline-block</span>
+        </div>
+
+        <div class="tile-lane" role="group" aria-label="Market stalls">
+          <span class="tile">Stall 1</span> <span class="tile">Stall 2</span> <span class="tile">Stall 3</span>
+        </div>
+
+        <p id="hours" class="visibility-case">Visibility: <span class="visibility-target">closed sign</span> remains in layout.</p>
+        <p class="display-case">Display: <span class="display-target">closed sign</span> is removed from layout.</p>
+      </main>
+    css: |
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        padding: 12px;
+        background: #f2f6f7;
+        color: #23343a;
+        font: 16px/1.5 Arial, sans-serif;
+      }
+
+      .page {
+        max-width: 34rem;
+        margin: 0 auto;
+        padding: 12px;
+        background: #fff;
+      }
+
+      h1 { margin: 0 0 8px; }
+      .intro { margin: 0 0 12px; }
+      .hours-link { color: #075985; }
+      .samples { margin-bottom: 12px; }
+
+      /* In normal flow, paragraphs are block boxes; anchors with href are inline. */
+      .sample {
+        width: 8rem;
+        height: 2.5rem;
+        padding: 4px;
+        border: 2px solid #176b70;
+        background: #e4f3f1;
+      }
+
+      /* These are non-replaced text spans: inline ignores width/height; block and inline-block use them. */
+      .sample-block { display: block; }
+      .sample-inline { display: inline; }
+      .sample-inline-block { display: inline-block; }
+
+      /* Inline-block boxes flow with inline content and wrap as units; spaces between tiles use line width. */
+      .tile-lane {
+        width: 220px;
+        margin-bottom: 12px;
+      }
+
+      .tile {
+        display: inline-block;
+        width: 52px;
+        background: #e8f3fa;
+        text-align: center;
+      }
+
+      /* visibility:hidden retains a box; display:none removes its box from layout. */
+      .visibility-target,
+      .display-target {
+        padding: 2px 4px;
+        border: 1px solid #985b15;
+        background: #fff0cf;
+      }
+  questions:
+    - prompt: >-
+        Warm-up 1. In normal flow, a paragraph is a block box and an anchor
+        with an href is inline with surrounding words. In the first sentence
+        of the original example, which description matches?
+      choices:
+        - The paragraph is a block that starts on a new line; the link stays inline with surrounding words in the paragraph's text flow.
+        - The paragraph and link always start on separate lines.
+        - The paragraph flows within a line, while the link starts a new line.
+      answer: 0
+      explanation: >-
+        A paragraph is a block box in normal flow and ordinarily starts on a
+        new line. An anchor with an href is inline by default, so it flows
+        with surrounding words and may wrap; it is not guaranteed to stay on
+        one visual line. Here, changing the link to display:block gives it
+        its own line: “See the” remains before it, and “before you visit.”
+        continues after it on a later line.
+      explanationExample:
+        html: |
+          <main class="page" aria-labelledby="page-title">
+            <h1 id="page-title">Harbor Market</h1>
+            <p class="intro">See the <a class="hours-link" href="#hours">market hours</a> before you visit.</p>
+
+            <div class="samples" role="group" aria-label="Display samples">
+              <span class="sample sample-block">block</span>
+              <span class="sample sample-inline">inline</span>
+              <span class="sample sample-inline-block">inline-block</span>
+            </div>
+
+            <div class="tile-lane" role="group" aria-label="Market stalls">
+              <span class="tile">Stall 1</span> <span class="tile">Stall 2</span> <span class="tile">Stall 3</span>
+            </div>
+
+            <p id="hours" class="visibility-case">Visibility: <span class="visibility-target">closed sign</span> remains in layout.</p>
+            <p class="display-case">Display: <span class="display-target">closed sign</span> is removed from layout.</p>
+          </main>
+        css: |
+          * { box-sizing: border-box; }
+
+          body {
+            margin: 0;
+            padding: 12px;
+            background: #f2f6f7;
+            color: #23343a;
+            font: 16px/1.5 Arial, sans-serif;
+          }
+
+          .page { max-width: 34rem; margin: 0 auto; padding: 12px; background: #fff; }
+          h1 { margin: 0 0 8px; }
+          .intro { margin: 0 0 12px; }
+          .hours-link { display: block; color: #075985; }
+          .samples { margin-bottom: 12px; }
+          .sample { width: 8rem; height: 2.5rem; padding: 4px; border: 2px solid #176b70; background: #e4f3f1; }
+          .sample-block { display: block; }
+          .sample-inline { display: inline; }
+          .sample-inline-block { display: inline-block; }
+          .tile-lane { width: 220px; margin-bottom: 12px; }
+          .tile { display: inline-block; width: 52px; background: #e8f3fa; text-align: center; }
+          .visibility-target, .display-target { padding: 2px 4px; border: 1px solid #985b15; background: #fff0cf; }
+    - prompt: >-
+        Warm-up 2. The three samples are spans containing ordinary text. Read
+        the CSS comments and rendered samples. Which statement correctly
+        combines how block, inline, and inline-block flow with their shown
+        width and height?
+      choices:
+        - All three flow in the same way and use the declared width and height.
+        - Inline starts a new line and uses the dimensions; block and inline-block stay in text flow and ignore them.
+        - Block starts a new line and uses the dimensions; inline flows with text and ignores width and height; inline-block flows alongside inline content when room permits and uses the dimensions.
+      answer: 2
+      explanation: >-
+        These ordinary-text spans are non-replaced. Width and height apply to
+        the block and inline-block boxes, but not the inline span. Block starts
+        a new line; inline flows with text and may wrap; inline-block flows
+        alongside inline content when room permits and wraps as a unit.
+        For the later sign question, note the CSS source comment:
+        visibility:hidden hides an element but retains its box, while
+        display:none removes the box from layout.
+    - prompt: >-
+        Applied 1. Start again from the original example. Change only
+        .hours-link to display: block. What happens to the sentence?
+      choices:
+        - The link occupies its own line; “See the” stays before it and “before you visit.” appears after it on a later line.
+        - The link stays in the same line because anchors must remain inline.
+        - The entire paragraph disappears.
+      answer: 0
+      explanation: >-
+        Changing the link to display:block gives it a block box on its own
+        line. The inline text before it stays before the link, and the text
+        after it follows on a later line. The paragraph and link remain.
+      explanationExample:
+        html: |
+          <main class="page" aria-labelledby="page-title">
+            <h1 id="page-title">Harbor Market</h1>
+            <p class="intro">See the <a class="hours-link" href="#hours">market hours</a> before you visit.</p>
+
+            <div class="samples" role="group" aria-label="Display samples">
+              <span class="sample sample-block">block</span>
+              <span class="sample sample-inline">inline</span>
+              <span class="sample sample-inline-block">inline-block</span>
+            </div>
+
+            <div class="tile-lane" role="group" aria-label="Market stalls">
+              <span class="tile">Stall 1</span> <span class="tile">Stall 2</span> <span class="tile">Stall 3</span>
+            </div>
+
+            <p id="hours" class="visibility-case">Visibility: <span class="visibility-target">closed sign</span> remains in layout.</p>
+            <p class="display-case">Display: <span class="display-target">closed sign</span> is removed from layout.</p>
+          </main>
+        css: |
+          * { box-sizing: border-box; }
+
+          body {
+            margin: 0;
+            padding: 12px;
+            background: #f2f6f7;
+            color: #23343a;
+            font: 16px/1.5 Arial, sans-serif;
+          }
+
+          .page { max-width: 34rem; margin: 0 auto; padding: 12px; background: #fff; }
+          h1 { margin: 0 0 8px; }
+          .intro { margin: 0 0 12px; }
+          .hours-link { display: block; color: #075985; }
+          .samples { margin-bottom: 12px; }
+          .sample { width: 8rem; height: 2.5rem; padding: 4px; border: 2px solid #176b70; background: #e4f3f1; }
+          .sample-block { display: block; }
+          .sample-inline { display: inline; }
+          .sample-inline-block { display: inline-block; }
+          .tile-lane { width: 220px; margin-bottom: 12px; }
+          .tile { display: inline-block; width: 52px; background: #e8f3fa; text-align: center; }
+          .visibility-target, .display-target { padding: 2px 4px; border: 1px solid #985b15; background: #fff0cf; }
+    - prompt: >-
+        Applied 2. Start again from the original example. Change only .tile
+        width from 52px to 94px; keep the lane 220px wide. The font is 16px
+        Arial and each inter-tile space is about 4px. The tiles have no
+        margins, padding, or borders. What is the line break?
+      choices:
+        - All three tiles stay on one line.
+        - Two tiles fit on the first line and the third wraps to the next.
+        - Each tile takes its own line.
+      answer: 1
+      explanation: >-
+        Two 94px tiles and one 4px space use about 192px, which fits in the
+        220px lane. Three tiles and two spaces use about 290px, so the third
+        inline-block wraps as a unit.
+      explanationExample:
+        html: |
+          <main class="page" aria-labelledby="page-title">
+            <h1 id="page-title">Harbor Market</h1>
+            <p class="intro">See the <a class="hours-link" href="#hours">market hours</a> before you visit.</p>
+
+            <div class="samples" role="group" aria-label="Display samples">
+              <span class="sample sample-block">block</span>
+              <span class="sample sample-inline">inline</span>
+              <span class="sample sample-inline-block">inline-block</span>
+            </div>
+
+            <div class="tile-lane" role="group" aria-label="Market stalls">
+              <span class="tile">Stall 1</span> <span class="tile">Stall 2</span> <span class="tile">Stall 3</span>
+            </div>
+
+            <p id="hours" class="visibility-case">Visibility: <span class="visibility-target">closed sign</span> remains in layout.</p>
+            <p class="display-case">Display: <span class="display-target">closed sign</span> is removed from layout.</p>
+          </main>
+        css: |
+          * { box-sizing: border-box; }
+
+          body {
+            margin: 0;
+            padding: 12px;
+            background: #f2f6f7;
+            color: #23343a;
+            font: 16px/1.5 Arial, sans-serif;
+          }
+
+          .page { max-width: 34rem; margin: 0 auto; padding: 12px; background: #fff; }
+          h1 { margin: 0 0 8px; }
+          .intro { margin: 0 0 12px; }
+          .hours-link { color: #075985; }
+          .samples { margin-bottom: 12px; }
+          .sample { width: 8rem; height: 2.5rem; padding: 4px; border: 2px solid #176b70; background: #e4f3f1; }
+          .sample-block { display: block; }
+          .sample-inline { display: inline; }
+          .sample-inline-block { display: inline-block; }
+          .tile-lane { width: 220px; margin-bottom: 12px; }
+          .tile { display: inline-block; width: 94px; background: #e8f3fa; text-align: center; }
+          .visibility-target, .display-target { padding: 2px 4px; border: 1px solid #985b15; background: #fff0cf; }
+    - prompt: >-
+        Applied 3. Start again from the original example. Set .visibility-target
+        to visibility: hidden and .display-target to display: none. What
+        happens to their layout space?
+      choices:
+        - Both boxes are removed identically.
+        - The visibility-hidden span is invisible but retains its box; display:none removes its box, so it no longer reserves the sign-width gap. Ordinary source whitespace remains.
+        - display:none preserves its box; visibility:hidden removes it.
+      answer: 1
+      explanation: >-
+        visibility:hidden hides the span but retains its inline box and its
+        space. display:none removes the span's box, so it no longer reserves
+        the sign-width gap. The literal spaces in the surrounding text remain.
+      explanationExample:
+        html: |
+          <main class="page" aria-labelledby="page-title">
+            <h1 id="page-title">Harbor Market</h1>
+            <p class="intro">See the <a class="hours-link" href="#hours">market hours</a> before you visit.</p>
+
+            <div class="samples" role="group" aria-label="Display samples">
+              <span class="sample sample-block">block</span>
+              <span class="sample sample-inline">inline</span>
+              <span class="sample sample-inline-block">inline-block</span>
+            </div>
+
+            <div class="tile-lane" role="group" aria-label="Market stalls">
+              <span class="tile">Stall 1</span> <span class="tile">Stall 2</span> <span class="tile">Stall 3</span>
+            </div>
+
+            <p id="hours" class="visibility-case">Visibility: <span class="visibility-target">closed sign</span> remains in layout.</p>
+            <p class="display-case">Display: <span class="display-target">closed sign</span> is removed from layout.</p>
+          </main>
+        css: |
+          * { box-sizing: border-box; }
+
+          body {
+            margin: 0;
+            padding: 12px;
+            background: #f2f6f7;
+            color: #23343a;
+            font: 16px/1.5 Arial, sans-serif;
+          }
+
+          .page { max-width: 34rem; margin: 0 auto; padding: 12px; background: #fff; }
+          h1 { margin: 0 0 8px; }
+          .intro { margin: 0 0 12px; }
+          .hours-link { color: #075985; }
+          .samples { margin-bottom: 12px; }
+          .sample { width: 8rem; height: 2.5rem; padding: 4px; border: 2px solid #176b70; background: #e4f3f1; }
+          .sample-block { display: block; }
+          .sample-inline { display: inline; }
+          .sample-inline-block { display: inline-block; }
+          .tile-lane { width: 220px; margin-bottom: 12px; }
+          .tile { display: inline-block; width: 52px; background: #e8f3fa; text-align: center; }
+          .visibility-target, .display-target { padding: 2px 4px; border: 1px solid #985b15; background: #fff0cf; }
+          .visibility-target { visibility: hidden; }
+          .display-target { display: none; }
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

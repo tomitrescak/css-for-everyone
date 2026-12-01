@@ -1,0 +1,4 @@
+schemaVersion: 1
+levelId: 10-04-builder-festival-fluid-sizing
+title: Festival Fluid Sizing
+objective: Make the festival heading fluid and compare it across screen sizes.

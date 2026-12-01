@@ -1,0 +1,66 @@
+/* The wrapper is not a bridge, even if learner CSS gives it a border. */
+main.level {
+  border: 0 !important;
+}
+
+/* Keep the route and gem in place; bridge border style remains editable. */
+.level > .bridge,
+.level > .decoy {
+  display: block !important;
+  position: relative !important;
+  visibility: visible !important;
+}
+
+.bridge {
+  --block-width: 300px;
+  border-width: 3px;
+}
+
+/* The generated gem artwork is not a collision surface. */
+.bridge.gem[data-runner-gem-overlay] > .tile-art {
+  border: 0;
+}
+
+.decoy {
+  border-width: 3px;
+}
+
+/* Place the striped overhead barrier above the crossing. */
+.level > .barrier {
+  position: absolute;
+  z-index: 0;
+  left: 680px;
+  bottom: 68px;
+  width: 220px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.barrier {
+  border: 3px dashed #211a38;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      #f2bf57 0 8px,
+      #352744 8px 16px
+    );
+}
+
+/*
+ * Keep common transform/translate, display, and border-width overrides from
+ * shifting the goal or removing the obstacle. These are level-local
+ * guardrails, not a sandbox: sufficiently specific authored CSS can still
+ * override them.
+ */
+main.level > #portal {
+  transform: none !important;
+  translate: none !important;
+}
+
+main.level > .barrier {
+  display: block !important;
+  transform: none !important;
+  translate: none !important;
+  border-width: 3px !important;
+  border-style: dashed !important;
+}

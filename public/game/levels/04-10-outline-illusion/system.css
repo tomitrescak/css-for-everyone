@@ -1,0 +1,12 @@
+.reference, .bridge {
+  outline: 4px solid #ffdc61;
+}
+
+/* Only the top edge of the bridge can provide its crossing surface. */
+.bridge {
+  border-bottom: 0 !important;
+}
+
+.raised {
+  --level-rise: 18px;
+}

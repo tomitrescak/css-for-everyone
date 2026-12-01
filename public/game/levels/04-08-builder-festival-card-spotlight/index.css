@@ -1,0 +1,11 @@
+.card {
+  box-shadow: none;
+}
+
+.spotlight {
+  text-shadow: none;
+}
+
+.event-link:focus-visible {
+  outline-offset: 0;
+}

@@ -7,6 +7,7 @@ import {
 	useCallback,
 	Fragment,
 	useEffect,
+	useLayoutEffect,
 	useMemo,
 	useRef,
 	useState,
@@ -18,7 +19,9 @@ import {
 	type AdminWorldMove,
 	type AdminWorldSelection,
 } from "../admin-world-hooks";
-import { captureBossImage } from "../boss-rendering";
+import { captureBuilderImage, createBuilderMask } from "../builder-rendering";
+import { BuilderWorkspace } from "../builder-level";
+import { withBuilderAssetVersion } from "../content-version";
 import { correctQuizChoices, removeQuizChoice } from "../quiz-answers";
 import CampaignProgressBar from "../campaign-progress-bar";
 import { resolveQuizExample } from "../quiz-example";
@@ -58,6 +61,7 @@ import { moveLevel } from "../level-order";
 import {
 	adminLevelPath,
 	DEFAULT_WORLD_ID,
+	findRoutedLevel,
 	gameLevelPath,
 } from "../level-routes";
 import { levelTitleLabel, type CampaignLevel, type CampaignLevelSummary, type LevelCodeVersion } from "../level-types";
@@ -83,6 +87,53 @@ const RestrictedCodeEditor = dynamic(() => import("../restricted-code-editor"), 
 const PresentationPreview = dynamic(() => import("../presentation-preview"), {
 	ssr: false,
 });
+
+function QuizTextField({ label, value, onChange }: {
+	label: string;
+	value: string;
+	onChange: (value: string) => void;
+}) {
+	const fieldRef = useRef<HTMLDivElement>(null);
+	const lastReported = useRef<string | null>(null);
+	const trailingNewline = useRef<Node | null>(null);
+
+	useLayoutEffect(() => {
+		const field = fieldRef.current;
+		if (field && lastReported.current !== value) {
+			field.textContent = value;
+			lastReported.current = value;
+			trailingNewline.current = value.endsWith("\n")
+				? field.appendChild(document.createTextNode("\n"))
+				: null;
+		}
+	}, [value]);
+
+	return <div
+		ref={fieldRef}
+		className={styles.quizAdminEditable}
+		contentEditable="plaintext-only"
+		role="textbox"
+		aria-label={label}
+		aria-multiline="true"
+		onInput={(event) => {
+			const field = event.currentTarget;
+			const selection = window.getSelection();
+			const input = event.nativeEvent;
+			const last = field.lastChild;
+			// Chromium adds a trailing newline node to display an empty final line.
+			if (input instanceof InputEvent && ["insertLineBreak", "insertParagraph", "insertFromPaste"].includes(input.inputType) &&
+				last?.nodeType === Node.TEXT_NODE && last.textContent === "\n" &&
+				selection?.isCollapsed && selection.anchorNode === last && selection.anchorOffset === 0) {
+				trailingNewline.current = last;
+			}
+			if (trailingNewline.current !== last) trailingNewline.current = null;
+			const text = field.innerText;
+			const next = trailingNewline.current && text.endsWith("\n") ? text.slice(0, -1) : text;
+			lastReported.current = next;
+			onChange(next);
+		}}
+	/>;
+}
 
 function AdminQuizSourceEditor({ label, language, original, value, mode, onModeChange, onChange }: {
 	label: string;
@@ -332,7 +383,6 @@ function parseTileSource(html: string) {
 
 function makePreset(document: Document, preset: TilePreset, id: string) {
 	const element = document.createElement("div");
-	const asset = "/game/worlds/01-medieval-playground/assets";
 	if (preset === "jump" || preset === "turn")
 		element.className = "block brown m";
 	if (preset === "turn") {
@@ -347,21 +397,15 @@ function makePreset(document: Document, preset: TilePreset, id: string) {
 	} else if (preset === "ground") element.className = "block ground m";
 	else if (preset === "spacer") element.className = "spacer m";
 	else if (preset === "block") element.className = "block m";
-	else if (preset === "gem" || preset === "heart" || preset === "enemy") {
-		element.className = `tile trigger ${preset === "gem" ? "gem" : preset === "heart" ? "health" : "enemy"}`;
+	else if (preset === "gem") element.className = "gem";
+	else if (preset === "heart" || preset === "enemy") {
+		element.className = `tile trigger ${preset === "heart" ? "health" : "enemy"}`;
 		const art = document.createElement("div");
 		art.className = "tile-art";
-		if (preset === "heart" || preset === "enemy") {
-			const icon = document.createElement("span");
-			icon.className = preset === "heart" ? "heart-icon" : "enemy-icon";
-			icon.textContent = preset === "heart" ? "♥" : "☠";
-			art.append(icon);
-		} else {
-			const image = document.createElement("img");
-			image.src = `${asset}/gem.png`;
-			image.alt = "Gem";
-			art.append(image);
-		}
+		const icon = document.createElement("span");
+		icon.className = preset === "heart" ? "heart-icon" : "enemy-icon";
+		icon.textContent = preset === "heart" ? "♥" : "☠";
+		art.append(icon);
 		element.append(art);
 		element.style.width = "42px";
 		element.style.height = "42px";
@@ -473,6 +517,7 @@ export default function AdminPage({
 	} | null>(null);
 	const inspectorOpenForLayout = Boolean(inspected) && previewMode !== "hidden";
 	const [cssPinned, setCssPinned] = useState(false);
+	const [builderViewport, setBuilderViewport] = useState(0);
 	useEffect(() => {
 		setCssPinned(window.localStorage.getItem("gem-admin-css-pinned") === "true");
 	}, []);
@@ -560,20 +605,14 @@ export default function AdminPage({
 				}) => {
 					if (disposed) return;
 					savedLevelSnapshots.current = new Map();
-					const routed = routeLevelId
-						? loadedLevels.find(
-								(level) =>
-									level.levelId === routeLevelId &&
-									(!world || (level.worldId ?? DEFAULT_WORLD_ID) === world),
-							)
-						: undefined;
+					const routed = findRoutedLevel(loadedLevels, routeLevelId, world);
 					const current = routed ?? loadedLevels[0];
 					setLevels(loadedLevels);
 					setWorldDefinitions(loadedWorlds);
 					setGameObjectsConfig(config);
 					setSelectedId("");
-					if (current && !routed)
-						router.replace(adminLevelPath(locale, current));
+					if (current && (!routed || (world && (current.worldId ?? DEFAULT_WORLD_ID) !== world)))
+						router.replace(`${adminLevelPath(locale, current)}${window.location.search}${window.location.hash}`);
 					setMessage("Loaded the campaign from public level files.");
 					setIsReady(true);
 				},
@@ -593,11 +632,7 @@ export default function AdminPage({
 
 	useEffect(() => {
 		if (!levels.length) return;
-		const routed = levels.find(
-			(level) =>
-				level.levelId === routeLevelId &&
-				(!world || (level.worldId ?? DEFAULT_WORLD_ID) === world),
-		);
+		const routed = findRoutedLevel(levels, routeLevelId, world);
 		const target = routed ?? (!routeLevelId ? levels[0] : undefined);
 		if (target && target.levelId !== selectedId) {
 			const current = levels.find((level): level is EditableLevel => level.levelId === selectedId && isEditableLevel(level));
@@ -618,6 +653,10 @@ export default function AdminPage({
 				if (current) router.replace(adminLevelPath(locale, current));
 				return;
 			}
+			if (world && (target.worldId ?? DEFAULT_WORLD_ID) !== world) {
+				router.replace(`${adminLevelPath(locale, target)}${window.location.search}${window.location.hash}`);
+				return;
+			}
 			if (isEditableLevel(target)) {
 				setSelectedId(target.levelId);
 				return;
@@ -635,6 +674,8 @@ export default function AdminPage({
 				if (!disposed) setMessage(error instanceof Error ? error.message : "Could not load the level.");
 			});
 			return () => { disposed = true; };
+		} else if (target && world && (target.worldId ?? DEFAULT_WORLD_ID) !== world) {
+			router.replace(`${adminLevelPath(locale, target)}${window.location.search}${window.location.hash}`);
 		}
 	}, [levels, locale, routeLevelId, router, selectedId, world]);
 
@@ -649,8 +690,8 @@ export default function AdminPage({
 		Math.max(quizQuestionCount - 1, 0),
 	);
 	const activeQuizQuestion = selected?.quiz?.questions[activeQuizPreviewQuestionIndex];
-	const isBoss = selected?.kind === "boss";
-	const version = isBoss ? "solution" : runnerVersion;
+	const isBuilder = selected?.kind === "builder";
+	const version = runnerVersion;
 	const tab = isQuiz
 		? "quiz"
 		: !isQuiz && requestedTab === "quiz" ? "html" : requestedTab;
@@ -680,7 +721,7 @@ export default function AdminPage({
 			const id = level.worldId ?? DEFAULT_WORLD_ID;
 			worlds.set(id, level.worldName ?? id);
 		}
-		if (!worlds.size) worlds.set(DEFAULT_WORLD_ID, "Selectors");
+		if (!worlds.size) worlds.set(DEFAULT_WORLD_ID, "Basic Selectors");
 		return [...worlds].map(([id, name]) => ({ id, name }));
 	}, [levels, worldDefinitions]);
 	const currentFormatIssue =
@@ -804,6 +845,7 @@ export default function AdminPage({
 
 	useEffect(() => {
 		setPresentationSlideIndexes({ objective: 0, tutorial: 0 });
+		setBuilderViewport(0);
 		setQuizView("quiz");
 		setQuizPreviewQuestionIndex(0);
 		setQuizEditorView("question");
@@ -1005,7 +1047,7 @@ export default function AdminPage({
 	) => {
 		updateSelected((level) => {
 			const next = { ...level, [target]: { ...level[target], [key]: value } };
-			if (target === "solution" && level.kind === "boss") {
+			if (target === "solution" && level.kind === "builder") {
 				next.source = {
 					solutionHtml: level.source?.solutionHtml ?? "solution.html",
 					solutionCss: level.source?.solutionCss ?? "solution.css",
@@ -1519,11 +1561,11 @@ export default function AdminPage({
 		}
 		return { selector: cssSelectorAtOffset(source.css, codePosition.offset), indexes: [] };
 	}, [codePosition, selected?.levelId, version, selected?.[version].html, selected?.[version].css]);
-	const previewVersionLabel = isBoss ? "expected design" : version === "solution" ? "Solution" : "Initial";
+	const previewVersionLabel = version === "solution" ? "Solution" : "Initial";
 	const sourceUsesInitial = (source: AdminTab) =>
 		Boolean(
 			selected &&
-				!isBoss && version === "solution" &&
+				!isBuilder && version === "solution" &&
 				(source === "html"
 					? selected.source?.solutionHtml === "index.html"
 					: source === "css" && selected.source?.solutionCss === "index.css"),
@@ -1581,7 +1623,7 @@ export default function AdminPage({
 			shortDescription,
 			kind: createLevelKind,
 			...(createLevelKind === "quiz" ? { quiz: { instructions: "Choose the best answer for each question.", questions: [] } } : {}),
-			...(createLevelKind === "boss" ? { initial: { html: "", css: "" }, solution: { html: "", css: "" } } : {}),
+			...(createLevelKind === "builder" ? { initial: { html: "", css: "" }, solution: { html: "", css: "" } } : {}),
 		};
 		setCreatingLevel(true);
 		setCreateLevelError("");
@@ -1694,19 +1736,22 @@ export default function AdminPage({
 				if (invalid >= 0)
 					throw new Error(`Question ${invalid + 1} needs a prompt, non-empty options, and at least one correct option.`);
 			}
-			if (levelToSave.kind === "boss") {
-				const boss = levelToSave.boss;
-				if (!boss?.viewports.length) throw new Error("Add at least one builder viewport in Options.");
+			if (levelToSave.kind === "builder") {
+				const builder = levelToSave.builder;
+				if (!builder?.viewports.length) throw new Error("Add at least one builder viewport in Options.");
 				if (!levelToSave.solution.html.trim()) throw new Error("Enter the expected design HTML first.");
-				setMessage("Capturing builder reference images…");
+				setMessage("Capturing builder reference images and masks…");
 				const references = [];
-				for (const viewport of boss.viewports) {
+				for (const viewport of builder.viewports) {
+					const initialImage = await captureBuilderImage(levelToSave.initial, viewport, levelToSave.contentVersion);
+					const image = await captureBuilderImage(levelToSave.solution, viewport, levelToSave.contentVersion);
 					references.push({
 						...viewport,
-						image: await captureBossImage(levelToSave.solution, viewport, levelToSave.contentVersion),
+						image,
+						mask: await createBuilderMask(initialImage, image),
 					});
 				}
-				levelToSave.boss = { ...boss, references };
+				levelToSave.builder = { ...builder, references };
 			}
 			const response = await fetch(
 				`/api/levels/${encodeURIComponent(locale)}/${encodeURIComponent(levelToSave.worldId ?? DEFAULT_WORLD_ID)}/${encodeURIComponent(savedId)}/`,
@@ -1749,15 +1794,38 @@ export default function AdminPage({
 				);
 			if (levelToSave.kind === "quiz" && JSON.stringify(persisted.quiz) !== JSON.stringify(levelToSave.quiz))
 				throw new Error("The saved quiz could not be verified.");
-			if (levelToSave.kind === "boss") {
-				const references = persisted.boss?.references;
-				if (!references || JSON.stringify(references) !== JSON.stringify(levelToSave.boss?.references))
-					throw new Error("Saved builder reference images could not be verified.");
-				const boss = { ...levelToSave.boss, references };
-				savedLevelSnapshots.current.set(levelToSave.levelId, JSON.stringify({ ...editable, boss }));
+			if (levelToSave.kind === "builder") {
+				const references = persisted.builder?.references;
+				const captured = levelToSave.builder?.references;
+				if (!references || !captured || references.length !== captured.length)
+					throw new Error("Saved builder reference images and masks could not be verified.");
+				await Promise.all(references.map(async (reference, index) => {
+					const original = captured[index];
+					if (reference.width !== original.width || reference.height !== original.height)
+						throw new Error("A saved builder reference has incorrect dimensions.");
+					for (const field of ["image", "mask"] as const) {
+						const saved = reference[field];
+						const expected = original[field];
+						if (!saved?.startsWith("/game/") || !expected)
+							throw new Error(`The saved builder ${field} is not a public asset.`);
+						const [response, capturedResponse] = await Promise.all([
+							fetch(withBuilderAssetVersion(saved, persisted.contentVersion), { cache: "no-store" }),
+							fetch(expected),
+						]);
+						if (!response.ok || !capturedResponse.ok)
+							throw new Error(`The saved builder ${field} could not be loaded.`);
+						const [bytes, originalBytes] = await Promise.all([response.arrayBuffer(), capturedResponse.arrayBuffer()]);
+						const actual = new Uint8Array(bytes);
+						const wanted = new Uint8Array(originalBytes);
+						if (actual.length !== wanted.length || !actual.every((value, i) => value === wanted[i]))
+							throw new Error(`The saved builder ${field} does not match the capture.`);
+					}
+				}));
+				const builder = { ...levelToSave.builder, references };
+				savedLevelSnapshots.current.set(levelToSave.levelId, JSON.stringify({ ...editable, builder, contentVersion: persisted.contentVersion }));
 				setLevels((current) => current.map((level) =>
-					level.levelId === selected.levelId && isEditableLevel(level) && level.kind === "boss" && level.boss
-						? { ...level, boss: { ...level.boss, references } }
+					level.levelId === selected.levelId && isEditableLevel(level) && level.kind === "builder" && level.builder
+						? { ...level, contentVersion: persisted.contentVersion, builder: { ...level.builder, references } }
 						: level,
 				));
 			} else {
@@ -1767,12 +1835,12 @@ export default function AdminPage({
 				savedLevelSnapshots.current.delete(savedId);
 				renamedFrom.current.delete(levelToSave.levelId);
 				setLevels((current) =>
-					current.map((level) => (level.levelId === levelToSave.levelId ? editable : level)),
+					current.map((level) => (level.levelId === levelToSave.levelId ? { ...editable, contentVersion: persisted.contentVersion, builder: persisted.builder } : level)),
 				);
 				router.replace(adminLevelPath(locale, editable));
 			}
-			setMessage(levelToSave.kind === "boss"
-				? `Saved “${levelTitleLabel(levelToSave)}” and its comparison images.`
+			setMessage(levelToSave.kind === "builder"
+				? `Saved “${levelTitleLabel(levelToSave)}” and its comparison images and masks.`
 				: `Saved “${levelTitleLabel(levelToSave)}” to public files.`);
 		} catch (error) {
 			setMessage(
@@ -1814,7 +1882,7 @@ export default function AdminPage({
 	const codeEditorTabs: Array<[AdminTab, string]> = [
 		["html", "HTML"],
 		["css", "CSS"],
-		...(isBoss ? [] : [["system", "System CSS"] as [AdminTab, string]]),
+		...(isBuilder ? [] : [["system", "System CSS"] as [AdminTab, string]]),
 		["rules", "Rules"],
 	];
 	const budgetTabs = cssPinned ? (
@@ -1863,7 +1931,7 @@ export default function AdminPage({
 										<strong>{sourceTab === "system" ? "SYSTEM CSS" : `${sourceTab.toUpperCase()} SOURCE`}</strong>
 										<div>
 											<span>{sourceTab === "system" ? "Hidden from learners · applies to every version" : `Editing ${previewVersionLabel}`}</span>
-											{!isBoss && version === "solution" &&
+											{!isBuilder && version === "solution" &&
 												(sourceTab === "html" || sourceTab === "css") && (
 													<label
 														className={styles.sameAsInitial}
@@ -2007,6 +2075,8 @@ export default function AdminPage({
 
 						{tab === "rules" && (
 							<LevelRulesPanel
+								allowedSelectors={selected.restrictions.allowedSelectors ?? []}
+								allowedProperties={selected.restrictions.allowedProperties ?? []}
 								forbiddenSelectors={selected.restrictions.forbiddenSelectors.filter((entry) => entry.trim())}
 								forbiddenProperties={selected.restrictions.forbiddenProperties.filter((entry) => entry.trim())}
 								readonlyHtml={selected.restrictions.readonlyHtml}
@@ -2117,6 +2187,7 @@ export default function AdminPage({
 										<strong>REVEAL.JS PREVIEW</strong>
 									</div>
 									<PresentationPreview
+										wide
 										source={presentationSlides}
 										format={selected.slideFormat}
 										delay={650}
@@ -2136,6 +2207,11 @@ export default function AdminPage({
 							<div className={quizStyles.adminQuizTab}>
 								<div className={quizStyles.adminQuizSplit}>
 									<div className={quizStyles.adminQuizExample}>
+										<div className={quizStyles.adminQuizModes} role="group" aria-label="Quiz example source">
+											{(["quiz", "question", "explanation"] as const).map((view) => (
+												<button type="button" key={view} aria-pressed={quizView === view} onClick={() => setQuizView(view)}>{view[0].toUpperCase() + view.slice(1)}</button>
+											))}
+										</div>
 										{quizView === "quiz" ? (
 											<QuizExample
 												example={selected.quiz?.example ?? { title: "Worked example", html: "", css: "" }}
@@ -2172,9 +2248,23 @@ export default function AdminPage({
 													onChange={(update) => updateQuizQuestionExample(field, update)}
 												/>
 											</section>;
-										})() : <p className={quizStyles.emptyQuiz}>No questions yet. Use the + button above to add one.</p>}
+										})() : <p className={quizStyles.emptyQuiz}>No questions yet. Use the + button to add one.</p>}
 									</div>
 									<div className={quizStyles.adminQuizSide}>
+										<nav className={quizStyles.adminQuizQuestionPicker} aria-label="Quiz editor navigation">
+											<button type="button" title="Edit quiz options" aria-pressed={quizEditorView === "options"} onClick={() => setQuizEditorView("options")}>Options</button>
+											{selected.quiz?.questions.map((_, index) => (
+												<button
+													type="button"
+													key={index}
+													title={`Edit and preview question ${index + 1}`}
+													aria-label={`Question ${index + 1}`}
+													aria-pressed={quizEditorView === "question" && activeQuizPreviewQuestionIndex === index}
+													onClick={() => { setQuizPreviewQuestionIndex(index); setQuizEditorView("question"); }}
+												>{index + 1}</button>
+											))}
+											<button className={quizStyles.addQuizQuestionButton} type="button" title="Add question" aria-label="Add question" onClick={addQuizQuestion}>+</button>
+										</nav>
 										<LevelOptionsForm
 											level={selected}
 											onChange={(next) => updateSelected(() => next)}
@@ -2185,6 +2275,7 @@ export default function AdminPage({
 										{quizEditorView === "options" && gameOptions}
 										{quizEditorView === "question" && activeQuizQuestion && (
 											<div className={quizStyles.adminQuizPreview}>
+												<h3 className={quizStyles.adminQuizPreviewHeading}>Preview</h3>
 												<QuizLevel
 													level={{ ...selected, objectiveHtml: "", tutorialHtml: "" }}
 													locale={locale}
@@ -2218,73 +2309,15 @@ export default function AdminPage({
 			{isSaving ? "Saving…" : "Save"}
 		</button>
 	);
-	const showcaseHeading = (
-		<div className={`${styles.showcaseHeading} ${isQuiz ? styles.quizShowcaseHeading : ""} ${selected && version === "solution" && !isQuiz ? styles.showcaseHeadingSolution : ""}`}>
-			<div>
-				<span>LEVEL ADMIN</span>
-				<h2 className={styles.previewTitle}>
-					{selected && (
-						<a
-							className={styles.previewViewLink}
-							href={gameLevelPath(locale, selected)}
-							target="gem-runner-level-view"
-							rel="noreferrer"
-							aria-label={`Open ${levelTitleLabel(selected)} in the game`}
-							title="Open this level in the game"
-						>
-							<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="m10 3-5 5 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-						</a>
-					)}
-					{selected ? levelTitleLabel(selected) : "Select a level"}
-					{isCurrentLevelDirty && (
-						<span className={styles.unsavedIndicator} role="img" aria-label="Unsaved changes" title="Unsaved changes" />
-					)}
-				</h2>
-				<p>{selected?.shortDescription}</p>
-				<div className={styles.adminStatus} data-error={adminStatusIsError} role={adminStatusIsError ? "alert" : "status"}>
-					{adminStatusMessage}
-				</div>
-			</div>
-			{!isQuiz && (
-				<div className={`${styles.previewControls} ${styles.headerVersionSwitch}`} role="group" aria-label="Choose version to preview and edit">
-					{!isBoss && (
-						<button type="button" aria-pressed={version === "initial"} className={version === "initial" ? styles.previewModeActive : ""} onClick={() => selectVersion("initial")} disabled={!selected}>
-							Initial
-						</button>
-					)}
-					<button type="button" aria-pressed={version === "solution"} className={version === "solution" ? styles.solutionModeActive : ""} onClick={() => selectVersion("solution")} disabled={!selected}>
-						{isBoss ? "Expected design" : "Solution"}
-					</button>
-				</div>
-			)}
-			{isQuiz && selected && (
-				<div className={quizStyles.adminQuizToolbar}>
-					<div className={quizStyles.adminQuizModes} role="group" aria-label="Quiz editor view">
-						{(["quiz", "question", "explanation"] as const).map((view) => (
-							<button type="button" key={view} aria-pressed={quizView === view} onClick={() => setQuizView(view)}>{view[0].toUpperCase() + view.slice(1)}</button>
-						))}
-					</div>
-					<nav className={quizStyles.adminQuizQuestionPicker} aria-label="Quiz editor navigation">
-						<button type="button" title="Edit quiz options" aria-pressed={quizEditorView === "options"} onClick={() => setQuizEditorView("options")}>Options</button>
-						{selected.quiz?.questions.map((_, index) => (
-							<button
-								type="button"
-								key={index}
-								title={`Edit and preview question ${index + 1}`}
-								aria-label={`Question ${index + 1}`}
-								aria-pressed={quizEditorView === "question" && activeQuizPreviewQuestionIndex === index}
-								onClick={() => { setQuizPreviewQuestionIndex(index); setQuizEditorView("question"); }}
-							>{index + 1}</button>
-						))}
-						<button className={quizStyles.addQuizQuestionButton} type="button" title="Add question" aria-label="Add question" onClick={addQuizQuestion}>+</button>
-					</nav>
-				</div>
-			)}
-			<div className={styles.showcaseHeaderActions}>
-				{saveButton}
-				<button type="button" className={styles.secondaryButton} onClick={openCreateLevel} disabled={!isReady}>
-					＋ Create
-				</button>
+	const adminHeaderActions = (
+		<div className={`${styles.showcaseHeaderActions} ${styles.adminHeaderActions}`} role="toolbar" aria-label="Level administration">
+			{saveButton}
+			{isCurrentLevelDirty && <span className={styles.unsavedIndicator} role="img" aria-label="Unsaved changes" title="Unsaved changes" />}
+			<button type="button" className={styles.secondaryButton} onClick={openCreateLevel} disabled={!isReady}>
+				＋ Create
+			</button>
+			{selected && <a className={styles.secondaryButton} href={gameLevelPath(locale, selected)} target="_blank" rel="noreferrer">Preview</a>}
+			{selected && !isQuiz && !isBuilder && (
 				<button
 					type="button"
 					className={`${styles.secondaryButton} ${styles.embedButton}`}
@@ -2294,18 +2327,49 @@ export default function AdminPage({
 						setEmbedDimensions(null);
 						setEmbedOpen(true);
 					}}
-					disabled={!selected}
 				>
 					<svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none"><path d="m5.5 3.5-4 4.5 4 4.5m5-9 4 4.5-4 4.5M9 2 7 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
 					Embed
 				</button>
+			)}
+		</div>
+	);
+	const adminToolbar = !isQuiz && (
+		<div className={`${styles.previewToolbar} ${styles.adminActionToolbar}`} role="toolbar" aria-label="Level administration">
+			<div className={`${styles.previewControls} ${styles.headerVersionSwitch}`} role="group" aria-label="Choose version to preview and edit">
+				<button type="button" aria-pressed={version === "initial"} className={version === "initial" ? styles.previewModeActive : ""} onClick={() => selectVersion("initial")} disabled={!selected}>
+					Initial
+				</button>
+				<button type="button" aria-pressed={version === "solution"} className={version === "solution" ? styles.solutionModeActive : ""} onClick={() => selectVersion("solution")} disabled={!selected}>
+					Solution
+				</button>
 			</div>
 		</div>
 	);
+	const adminEditorContent = selected ? (
+		<section className={styles.adminEditor}>
+			{cssPinned && (tab === "html" || tab === "css") ? (
+				<Group orientation="horizontal" className={styles.pinnedSplit} onLayoutChanged={pinSplit.onLayoutChanged}>
+					<Panel id="pinned-html" defaultSize={`${pinSplit.defaultLayout?.["pinned-html"] ?? 50}%`} minSize="15%" className={styles.pinnedPanel}>
+						{renderSourceEditor("html")}
+					</Panel>
+					<Separator className={styles.pinnedSplitHandle} aria-label="Resize HTML and CSS editors" />
+					<Panel id="pinned-css" defaultSize={`${pinSplit.defaultLayout?.["pinned-css"] ?? 50}%`} minSize="15%" className={styles.pinnedPanel}>
+						{renderSourceEditor("css")}
+					</Panel>
+				</Group>
+			) : tabContent}
+		</section>
+	) : (
+		<section className={styles.noSelectedLevel}>
+			{isReady ? "Select or create a level." : "Loading level definitions…"}
+		</section>
+	);
 
 	return (
-		<main className={styles.adminPage}>
-			<CampaignProgressBar levels={levels} locale={locale} selectedId={selectedId} onSelectLevel={selectAdminLevel} adminWorlds={worldDefinitions} onReorderLevel={reorderLevel} />
+		<main className={`${styles.adminPage} ${isQuiz ? styles.quizAdminPage : ""} ${selected && !isQuiz && version === "solution" ? styles.adminSolution : ""}`}>
+			<CampaignProgressBar levels={levels} locale={locale} selectedId={selectedId} onSelectLevel={selectAdminLevel} adminWorlds={worldDefinitions} onReorderLevel={reorderLevel} adminActions={adminHeaderActions} />
+			{adminToolbar}
 			{endpointWarnings.length > 0 && (
 				<div className={styles.endpointWarning} role="alert">
 					<div>
@@ -2325,12 +2389,27 @@ export default function AdminPage({
 
 			{isQuiz ? (
 				<>
-					<section className={`${styles.levelShowcase} ${styles.quizShowcase}`} aria-label="Level header">
-						{showcaseHeading}
-					</section>
 					<div className={styles.adminLayout}>
 						<section className={styles.adminEditor}>{tabContent}</section>
 					</div>
+				</>
+			) : isBuilder && selected && previewLevel ? (
+				<>
+					<BuilderWorkspace level={previewLevel} locale={locale} source={debouncedPlaybackSource ?? selected[version]} activeViewport={builderViewport} onViewportChange={setBuilderViewport} admin className={styles.builderAdminWorkspace} editor={
+							<div className={styles.builderAdminEditor}>
+								<div className={styles.previewToolbar} role="toolbar" aria-label="Editor sections">
+									<div className={styles.toolbarTabs} role="group" aria-label="Code editor sections">
+										<CodeTabsNav style={{ flex: "none", width: 350 }}>{budgetTabs}</CodeTabsNav>
+										{codeEditorTabs.filter(([value]) => value !== "html" && value !== "css").map(renderAdminTab)}
+									</div>
+									<div className={styles.toolbarTabs} role="group" aria-label="Presentation and options sections">
+										{presentationTabs.map(renderAdminTab)}
+										{renderAdminTab(["options", "Options"])}
+									</div>
+								</div>
+								<div className={styles.adminLayout}>{adminEditorContent}</div>
+							</div>
+					} />
 				</>
 			) : (
 			<Group
@@ -2341,7 +2420,6 @@ export default function AdminPage({
 			>
 			<Panel id="preview" defaultSize={`${mainSplit.defaultLayout?.preview ?? 52}%`} minSize="15%" className={styles.splitPanel}>
 			<section className={styles.levelShowcase} aria-label="Level preview">
-				{showcaseHeading}
 				<Group
 					key={previewSplit.defaultLayout ? "restored" : "default"}
 					orientation="horizontal"
@@ -2585,43 +2663,14 @@ export default function AdminPage({
 			<Separator className={styles.splitHandle} />
 			<Panel id="editors" minSize="20%" className={styles.splitPanel}>
 			<div className={styles.adminLayout}>
-				{selected ? (
-					<section className={styles.adminEditor}>
-						{cssPinned && (tab === "html" || tab === "css") ? (
-							<Group orientation="horizontal" className={styles.pinnedSplit} onLayoutChanged={pinSplit.onLayoutChanged}>
-								<Panel
-									id="pinned-html"
-									defaultSize={`${pinSplit.defaultLayout?.["pinned-html"] ?? 50}%`}
-									minSize="15%"
-									className={styles.pinnedPanel}
-								>
-									{renderSourceEditor("html")}
-								</Panel>
-								<Separator className={styles.pinnedSplitHandle} aria-label="Resize HTML and CSS editors" />
-								<Panel
-									id="pinned-css"
-									defaultSize={`${pinSplit.defaultLayout?.["pinned-css"] ?? 50}%`}
-									minSize="15%"
-									className={styles.pinnedPanel}
-								>
-									{renderSourceEditor("css")}
-								</Panel>
-							</Group>
-						) : (
-							tabContent
-						)}
-					</section>
-				) : (
-					<section className={styles.noSelectedLevel}>
-						{isReady
-							? "Select or create a level."
-							: "Loading level definitions…"}
-					</section>
-				)}
+				{adminEditorContent}
 			</div>
 			</Panel>
 			</Group>
 			)}
+			<div className={styles.adminStatus} data-error={adminStatusIsError} role={adminStatusIsError ? "alert" : "status"}>
+				{adminStatusMessage}
+			</div>
 			{createLevelOpen && (
 				<div
 					className={styles.createLevelBackdrop}
@@ -2703,11 +2752,11 @@ export default function AdminPage({
 								Level type
 								<select value={createLevelKind} onChange={(event) => {
 									const kind = event.target.value;
-									if (kind === "runner" || kind === "quiz" || kind === "boss") setCreateLevelKind(kind);
+									if (kind === "runner" || kind === "quiz" || kind === "builder") setCreateLevelKind(kind);
 								}}>
 									<option value="runner">Runner</option>
 									<option value="quiz">Quiz</option>
-									<option value="boss">Builder</option>
+									<option value="builder">Builder</option>
 								</select>
 							</label>
 							<label>
@@ -3118,7 +3167,7 @@ function LevelOptionsForm({
 		onChange({ ...level, options: { ...level.options, [name]: value } });
 	const updateScoring = (name: keyof CampaignLevel["scoring"], value: number) =>
 		onChange({ ...level, scoring: { ...level.scoring, [name]: value } });
-	const boss = level.boss ?? {
+	const builder = level.builder ?? {
 		instructions:
 			"Recreate the responsive blueprint using HTML and CSS within the budgets.",
 		viewports: [
@@ -3132,8 +3181,8 @@ function LevelOptionsForm({
 		instructions: "Choose the best answer for each question.",
 		questions: [],
 	};
-	const updateBoss = (update: Partial<NonNullable<CampaignLevel["boss"]>>) =>
-		onChange({ ...level, boss: { ...boss, ...update } });
+	const updateBuilder = (update: Partial<NonNullable<CampaignLevel["builder"]>>) =>
+		onChange({ ...level, builder: { ...builder, ...update } });
 	const updateQuiz = (update: Partial<NonNullable<CampaignLevel["quiz"]>>) =>
 		onChange({ ...level, quiz: { ...quiz, ...update } });
 	const updateQuestion = (index: number, question: typeof quiz.questions[number]) =>
@@ -3197,9 +3246,9 @@ function LevelOptionsForm({
 						onChange={(event) =>
 							onChange({
 								...level,
-								kind: event.target.value as "runner" | "quiz" | "boss",
-								...(event.target.value === "boss" && !level.boss
-									? { boss }
+								kind: event.target.value as "runner" | "quiz" | "builder",
+								...(event.target.value === "builder" && !level.builder
+									? { builder }
 									: {}),
 								...(event.target.value === "quiz" && !level.quiz
 									? { quiz }
@@ -3209,31 +3258,31 @@ function LevelOptionsForm({
 					>
 						<option value="runner">Runner</option>
 						<option value="quiz">Quiz · Knowledge check</option>
-						<option value="boss">Builder · Blueprint recreation</option>
+						<option value="builder">Builder · Blueprint recreation</option>
 					</select>
 				</label>
 			</section>}
 			{quizOnly && (
 				<section
-					className={styles.bossAdminSettings}
+					className={styles.quizAdminSettings}
 					aria-label={quizEditorView === "options" ? "Quiz options" : "Question editor"}
 				>
 					{quizEditorView === "options" ? (
 						<>
-							<div className={styles.bossAdminHeading}>
+							<div className={styles.builderAdminHeading}>
 								<div>
 									<h3>Quiz options</h3>
 									<p>Set instructions and styles for the quiz.</p>
 								</div>
 							</div>
-							<label className={styles.bossInstructions}>
+							<label className={styles.builderInstructions}>
 								Instructions
 								<textarea
 									value={quiz.instructions}
 									onChange={(event) => updateQuiz({ instructions: event.target.value })}
 								/>
 							</label>
-							<label className={styles.bossInstructions}>
+							<label className={styles.builderInstructions}>
 								Quiz stylesheet
 								<textarea
 									rows={6}
@@ -3246,7 +3295,7 @@ function LevelOptionsForm({
 						</>
 					) : activeQuestion ? (
 						<div className={styles.quizAdminQuestion}>
-							<div className={styles.bossAdminHeading}>
+							<div className={styles.builderAdminHeading}>
 								<div>
 									<h4>Question {activeQuestionIndex + 1}</h4>
 									<p>Edit the prompt, answers, and explanation.</p>
@@ -3267,66 +3316,72 @@ function LevelOptionsForm({
 									</svg>
 								</button>
 							</div>
-							<label>
-								Question
-								<textarea
+							<div className={styles.quizAdminField}>
+								<span>Question</span>
+								<QuizTextField
+									label="Question"
 									value={activeQuestion.prompt}
-									onChange={(event) => updateQuestion(activeQuestionIndex, { ...activeQuestion, prompt: event.target.value })}
+									onChange={(value) => updateQuestion(activeQuestionIndex, { ...activeQuestion, prompt: value })}
 								/>
-							</label>
+							</div>
 							{activeQuestion.choices.map((choice, choiceIndex) => {
 								const correct = correctQuizChoices(activeQuestion);
 								return <div key={choiceIndex} className={styles.quizAdminOption}>
-									<label>
-										Option {choiceIndex + 1}
-										<input
-											value={choice}
-											onChange={(event) => updateQuestion(activeQuestionIndex, {
-												...activeQuestion,
-												choices: activeQuestion.choices.map((value, position) => position === choiceIndex ? event.target.value : value),
-											})}
-										/>
-									</label>
-									<label>
-										<input
-											type="checkbox"
-											aria-label={`Mark option ${choiceIndex + 1} of question ${activeQuestionIndex + 1} correct`}
-											checked={correct.includes(choiceIndex)}
-											onChange={(event) => updateQuestion(activeQuestionIndex, {
-												...activeQuestion,
-												answers: event.target.checked ? [...correct, choiceIndex] : correct.filter((position) => position !== choiceIndex),
-											})}
-										/>
-										Correct
-									</label>
-									<button type="button" className={styles.secondaryButton} disabled={activeQuestion.choices.length === 1}
-										onClick={() => updateQuestion(activeQuestionIndex, removeQuizChoice(activeQuestion, choiceIndex))}
-										aria-label={`Remove option ${choiceIndex + 1} from question ${activeQuestionIndex + 1}`}
-									>Remove</button>
+									<input
+										type="checkbox"
+										aria-label={`Mark option ${choiceIndex + 1} of question ${activeQuestionIndex + 1} correct`}
+										title="Mark as correct answer"
+										checked={correct.includes(choiceIndex)}
+										onChange={(event) => updateQuestion(activeQuestionIndex, {
+											...activeQuestion,
+											answers: event.target.checked ? [...correct, choiceIndex] : correct.filter((position) => position !== choiceIndex),
+										})}
+									/>
+									<div className={styles.quizAdminOptionHeader}>
+										<span>Option {choiceIndex + 1}</span>
+										<button type="button" className={styles.deleteQuizOptionButton} disabled={activeQuestion.choices.length === 1}
+											onClick={() => updateQuestion(activeQuestionIndex, removeQuizChoice(activeQuestion, choiceIndex))}
+											aria-label={`Remove option ${choiceIndex + 1} from question ${activeQuestionIndex + 1}`}
+											title={`Remove option ${choiceIndex + 1}`}
+										>
+											<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+												<path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5" />
+											</svg>
+										</button>
+									</div>
+									<QuizTextField
+										label={`Option ${choiceIndex + 1}`}
+										value={choice}
+										onChange={(value) => updateQuestion(activeQuestionIndex, {
+											...activeQuestion,
+											choices: activeQuestion.choices.map((item, position) => position === choiceIndex ? value : item),
+										})}
+									/>
 								</div>;
 							})}
 							<button type="button" className={styles.secondaryButton}
 								onClick={() => updateQuestion(activeQuestionIndex, { ...activeQuestion, choices: [...activeQuestion.choices, ""] })}
 							>＋ Add option</button>
-							<label>
-								Explanation
-								<textarea
+							<div className={styles.quizAdminField}>
+								<span>Explanation</span>
+								<QuizTextField
+									label="Explanation"
 									value={activeQuestion.explanation}
-									onChange={(event) => updateQuestion(activeQuestionIndex, { ...activeQuestion, explanation: event.target.value })}
+									onChange={(value) => updateQuestion(activeQuestionIndex, { ...activeQuestion, explanation: value })}
 								/>
-							</label>
+							</div>
 						</div>
 					) : (
-						<p className={styles.bossInstructions}>No questions yet. Use the + button above to add one.</p>
+						<p className={styles.builderInstructions}>No questions yet. Use the + button above to add one.</p>
 					)}
 				</section>
 			)}
-			{!quizOnly && level.kind === "boss" && (
+			{!quizOnly && level.kind === "builder" && (
 				<section
-					className={styles.bossAdminSettings}
+					className={styles.builderAdminSettings}
 					aria-label="Builder blueprint settings"
 				>
-					<div className={styles.bossAdminHeading}>
+					<div className={styles.builderAdminHeading}>
 						<div>
 							<h3>Builder blueprint</h3>
 							<p>
@@ -3334,19 +3389,19 @@ function LevelOptionsForm({
 							</p>
 						</div>
 					</div>
-					<label className={styles.bossInstructions}>
+					<label className={styles.builderInstructions}>
 						Player instructions
 						<textarea
-							value={boss.instructions}
+							value={builder.instructions}
 							onChange={(event) =>
-								updateBoss({ instructions: event.target.value })
+								updateBuilder({ instructions: event.target.value })
 							}
 						/>
 					</label>
-					<div className={styles.bossViewportList}>
-						{boss.viewports.map((viewport, index) => (
+					<div className={styles.builderViewportList}>
+						{builder.viewports.map((viewport, index) => (
 							<div
-								className={styles.bossViewportRow}
+								className={styles.builderViewportRow}
 								key={`${index}-${viewport.width}x${viewport.height}`}
 							>
 								<strong>Viewport {index + 1}</strong>
@@ -3358,8 +3413,8 @@ function LevelOptionsForm({
 										max={2400}
 										value={viewport.width}
 										onChange={(event) =>
-											updateBoss({
-												viewports: boss.viewports.map((item, itemIndex) =>
+											updateBuilder({
+												viewports: builder.viewports.map((item, itemIndex) =>
 													itemIndex === index
 														? {
 																...item,
@@ -3382,8 +3437,8 @@ function LevelOptionsForm({
 										max={1600}
 										value={viewport.height}
 										onChange={(event) =>
-											updateBoss({
-												viewports: boss.viewports.map((item, itemIndex) =>
+											updateBuilder({
+												viewports: builder.viewports.map((item, itemIndex) =>
 													itemIndex === index
 														? {
 																...item,
@@ -3402,8 +3457,8 @@ function LevelOptionsForm({
 									type="button"
 									aria-label={`Remove viewport ${index + 1}`}
 									onClick={() =>
-										updateBoss({
-											viewports: boss.viewports.filter(
+										updateBuilder({
+											viewports: builder.viewports.filter(
 												(_, itemIndex) => itemIndex !== index,
 											),
 										})
@@ -3417,21 +3472,21 @@ function LevelOptionsForm({
 							type="button"
 							className={styles.secondaryButton}
 							onClick={() =>
-								updateBoss({
-									viewports: [...boss.viewports, { width: 1280, height: 800 }],
+								updateBuilder({
+									viewports: [...builder.viewports, { width: 1280, height: 800 }],
 								})
 							}
-							disabled={boss.viewports.length >= 8}
+							disabled={builder.viewports.length >= 8}
 						>
 							＋ Add viewport
 						</button>
 					</div>
-					{!!boss.references.length && (
-						<div className={styles.bossReferenceList}>
-							{boss.references.map((reference, index) => (
+					{!!builder.references.length && (
+						<div className={styles.builderReferenceList}>
+							{builder.references.map((reference, index) => (
 								<figure key={`${reference.width}x${reference.height}-${index}`}>
 									<img
-										src={reference.image}
+										src={withBuilderAssetVersion(reference.image, level.contentVersion)}
 										alt={`Solution reference at ${reference.width} by ${reference.height}`}
 									/>
 									<figcaption>
@@ -3511,11 +3566,22 @@ function LevelOptionsForm({
 				</div>
 				<div className={styles.restrictionGrid}>
 					<label>
+						Allowed CSS selectors
+						<small>One exact selector per line. Leave empty to allow any selector. Each selector in a comma-separated list must be allowed.</small>
+						<textarea value={(level.restrictions.allowedSelectors ?? []).join("\n")} onChange={(event) => onChange({ ...level, restrictions: { ...level.restrictions, allowedSelectors: lineArray(event.target.value) } })} />
+					</label>
+					<label>
+						Allowed CSS properties or values
+						<small>One property or property: value per line. A property permits any value; a declaration permits only that value. Leave empty to allow any property.</small>
+						<textarea value={(level.restrictions.allowedProperties ?? []).join("\n")} onChange={(event) => onChange({ ...level, restrictions: { ...level.restrictions, allowedProperties: lineArray(event.target.value) } })} />
+					</label>
+				</div>
+				<p>Allowlists apply to the entire learner CSS, including starter rules. Prohibitions still take precedence. At-rules and CSS escapes are not allowed while either list is active; a selector allowlist also rejects nested rules.</p>
+				<div className={styles.restrictionGrid}>
+					<label>
 						Forbidden CSS selectors{" "}
 						<small>
-							One regular expression per line, tested against each selector in
-							the learner's CSS, such as \.block or ^div$. Escape special
-							characters like the dot.
+							One selector rule per line, such as .block, class, or a quoted exact selector. Rules are tested against each selector in the learner’s CSS.
 						</small>
 						<textarea
 							value={level.restrictions.forbiddenSelectors.join("\n")}

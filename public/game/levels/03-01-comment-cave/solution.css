@@ -1,0 +1,4 @@
+/* Make the bridge solid */
+.bridge {
+  border: 3px solid #251d4b;
+}

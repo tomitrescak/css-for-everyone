@@ -1,0 +1,28 @@
+schemaVersion: 1
+levelId: 09-07-grid-switchyard
+kind: runner
+learningObjectives:
+  - Set explicit grid column track widths with grid-template-columns.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 30
+  htmlBudget: 70
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .route
+  allowedProperties:
+    - "grid-template-columns: 70px 180px 70px"
+    - "grid-template-columns: 70px 70px 70px"

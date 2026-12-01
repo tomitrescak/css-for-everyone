@@ -1,0 +1,30 @@
+schemaVersion: 1
+levelId: 10-02-calculator-causeway
+kind: runner
+learningObjectives:
+  - Use calc() to set a width from a parent percentage minus fixed pixel spaces.
+  - Write subtraction in calc() with whitespace on both sides of the minus sign.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 30
+  htmlBudget: 50
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .bridge
+  allowedProperties:
+    - "width: 100px"
+    - "width: calc(100% - 32px)"
+    - "width: calc(100% - 16px - 16px)"

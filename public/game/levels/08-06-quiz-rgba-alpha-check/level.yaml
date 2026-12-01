@@ -1,0 +1,101 @@
+schemaVersion: 1
+levelId: 08-06-quiz-rgba-alpha-check
+kind: quiz
+learningObjectives:
+  - Identify the color channels and alpha in an rgba() background color.
+  - Predict how changing background alpha affects the visible background and text.
+quiz:
+  instructions: Choose one answer for each question. Start each question from the original example. Check your answer to see the feedback.
+  example:
+    title: Library notice
+    description: A library notice sits on a white page.
+    html: |
+      <main class="page">
+        <p class="notice">Library opens at 9 am.</p>
+      </main>
+    css: |
+      .page {
+        background-color: white;
+        padding: 20px;
+      }
+      .notice {
+        background-color: rgba(80, 160, 220, 0.5);
+        color: black;
+        padding: 12px;
+      }
+  questions:
+    - prompt: In the notice's `rgba(80, 160, 220, 0.5)` background, which values give red, green, and blue, in that order?
+      choices:
+        - "`80`, `160`, and `220`"
+        - "`160`, `220`, and `0.5`"
+        - "`0.5`, `80`, and `160`"
+      answer: 0
+      explanation: The first three values of `rgba()` give red, green, and blue. The fourth value, `0.5`, is alpha.
+    - prompt: In the original example, what does the notice background's alpha `0.5` mean over the white page?
+      choices:
+        - The blue background is fully opaque and covers the white.
+        - The blue background blends with the white behind it.
+        - The blue background is fully transparent and only white shows.
+      answer: 1
+      explanation: Alpha `0.5` is between `0` and `1`, so the notice's background color blends with the white page behind it.
+    - prompt: "Change only the notice background to `rgba(80, 160, 220, 0)`. What happens to the notice and its text?"
+      choices:
+        - The notice background becomes transparent, revealing white; the text stays black and visible.
+        - The notice and its text both become transparent.
+        - The notice background becomes opaque blue; the text stays black.
+      answer: 0
+      explanation: "Alpha `0` makes the notice's background color fully transparent, so the white page shows through. It does not make the whole notice transparent; `color: black` still makes the text black."
+      explanationExample:
+        css: |
+          .page {
+            background-color: white;
+            padding: 20px;
+          }
+          .notice {
+            background-color: rgba(80, 160, 220, 0);
+            color: black;
+            padding: 12px;
+          }
+    - prompt: "Change only the notice background to `rgba(80, 160, 220, 1)`. What appears behind its black text?"
+      choices:
+        - Only the white page, because alpha `1` is fully transparent.
+        - An opaque blue background that covers the white behind the notice.
+        - A blue-and-white blend, because alpha `1` is partly transparent.
+      answer: 1
+      explanation: Alpha `1` makes the notice's blue background fully opaque, covering the white page behind it. The separate black text color stays unchanged.
+      explanationExample:
+        css: |
+          .page {
+            background-color: white;
+            padding: 20px;
+          }
+          .notice {
+            background-color: rgba(80, 160, 220, 1);
+            color: black;
+            padding: 12px;
+          }
+    - prompt: "For the original notice, which replacement background value keeps the same red, green, and blue values but uses alpha `0.25` so the background still blends with white?"
+      choices:
+        - "`rgba(80, 160, 220, 0.25)`"
+        - "`rgba(80, 160, 0.25, 0.5)`"
+        - "`rgba(0.25, 160, 220, 1)`"
+      answer: 0
+      explanation: "`rgba(80, 160, 220, 0.25)` keeps the first three color channels and changes only the fourth value. Alpha `0.25` is between `0` and `1`, so the notice background still blends with the white page."
+      explanationExample:
+        css: |
+          .page {
+            background-color: white;
+            padding: 20px;
+          }
+          .notice {
+            background-color: rgba(80, 160, 220, 0.25);
+            color: black;
+            padding: 12px;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 0
+  cssBudget: 0

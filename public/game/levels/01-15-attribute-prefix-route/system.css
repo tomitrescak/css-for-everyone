@@ -1,0 +1,10 @@
+/* A non-ground top is walkable only when its border is solid. */
+.route-decoy {
+  position: absolute;
+  left: 160px;
+  top: 200px;
+  width: 400px;
+  height: 20px;
+  border: 3px dashed #251d4b;
+  background: repeating-linear-gradient(45deg, #e75071 0 6px, #6652a5 6px 12px);
+}

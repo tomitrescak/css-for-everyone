@@ -1,0 +1,28 @@
+schemaVersion: 1
+levelId: 03-04-cascade-clash
+learningObjectives:
+  - Predict which declaration wins when a class rule and a type rule of equal
+    importance target the same element.
+  - Repair a conflicting class declaration so the bridge has a solid border.
+kind: runner
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 10
+  htmlBudget: 53
+  cssBudget: 6
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  forbiddenSelectors:
+    - .block
+    - attribute
+    - "#start"
+  forbiddenProperties: []
+  readonlyHtml: true
+  readonlyCss: false

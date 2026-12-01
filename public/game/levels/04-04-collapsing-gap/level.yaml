@@ -1,0 +1,30 @@
+schemaVersion: 1
+levelId: 04-04-collapsing-gap
+kind: runner
+learningObjectives:
+  - Predict the gap between positive collapsed sibling margins.
+  - Adjust a margin to produce a measured 40px collapsed gap.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 20
+  htmlBudget: 60
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  allowedSelectors:
+    - .lower
+  allowedProperties:
+    - "margin-top: 30px"
+    - "margin-top: 40px"
+    - "margin-top: calc(20px + 20px)"
+  forbiddenSelectors: []
+  forbiddenProperties: []

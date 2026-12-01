@@ -1,0 +1,14 @@
+.route {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 0;
+  width: 200px;
+  height: 120px;
+  flex: none;
+}
+
+.route .bridge {
+  width: 100px;
+  height: 20px;
+}

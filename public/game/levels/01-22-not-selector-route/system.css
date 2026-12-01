@@ -1,0 +1,16 @@
+/* The route's last platform is 18px above the preceding platform. */
+.block.step {
+  --level-rise: 58px;
+}
+
+/* Greater specificity than the shared .block position keeps this out of the row. */
+.block.decoy {
+  position: absolute;
+  left: 450px;
+  bottom: 40px;
+  width: 30px;
+  height: 120px;
+  background: repeating-linear-gradient(
+    45deg, #e75071 0 6px, #6652a5 6px 12px
+  );
+}

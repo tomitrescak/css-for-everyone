@@ -6,6 +6,20 @@
   font-family: var(--app-font-family);
 }
 
+.adminPage.adminSolution {
+  background: radial-gradient(ellipse at 50% 0, #3a1520 0, #1a0b14 54%, #100910 100%);
+}
+
+.adminSolution .previewToolbar,
+.adminSolution .sourceToolbar {
+  background: linear-gradient(145deg, #3a1520, #1a0b14);
+}
+
+.adminSolution .adminStatus:not([data-error="true"]),
+.adminSolution .splitHandle {
+  background: #1a0b14;
+}
+
 .adminEditorHeading,
 .adminTabs,
 .sourceToolbar,
@@ -79,8 +93,11 @@
 
 .adminStatus {
   display: block;
-  max-width: 720px;
+  flex: none;
   margin: 0;
+  padding: 5px 12px;
+  border-top: 1px solid #344b70;
+  background: #0b1322;
   color: #93d6ff;
   font-size: 11px;
 }
@@ -236,6 +253,41 @@
   flex: none;
 }
 
+.adminActionToolbar {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  height: 40px;
+  flex: none;
+  padding: 4px 8px;
+  border-bottom: 1px solid #344b70;
+}
+
+.adminHeaderActions {
+  grid-column: auto;
+  max-width: 100%;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.adminHeaderActions a.secondaryButton {
+  text-decoration: none;
+}
+
+.adminActionToolbar .headerVersionSwitch {
+  width: auto;
+  gap: 2px;
+  padding: 0;
+}
+
+.adminActionToolbar .headerVersionSwitch button {
+  width: 72px;
+  min-width: 0;
+  min-height: 26px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
 .previewToolbar .previewControls {
   flex: none;
   width: auto;
@@ -297,6 +349,13 @@
 .previewToolbar .saveButton,
 .previewToolbar .secondaryButton {
   min-height: 39px;
+}
+
+.adminHeaderActions .saveButton,
+.adminHeaderActions .secondaryButton {
+  min-height: 26px;
+  padding: 0 10px;
+  font-weight: 800;
 }
 
 .previewToolbar button:focus-visible,
@@ -1350,7 +1409,7 @@
 .levelMetaFields textarea,
 .optionGrid input,
 .restrictionGrid textarea,
-.bossInstructions textarea {
+.builderInstructions textarea {
   width: 100%;
   min-width: 0;
   border: 1px solid #3e5579;
@@ -1374,7 +1433,7 @@
 .levelMetaFields textarea:focus,
 .optionGrid input:focus,
 .restrictionGrid textarea:focus,
-.bossInstructions textarea:focus {
+.builderInstructions textarea:focus {
   border-color: #53caff;
   box-shadow: 0 0 0 2px #36bfff26;
 }
@@ -2124,7 +2183,7 @@
   overflow: auto;
 }
 
-.bossAdminSettings {
+.builderAdminSettings {
   display: grid;
   gap: 12px;
   padding: 15px;
@@ -2133,49 +2192,49 @@
   background: linear-gradient(145deg, #12243b, #0c1728);
 }
 
-.bossAdminHeading {
+.builderAdminHeading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.bossAdminHeading > button {
+.builderAdminHeading > button {
   flex: none;
   white-space: nowrap;
 }
 
-.bossAdminHeading h3 {
+.builderAdminHeading h3 {
   margin: 0 0 4px;
   color: #eaf5ff;
   font-size: 13px;
 }
 
-.bossAdminHeading p {
+.builderAdminHeading p {
   margin: 0;
   color: #9eb2cc;
   font-size: 9px;
   line-height: 1.5;
 }
 
-.bossInstructions {
+.builderInstructions {
   display: grid;
   gap: 6px;
   color: #c0cee1;
   font-size: 10px;
 }
 
-.bossInstructions textarea {
+.builderInstructions textarea {
   min-height: 74px;
   resize: vertical;
 }
 
-.bossViewportList {
+.builderViewportList {
   display: grid;
   gap: 7px;
 }
 
-.bossViewportRow {
+.builderViewportRow {
   display: grid;
   grid-template-columns: 1fr 120px 120px 32px;
   align-items: center;
@@ -2188,14 +2247,14 @@
   font-size: 10px;
 }
 
-.bossViewportRow label {
+.builderViewportRow label {
   display: grid;
   gap: 4px;
   color: #8fa6c4;
   font-size: 8px;
 }
 
-.bossViewportRow input {
+.builderViewportRow input {
   width: 100%;
   min-width: 0;
   padding: 6px;
@@ -2206,7 +2265,7 @@
   font: inherit;
 }
 
-.bossViewportRow button {
+.builderViewportRow button {
   width: 30px;
   height: 30px;
   border: 1px solid #85404f;
@@ -2217,13 +2276,13 @@
   cursor: pointer;
 }
 
-.bossReferenceList {
+.builderReferenceList {
   display: flex;
   gap: 10px;
   overflow: auto;
 }
 
-.bossReferenceList figure {
+.builderReferenceList figure {
   display: grid;
   flex: none;
   gap: 6px;
@@ -2235,20 +2294,20 @@
   background: #07111e;
 }
 
-.bossReferenceList img {
+.builderReferenceList img {
   width: 100%;
   height: 100px;
   object-fit: contain;
   background: #fff;
 }
 
-.bossReferenceList figcaption {
+.builderReferenceList figcaption {
   color: #b7cbe4;
   font-size: 9px;
   text-align: center;
 }
 
-.bossReferenceError {
+.builderReferenceError {
   margin: 0;
   color: #ff9ca8;
   font-size: 10px;
@@ -2417,17 +2476,21 @@
   font: 10px/1.5 ui-monospace, monospace;
 }
 
+.quizAdminSettings {
+  display: grid;
+  gap: 12px;
+}
+
 .quizAdminQuestion {
   display: grid;
   gap: 9px;
-  margin-top: 12px;
   padding: 13px;
   border: 1px solid #344c6d;
   border-radius: 9px;
   background: #0b1627;
 }
 
-.quizAdminQuestion .bossAdminHeading {
+.quizAdminQuestion .builderAdminHeading {
   padding: 0 0 9px;
 }
 
@@ -2465,17 +2528,17 @@
   font-size: 12px;
 }
 
-.quizAdminQuestion>label {
+.quizAdminField {
   display: grid;
+  min-width: 0;
   gap: 5px;
   color: #b8c9df;
   font-size: 10px;
   font-weight: 700;
 }
 
-.quizAdminQuestion input,
-.quizAdminQuestion textarea,
-.quizAdminQuestion select {
+.quizAdminEditable {
+  box-sizing: border-box;
   width: 100%;
   min-height: 34px;
   padding: 8px;
@@ -2484,36 +2547,100 @@
   background: #081321;
   color: #eaf2fc;
   font: 11px ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
-.quizAdminQuestion textarea {
-  min-height: 52px;
-  resize: vertical;
+.quizAdminEditable:focus-visible {
+  outline: 2px solid #91e3ff;
+  outline-offset: 2px;
 }
 
 .quizAdminOption {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: end;
-  gap: 8px;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px 8px;
 }
 
-.quizAdminOption label {
-  color: #b8c9df;
-  font-size: 10px;
-}
-
-.quizAdminOption label:has([type="checkbox"]) {
+.quizAdminOptionHeader {
   display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 22px;
   align-items: center;
   gap: 5px;
-  min-height: 34px;
+  color: #b8c9df;
+  font-size: 10px;
+  font-weight: 700;
 }
 
-.quizAdminOption input[type="checkbox"] {
-  width: auto;
-  min-height: 0;
+.quizAdminOption > input {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  margin: 10px 0 0;
+}
+
+.quizAdminOption > .quizAdminEditable {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.deleteQuizOptionButton {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  place-items: center;
   padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #ffb0bc;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+}
+
+.deleteQuizOptionButton svg {
+  width: 15px;
+  height: 15px;
+}
+
+.quizAdminOption:hover .deleteQuizOptionButton,
+.quizAdminOption:focus-within .deleteQuizOptionButton {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.deleteQuizOptionButton:hover:not(:disabled) {
+  background: #603040;
+}
+
+.deleteQuizOptionButton:focus-visible {
+  outline: 2px solid #ffb0bc;
+  outline-offset: 2px;
+}
+
+.deleteQuizOptionButton:disabled {
+  cursor: not-allowed;
+}
+
+.quizAdminOption:hover .deleteQuizOptionButton:disabled,
+.quizAdminOption:focus-within .deleteQuizOptionButton:disabled {
+  opacity: .4;
+}
+
+@media (hover: none) {
+  .deleteQuizOptionButton {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .deleteQuizOptionButton:disabled {
+    opacity: .4;
+  }
 }
 
 @media (max-width: 900px) {
@@ -2602,12 +2729,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .bossAdminHeading {
+  .builderAdminHeading {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .bossViewportRow {
+  .builderViewportRow {
     grid-template-columns: 1fr 1fr 1fr 30px;
   }
 
@@ -2650,7 +2777,7 @@
   }
 }
 
-/* Full-viewport admin: the window never scrolls; panes and editors do. */
+/* Runner and builder admins keep their editors within the viewport. */
 .adminPage {
   display: flex;
   height: 100dvh;
@@ -2660,9 +2787,69 @@
   overflow: hidden;
 }
 
+.adminPage.quizAdminPage {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.quizAdminPage .adminLayout,
+.quizAdminPage .adminEditor {
+  overflow: visible;
+}
+
+.quizAdminPage .adminStatus {
+  position: sticky;
+  bottom: 0;
+  z-index: 80;
+}
+
 .splitGroup {
   flex: 1;
   min-height: 0;
+}
+
+.builderAdminWorkspace {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  gap: 0;
+  padding: 0;
+}
+
+.builderAdminWorkspace > [role="toolbar"] {
+  border: 0;
+  border-radius: 0;
+}
+
+.builderAdminEditor {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+}
+
+.builderAdminEditor {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #3b527b;
+  border-radius: 9px;
+}
+
+.builderAdminEditor > .previewToolbar {
+  flex: none;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.builderAdminWorkspace .pinnedSplitHandle {
+  background: transparent;
+}
+
+.builderAdminWorkspace .pinnedSplitHandle:hover,
+.builderAdminWorkspace .pinnedSplitHandle:focus-visible,
+.builderAdminWorkspace .pinnedSplitHandle[data-separator="active"] {
+  background: #3c95f0;
 }
 
 .splitPanel {

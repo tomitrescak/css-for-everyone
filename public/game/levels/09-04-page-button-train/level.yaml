@@ -1,0 +1,29 @@
+schemaVersion: 1
+levelId: 09-04-page-button-train
+kind: runner
+learningObjectives:
+  - Set gap on a flex parent to change the spacing between its children.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 30
+  htmlBudget: 70
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .train
+  allowedProperties:
+    - "gap: 80px"
+    - "gap: 0"
+    - "gap: 0px"

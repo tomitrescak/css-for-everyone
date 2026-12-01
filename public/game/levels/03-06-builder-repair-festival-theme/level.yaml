@@ -1,0 +1,29 @@
+schemaVersion: 1
+levelId: 03-06-builder-repair-festival-theme
+kind: builder
+learningObjectives:
+  - Resolve equal-specificity heading rules by removing unnecessary importance and checking source order.
+  - Preserve inherited page text color while changing the featured event title.
+  - Keep the regular event title's shared color and leave the HTML unchanged.
+builder:
+  instructions: Match the featured title, preserve the regular title and inherited event text, then inspect the CSS source.
+  viewports:
+    - width: 360
+      height: 420
+  references:
+    - width: 360
+      height: 420
+      image: /game/levels/03-06-builder-repair-festival-theme/references/360x420-reference.png
+      mask: /game/levels/03-06-builder-repair-festival-theme/references/360x420-mask.png
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 240
+  htmlBudget: 78
+  cssBudget: 43
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: true
+  readonlyCss: false

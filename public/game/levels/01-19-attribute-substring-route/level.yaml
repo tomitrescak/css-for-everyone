@@ -1,0 +1,31 @@
+schemaVersion: 1
+levelId: 01-19-attribute-substring-route
+kind: runner
+learningObjectives:
+  - Use a substring attribute selector to select two values containing the same text while excluding a different value.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 20
+  htmlBudget: 77
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  allowedSelectors:
+    - '[data-route]'
+    - '[data-route="east-trap-open"]'
+    - '[data-route="middle-stone"]'
+    - '[data-route^="east-"]'
+    - '[data-route$="-open"]'
+    - '[data-route*="-trap-"]'
+    - '[data-route*="trap"]'
+  allowedProperties:
+    - 'display: none'
+  readonlyHtml: true
+  readonlyCss: false

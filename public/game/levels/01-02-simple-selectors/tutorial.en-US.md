@@ -30,7 +30,7 @@ Which lines turn teal with `p { color: #80e6dc; }`?
 div.fragment.article-sample p { color: #80e6dc; }
 </style>
 
-<div class="fragment article-sample" data-fragment-index="0">
+<div class="fragment article-sample rendered-result" data-fragment-index="0">
   <h3>Weekend walks</h3>
   <p>Meet at the station.</p>
   <p>Bring a bottle of water.</p>
@@ -61,7 +61,7 @@ Both paragraphs match. The heading uses a different tag.
 .shop-sample #contact { border: 2px solid #80e6dc; }
 </style>
 
-<div class="fragment shop-sample">
+<div class="fragment shop-sample rendered-result">
   <div>Open 9 am to 5 pm</div>
   <div id="contact">Email the shop</div>
 </div>
@@ -78,21 +78,25 @@ Both paragraphs match. The heading uses a different tag.
 
 `.product-card` finds every element with `product-card` in its `class` attribute. The dot means **class**.
 
+```css
+.product-card { border: 2px solid #80e6dc; }
+```
+
+---
+
+## Predict the class match
+
 <div class="qa question">
 
 Which boxes get a border with this rule? What would `div` match instead?
 
 </div>
 
-```css
-.product-card { border: 2px solid #80e6dc; }
-```
-
 <style>
 .catalog-sample .product-card { border: 2px solid #80e6dc; }
 </style>
 
-<div class="fragment catalog-sample" data-fragment-index="0">
+<div class="fragment catalog-sample rendered-result" data-fragment-index="0">
   <div class="product-card">Canvas bag</div>
   <div class="product-card">Water bottle</div>
   <div>Free shipping over $50</div>
@@ -120,8 +124,10 @@ Does `.notice { color: #ffe090; }` match both, even though the tags differ?
 </style>
 
 <div class="fragment account-sample">
-  <p class="notice">Your password was changed.</p>
-  <div class="notice compact">Keep recovery codes safe.</div>
+  <div class="rendered-result">
+    <p class="notice">Your password was changed.</p>
+    <div class="notice compact">Keep recovery codes safe.</div>
+  </div>
   <small>Yes. Both have the class <code>notice</code>. Having a second class, <code>compact</code>, doesn't remove the first.</small>
 </div>
 

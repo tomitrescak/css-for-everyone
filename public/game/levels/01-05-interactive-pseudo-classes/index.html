@@ -1,27 +1,40 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Interactive Pseudo-Classes</title>
   <link rel="stylesheet" href="../../system.css">
+  <link rel="stylesheet" href="system.css">
   <link rel="stylesheet" href="index.css">
 </head>
 <body>
 <main class="level">
-  <div id="start" class="block ground l"></div>
-  <button class="block ground switch" type="button" aria-label="Hover over or focus this control to retract the spikes">
-    HOVER OR FOCUS TO LOWER SPIKES
-  </button>
-  <div class="tile trap">
-    <div class="block spike xs" data-damage="2"></div>
-    <div class="block ground xs"></div>
+  <div id="start" class="block ground left level-2"></div>
+  <div class="block ground teleport end pad-first m level-2" role="img" aria-label="Return pad, blue"></div>
+  <div class="block ground gate l level-2" aria-label="Closed gate: hover to open">STOP</div>
+  <div class="tile trap level-2">
+    <div class="spike-slot"><div class="spike" data-damage="2"></div></div>
+    <div class="block ground spike-base"></div>
   </div>
-  <div class="tile trap">
-    <div class="block spike xs" data-damage="2"></div>
-    <div class="block ground xs"></div>
+  <div class="block ground xl level-2"></div>
+  <div class="block ground gate l level-2" aria-label="Closed gate: hover to open">STOP</div>
+  <div class="tile trap level-2">
+    <div class="spike-slot"><div class="spike" data-damage="2"></div></div>
+    <div class="block ground spike-base"></div>
   </div>
-  <div id="portal" class="block ground l"></div>
+  <div class="block ground xl level-2"></div>
+  <div class="block ground teleport start tele-high m level-2" tabindex="0" role="button" aria-label="Teleport, orange. Click to select it"></div>
+  <div class="block ground teleport end pad-low m" role="img" aria-label="Lower pad, purple"></div>
+  <div class="tile">
+    <img class="gem pickup" src="/tiles/gem.png" alt="Gem">
+    <div class="block ground l"></div>
+  </div>
+  <div class="block ground m"></div>
+  <div class="block ground teleport start tele-low m" role="img" aria-label="Lower teleport, blue"></div>
+  <div class="block ground teleport end pad-far m level-2" role="img" aria-label="Exit pad, orange"></div>
+  <div class="block ground m level-2"></div>
+  <div id="portal" class="block ground level-2"></div>
 </main>
 </body>
 </html>

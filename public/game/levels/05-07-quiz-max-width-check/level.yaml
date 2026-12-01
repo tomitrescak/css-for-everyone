@@ -1,0 +1,154 @@
+schemaVersion: 1
+levelId: 05-07-quiz-max-width-check
+kind: quiz
+learningObjectives:
+  - Predict a requested width capped by a pixel or percentage maximum.
+  - Recognize that a maximum does not force growth or guarantee content fits.
+quiz:
+  instructions: Choose one answer for each question. Each question starts independently from the original example. Check your answer for feedback, then continue.
+  example:
+    title: Library notice
+    description: The notice is a normal-flow child of the frame. The frame's content width is 240px; the notice has no padding, border, margin, or conflicting minimum width.
+    html: |
+      <section class="frame" aria-label="Library news">
+        <p class="notice">Library hours are changing next week.</p>
+      </section>
+    css: |
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+      }
+      .frame {
+        box-sizing: content-box;
+        width: 240px;
+        padding: 0;
+        border: 2px solid #43527a;
+      }
+      .notice {
+        box-sizing: border-box;
+        width: 280px;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        color: #17213d;
+        background: #e4efff;
+      }
+  questions:
+    - prompt: In the original example, what width is the notice's `100%` maximum based on?
+      choices:
+        - "The frame's 240px content width."
+        - "The frame's 244px outer width, including its borders."
+        - "The viewport width."
+      answer: 0
+      explanation: The normal-flow notice uses the frame's content area as its containing block here. The frame's borders are outside its 240px content width.
+    - prompt: In the original example, how wide is the notice?
+      choices:
+        - 280px, because the requested width always wins.
+        - 240px, because the maximum caps the 280px request.
+        - 100px, because the maximum says 100%.
+      answer: 1
+      explanation: The 100% maximum is 240px in this frame, so it caps the requested 280px width at 240px.
+    - prompt: Starting from the original example, change only the frame's `width` to `360px`. How wide is the notice?
+      choices:
+        - 360px, because the maximum forces the notice to fill the frame.
+        - 240px, because its original maximum never changes.
+        - 280px, because the request is below the new maximum.
+      answer: 2
+      explanation: The percentage maximum becomes 360px, but the requested width is still 280px. A maximum limits width; it does not force the notice to grow to the limit.
+      explanationExample:
+        css: |
+          body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+          }
+          .frame {
+            box-sizing: content-box;
+            width: 360px;
+            padding: 0;
+            border: 2px solid #43527a;
+          }
+          .notice {
+            box-sizing: border-box;
+            width: 280px;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            color: #17213d;
+            background: #e4efff;
+          }
+    - prompt: "Starting from the original example, change the frame's `width` to `360px` and replace the notice's `max-width: 100%` with `max-width: 180px`. How wide is the notice?"
+      choices:
+        - 180px, because the pixel maximum caps the 280px request.
+        - 280px, because a maximum below the requested width has no effect.
+        - 360px, because the maximum follows the frame's width.
+      answer: 0
+      explanation: The fixed 180px maximum caps the requested 280px width at 180px. Unlike `100%`, that pixel limit does not change with the frame's width.
+      explanationExample:
+        css: |
+          body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+          }
+          .frame {
+            box-sizing: content-box;
+            width: 360px;
+            padding: 0;
+            border: 2px solid #43527a;
+          }
+          .notice {
+            box-sizing: border-box;
+            width: 280px;
+            max-width: 180px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            color: #17213d;
+            background: #e4efff;
+          }
+    - prompt: "Starting from the original example, replace the notice text with `The library opens later next week. Please check the new hours before you visit.` and add `height: 20px` to `.notice`. No other styles change. What should you expect and check?"
+      choices:
+        - "The notice stays at most 240px wide, but the longer text can wrap and overflow the fixed height; check the actual content."
+        - "The maximum makes the notice expand to 280px and the text always fits inside its height."
+        - "The maximum guarantees all text fits inside both the notice's width and its fixed height."
+      answer: 0
+      explanation: The 100% maximum still caps the notice at 240px. The longer text wraps, but the fixed 20px height does not grow to contain it, so text overflows. A width limit alone does not guarantee content fits; check the content and reflow at the sizes and zoom levels people use.
+      explanationExample:
+        html: |
+          <section class="frame" aria-label="Library news">
+            <p class="notice">The library opens later next week. Please check the new hours before you visit.</p>
+          </section>
+        css: |
+          body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+          }
+          .frame {
+            box-sizing: content-box;
+            width: 240px;
+            padding: 0;
+            border: 2px solid #43527a;
+          }
+          .notice {
+            box-sizing: border-box;
+            width: 280px;
+            max-width: 100%;
+            height: 20px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            color: #17213d;
+            background: #e4efff;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 100
+  htmlBudget: 0
+  cssBudget: 0

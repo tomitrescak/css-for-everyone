@@ -1,0 +1,45 @@
+.festival-page {
+  --accent: #9c174d;
+  padding: 16px;
+  min-height: 420px;
+  background-color: #fff8e8;
+  color: #24213d;
+  font-family: Arial, sans-serif;
+}
+
+.festival-page h1 {
+  margin: 0 0 8px;
+  color: var(--accent, #5a365f);
+  font-size: 26px;
+}
+
+.intro {
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+
+.event-card {
+  margin-bottom: 12px;
+  padding: 14px;
+  border-top: 6px solid var(--accent, #5a365f);
+  background-color: #24213d;
+  color: #fff8e8;
+}
+
+.event-card h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.event-card p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.festival-status {
+  margin-top: 14px;
+  padding: 12px;
+  background-color: var(--accent, #5a365f);
+  color: #fff8e8;
+  font-size: 14px;
+}

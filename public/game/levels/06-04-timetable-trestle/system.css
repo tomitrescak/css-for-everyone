@@ -1,0 +1,23 @@
+table {
+  flex: none;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+caption {
+  font-size: 12px;
+}
+
+th {
+  outline: 1px solid #fff;
+  text-align: center;
+}
+
+td {
+  padding: 0 80px;
+  vertical-align: bottom;
+}
+
+.launch-cell {
+  padding: 0;
+}

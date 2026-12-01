@@ -1,0 +1,119 @@
+schemaVersion: 1
+levelId: 09-15-quiz-flex-gap-check
+kind: quiz
+learningObjectives:
+  - Predict spacing between flex items when the gap or item count changes.
+  - Identify the current page in pagination markup.
+quiz:
+  instructions: Choose one answer for each question. Start each change from the original example. Check your answer to see feedback.
+  example:
+    title: Event listing pages
+    description: Page links for an event listing; the destinations are illustrative.
+    html: |
+      <nav aria-label="Event pages">
+        <ul class="pages">
+          <li><a href="/events?page=1">1</a></li>
+          <li><a href="/events?page=2" aria-current="page">2</a></li>
+          <li><a href="/events?page=3">3</a></li>
+        </ul>
+      </nav>
+    css: |
+      .pages {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .pages a {
+        display: block;
+        padding: 8px 14px;
+        border: 1px solid #264653;
+        color: #173545;
+      }
+  questions:
+    - prompt: In the original event-page navigation, which link is marked as the current page?
+      choices:
+        - Page 1.
+        - Page 2.
+        - Page 3.
+      answer: 1
+      explanation: Page 2 has `aria-current="page"`, which marks it as the current page.
+    - prompt: In the original row, how much space do the gaps between the three list items occupy altogether?
+      choices:
+        - 12px.
+        - 24px.
+        - 36px.
+      answer: 1
+      explanation: The three flex items have two gaps between them. Each is 12px, so the gaps total 24px.
+    - prompt: "Starting from the original, change only `.pages` from `gap: 12px` to `gap: 0`. What happens to the spaces between the page-link borders?"
+      choices:
+        - Both spaces disappear, so the borders touch.
+        - Only the space between pages 1 and 2 disappears.
+        - Both spaces remain 12px wide.
+      answer: 0
+      explanation: The list items are the flex children. `gap: 0` removes both spaces between adjacent items; the unchanged links fill their items, so their borders touch.
+      explanationExample:
+        css: |
+          .pages {
+            display: flex;
+            flex-direction: row;
+            gap: 0;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+          }
+          .pages a {
+            display: block;
+            padding: 8px 14px;
+            border: 1px solid #264653;
+            color: #173545;
+          }
+    - prompt: "Starting from the original, add `<li><a href=\"/events?page=4\">4</a></li>` after page 3. Keep the CSS unchanged and all four items in one row. How much space do the gaps occupy altogether?"
+      choices:
+        - 24px.
+        - 36px.
+        - 48px.
+      answer: 1
+      explanation: Four list items have three gaps between neighboring items. The unchanged `gap: 12px` makes their total 36px, not four gaps.
+      explanationExample:
+        html: |
+          <nav aria-label="Event pages">
+            <ul class="pages">
+              <li><a href="/events?page=1">1</a></li>
+              <li><a href="/events?page=2" aria-current="page">2</a></li>
+              <li><a href="/events?page=3">3</a></li>
+              <li><a href="/events?page=4">4</a></li>
+            </ul>
+          </nav>
+    - prompt: "Starting from the original, change only `flex-direction: row` to `flex-direction: column`. Where are the 12px gaps?"
+      choices:
+        - Between the items vertically, with page 1 above page 2 and page 2 above page 3.
+        - Between the items horizontally, with all three still in a row.
+        - Around the outside of the list, with no gaps between the items.
+      answer: 0
+      explanation: The column places the flex items one above another. The unchanged single `gap` value supplies 12px between adjacent items on this vertical layout, not around the list.
+      explanationExample:
+        css: |
+          .pages {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+          }
+          .pages a {
+            display: block;
+            padding: 8px 14px;
+            border: 1px solid #264653;
+            color: #173545;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 90
+  htmlBudget: 0
+  cssBudget: 0

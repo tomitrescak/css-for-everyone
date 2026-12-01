@@ -1,0 +1,4 @@
+schemaVersion: 1
+levelId: 04-01-cushion-bridge
+title: The Cushion Bridge
+objective: Widen the bridge with inside padding and reduce the portal's outside margin so the runner collects the gem and reaches the portal.

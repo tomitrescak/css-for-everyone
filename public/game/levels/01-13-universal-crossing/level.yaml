@@ -1,0 +1,31 @@
+schemaVersion: 1
+levelId: 01-13-universal-crossing
+kind: runner
+learningObjectives:
+  - Use the universal selector to apply one declaration across elements with different tags and classes, including an unrelated panel.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 10
+  htmlBudget: 45
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  allowedSelectors:
+    - div
+    - section
+    - article
+    - .bridge-one
+    - .bridge-two
+    - .bridge-three
+    - "*"
+  allowedProperties:
+    - "border-top: 3px solid #ffe27a"
+  readonlyHtml: true
+  readonlyCss: false

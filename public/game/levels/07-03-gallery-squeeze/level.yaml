@@ -1,0 +1,29 @@
+schemaVersion: 1
+levelId: 07-03-gallery-squeeze
+kind: runner
+learningObjectives:
+  - Apply max-width as a percentage of an image's containing block.
+  - Preserve the image's intrinsic proportions while limiting its rendered width.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 30
+  htmlBudget: 48
+  cssBudget: 4
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .photo
+  allowedProperties:
+    - "height: auto"
+    - "max-width: 100%"

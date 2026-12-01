@@ -1,0 +1,133 @@
+schemaVersion: 1
+levelId: 01-20-quiz-attribute-substring-check
+kind: quiz
+learningObjectives:
+  - Predict matches for an attribute-value substring selector.
+  - Compare substring, prefix, suffix, presence, and exact-value selectors for case-sensitive data attributes.
+quiz:
+  instructions: The first two questions use the original example. For each of the last three, apply the stated change independently to the original. Choose one answer and check it for feedback.
+  example:
+    title: Library event notices
+    description: A library page uses data-event values to categorize notices. Start each question from this original example.
+    html: |
+      <h1>Library events</h1>
+      <p data-event="art-show">Painting</p>
+      <p data-event="music-art-night">Concert</p>
+      <p data-event="night-art">Workshop</p>
+      <p data-event="party">Celebration</p>
+      <p data-event="Art-show">Gallery</p>
+      <p data-event="art">Art desk</p>
+      <p data-event="">Help desk</p>
+      <p>Opening</p>
+    css: |
+      body {
+        color: #222;
+        background: white;
+      }
+      [data-event*="art"] {
+        color: purple;
+      }
+  questions:
+    - prompt: In the original HTML, which notices match `[data-event]`?
+      choices:
+        - All notices except Help desk and Opening.
+        - All notices except Opening.
+        - All notices, including Opening.
+      answer: 1
+      explanation: >-
+        `[data-event]` checks whether the attribute is present, regardless of
+        its value. Help desk has an empty value but still has the attribute.
+        Opening does not have it.
+    - prompt: In the original example, which notices have purple text?
+      choices:
+        - Painting, Concert, Workshop, Celebration, and Art desk.
+        - Painting, Concert, Workshop, Gallery, and Art desk.
+        - Painting and Art desk only.
+      answer: 0
+      explanation: >-
+        `[data-event*="art"]` matches lowercase `art` anywhere in the value:
+        at the beginning, middle, end, or as the whole value. Celebration's
+        `party` contains those letters even though they are part of a word.
+        Gallery has uppercase `Art`, and Help desk and Opening do not contain
+        the text.
+    - prompt: >-
+        Starting from the original, replace `[data-event*="art"]` with
+        `[data-event$="art"]`, leaving the declaration and HTML unchanged.
+        Which notices now have purple text? If you used `[data-event^="art"]`
+        instead, which notices would have purple text?
+      choices:
+        - "Suffix: Painting and Art desk. Prefix: Workshop and Art desk."
+        - "Suffix: Workshop and Art desk. Prefix: Painting and Art desk."
+        - "Suffix: Workshop only. Prefix: Painting only."
+      answer: 1
+      explanation: >-
+        `$=` requires the value to end with `art`. Workshop ends in `art`,
+        and Art desk's entire value is `art`. Painting and Concert have text
+        after `art`; Celebration's `party` also ends differently. With `^=`
+        instead, Painting and Art desk match because their values start with
+        `art`. Art desk matches both because its whole value is `art`.
+      explanationExample:
+        css: |
+          body {
+            color: #222;
+            background: white;
+          }
+          [data-event$="art"] {
+            color: purple;
+          }
+    - prompt: >-
+        Starting from the original, replace `[data-event*="art"]` with
+        `[data-event="art"]`, leaving the declaration and HTML unchanged.
+        Which notices now have purple text?
+      choices:
+        - Painting and Art desk only.
+        - Workshop and Art desk only.
+        - Art desk only.
+        - All notices except Opening.
+      answer: 2
+      explanation: >-
+        `=` requires the entire value to be `art`, so only Art desk matches.
+        Painting starts with `art` and Workshop ends with it, but both have
+        extra characters. A presence selector would also match Help desk.
+      explanationExample:
+        css: |
+          body {
+            color: #222;
+            background: white;
+          }
+          [data-event="art"] {
+            color: purple;
+          }
+    - prompt: >-
+        Starting from the original, change Gallery's value to `art-show`,
+        Celebration's value to `pArty`, and add `data-event="smart-talk"` to
+        Opening. Leave the other HTML and all CSS unchanged. What happens to
+        these three notices' text colors?
+      choices:
+        - Gallery and Opening become purple; Celebration becomes dark.
+        - Gallery becomes purple; Celebration and Opening become dark.
+        - All three become purple.
+      answer: 0
+      explanation: >-
+        Gallery now contains lowercase `art` and Opening contains it inside
+        `smart-talk`, so both match. Celebration's `pArty` has uppercase `A`,
+        so it no longer contains lowercase `art` and becomes dark. These
+        `data-event` value comparisons are case-sensitive.
+      explanationExample:
+        html: |
+          <h1>Library events</h1>
+          <p data-event="art-show">Painting</p>
+          <p data-event="music-art-night">Concert</p>
+          <p data-event="night-art">Workshop</p>
+          <p data-event="pArty">Celebration</p>
+          <p data-event="art-show">Gallery</p>
+          <p data-event="art">Art desk</p>
+          <p data-event="">Help desk</p>
+          <p data-event="smart-talk">Opening</p>
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

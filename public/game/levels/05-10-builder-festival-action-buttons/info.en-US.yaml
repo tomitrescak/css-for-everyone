@@ -1,0 +1,4 @@
+schemaVersion: 1
+levelId: 05-10-builder-festival-action-buttons
+title: Festival Action Buttons
+objective: Style shared controls and their disabled state, then check keyboard focus.

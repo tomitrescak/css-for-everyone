@@ -37,7 +37,7 @@ make the required gaps safe without activating a barrier.
 
 Watch the runner stop at the first unbordered gap, before collecting a gem.
 
-<iframe src="/gem-runner/en-US/selectors/01-06-position-and-language/embed/?speed=1&amp;delay=1200&amp;version=initial" title="Starter route preview: the first unbordered gap prevents the runner from reaching any gems" width="520" height="210" loading="lazy"></iframe>
+<iframe src="/gem-runner/en-US/advanced-selectors/01-06-position-and-language/embed/?speed=1&amp;delay=1200&amp;version=initial" title="Starter route preview: the first unbordered gap prevents the runner from reaching any gems" width="520" height="210" loading="lazy"></iframe>
 
 ---
 

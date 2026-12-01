@@ -1,0 +1,179 @@
+schemaVersion: 1
+levelId: 04-13-quiz-rounded-corners-check
+kind: quiz
+learningObjectives:
+  - Predict how a single pixel border radius changes painted corners without shrinking the layout box.
+  - Apply separate radii to cards and buttons while checking keyboard focus.
+quiz:
+  instructions: Choose one answer for each question, then check it for feedback.
+    Start each question from the original example.
+  example:
+    title: Library workshop cards
+    description: Two workshop cards share one class, and their buttons share
+      another. Each question starts from this original example.
+    html: |
+      <main>
+        <article class="card">
+          <h2>Paper flowers</h2>
+          <p>Make a colorful bouquet.</p>
+          <button class="action" type="button">Join flowers</button>
+        </article>
+        <article class="card">
+          <h2>Book repair</h2>
+          <p>Learn to mend a book.</p>
+          <button class="action" type="button">Join repair</button>
+        </article>
+      </main>
+    css: |
+      main {
+        padding: 16px;
+        background: #f3f5f8;
+        color: #172f42;
+      }
+      .card {
+        margin: 0 0 16px;
+        padding: 16px;
+        border: 2px solid #326080;
+        background: #e1f3fc;
+        border-radius: 0;
+      }
+      .action {
+        padding: 8px 12px;
+        border: 2px solid #174b6d;
+        background: white;
+        color: #17314d;
+        border-radius: 0;
+      }
+  questions:
+    - prompt: In the original example, which elements match the `.card` rule?
+      choices:
+        - Both workshop articles.
+        - Both buttons only.
+        - The first workshop article only.
+      answer: 0
+      explanation: Both articles have `class="card"`, so both match `.card`.
+        The buttons have `class="action"` instead.
+    - prompt: In the original example, which rule sets the buttons' border radius?
+      choices:
+        - "`.card`"
+        - "`.action`"
+        - "`main`"
+      answer: 1
+      explanation: >-
+        Both buttons have the `action` class, so the `.action` rule
+        gives them `border-radius: 0`.
+    - prompt: >-
+        Change only `.card` from `border-radius: 0` to
+        `border-radius: 12px`. What happens to the painted card corners and
+        buttons?
+      choices:
+        - All four corners of both cards become rounded; the buttons stay square.
+        - Only the top corners of both cards become rounded; the buttons stay square.
+        - All four corners of the cards and buttons become rounded.
+      answer: 0
+      explanation: The single `12px` value rounds all four border and background
+        corners of each matching card. The buttons match `.action`, whose
+        radius remains `0`.
+      explanationExample:
+        css: |
+          main {
+            padding: 16px;
+            background: #f3f5f8;
+            color: #172f42;
+          }
+          .card {
+            margin: 0 0 16px;
+            padding: 16px;
+            border: 2px solid #326080;
+            background: #e1f3fc;
+            border-radius: 12px;
+          }
+          .action {
+            padding: 8px 12px;
+            border: 2px solid #174b6d;
+            background: white;
+            color: #17314d;
+            border-radius: 0;
+          }
+    - prompt: >-
+        Change only `.card` from `border-radius: 0` to
+        `border-radius: 12px`. What happens to the space each card's layout
+        box occupies?
+      choices:
+        - It shrinks along with the rounded corners.
+        - It stays the same rectangular layout space, although the painted corners curve.
+        - It grows by 12px on every side.
+      answer: 1
+      explanation: The radius curves the cards' painted borders and backgrounds,
+        not their rectangular layout boxes. Their occupied layout space does
+        not shrink or grow because of this change.
+      explanationExample:
+        css: |
+          main {
+            padding: 16px;
+            background: #f3f5f8;
+            color: #172f42;
+          }
+          .card {
+            margin: 0 0 16px;
+            padding: 16px;
+            border: 2px solid #326080;
+            background: #e1f3fc;
+            border-radius: 12px;
+          }
+          .action {
+            padding: 8px 12px;
+            border: 2px solid #174b6d;
+            background: white;
+            color: #17314d;
+            border-radius: 0;
+          }
+    - prompt: Starting from the original, you want all card corners rounded by
+        `12px` and all button corners by `6px`, without changing size or
+        removing the native focus indicator. Which change and check should
+        you choose?
+      choices:
+        - >-
+          Set `.card` to `border-radius: 12px` and `.action` to
+          `border-radius: 6px`; use Tab to check that each button's focus
+          indicator is visible and unclipped.
+        - >-
+          Set only `.card` to `border-radius: 12px`; the buttons automatically
+          get a `6px` radius and their focus indicators need no check.
+        - Set both radii as requested but remove the native focus indicator
+          and skip the keyboard check.
+      answer: 0
+      explanation: >-
+        The classes match the cards and buttons separately, so set
+        each radius in its own rule. The single values round all four corners
+        without changing layout size. Keep the native focus indicator and
+        check both buttons with Tab: rounding does not reserve space for it.
+        Try tabbing to the buttons in the changed example.
+      explanationExample:
+        css: |
+          main {
+            padding: 16px;
+            background: #f3f5f8;
+            color: #172f42;
+          }
+          .card {
+            margin: 0 0 16px;
+            padding: 16px;
+            border: 2px solid #326080;
+            background: #e1f3fc;
+            border-radius: 12px;
+          }
+          .action {
+            padding: 8px 12px;
+            border: 2px solid #174b6d;
+            background: white;
+            color: #17314d;
+            border-radius: 6px;
+          }
+source:
+  solutionHtml: index.html
+  solutionCss: index.css
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

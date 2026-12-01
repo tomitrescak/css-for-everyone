@@ -1,0 +1,89 @@
+schemaVersion: 1
+levelId: 06-15-quiz-line-height-check
+kind: quiz
+learningObjectives:
+  - Calculate a unitless line height from the element's font size.
+  - Predict how line-height changes line spacing and auto-height or fixed-height text boxes.
+  - Choose a readable starting line height for ordinary paragraph text.
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example. Check your answer for feedback.
+  example:
+    title: Library notice
+    description: A library page displays a short two-line notice. Its paragraph has no fixed height.
+    html: |
+      <p class="notice">Library hours<br>Open at nine</p>
+    css: |
+      .notice {
+        margin: 0;
+        background: lavender;
+        font-size: 16px;
+        line-height: 1.25;
+      }
+  questions:
+    - prompt: In the original notice, what does `<br>` do?
+      choices:
+        - It starts the second line of the notice.
+        - It makes the text bold.
+        - It changes the line height to 16px.
+      answer: 0
+      explanation: The `<br>` starts a new line, so “Open at nine” appears below “Library hours”. The font size and line height are set by the CSS.
+    - prompt: In the original notice, what line height does `1.25` give each line?
+      choices:
+        - 1.25px.
+        - 20px.
+        - 16px.
+      answer: 1
+      explanation: The unitless value multiplies the 16px font size. 16 × 1.25 gives 20px per line.
+    - prompt: "Starting from the original, change only `font-size: 16px` to `font-size: 20px`. What line height does each line now have?"
+      choices:
+        - 20px, because the line height stays at the old font size.
+        - 25px, because 1.25 multiplies the new font size.
+        - 32px, because the original font size multiplies the new font size.
+      answer: 1
+      explanation: The unitless `1.25` multiplies the new 20px font size, so each line is 25px high. The two-line auto-height notice grows with its line boxes.
+      explanationExample:
+        css: |
+          .notice {
+            margin: 0;
+            background: lavender;
+            font-size: 20px;
+            line-height: 1.25;
+          }
+    - prompt: "Starting from the original, change only the `line-height` value. Which value gives the notice more space between its lines and reaches the tutorial's useful starting point for ordinary paragraph readability?"
+      choices:
+        - "`1`"
+        - "`1.25`"
+        - "`1.5`"
+      answer: 2
+      explanation: "`1.5` is the useful starting point taught for ordinary paragraphs. At 16px it gives 24px per line instead of 20px, leaving more room between the notice's lines; `1` would make them closer and `1.25` leaves them unchanged."
+      explanationExample:
+        css: |
+          .notice {
+            margin: 0;
+            background: lavender;
+            font-size: 16px;
+            line-height: 1.5;
+          }
+    - prompt: "Starting from the original, set `line-height: 1.5` and add `height: 24px` to `.notice`. The text is not clipped. What happens to the two lines and the lavender box?"
+      choices:
+        - The box grows to fit both lines.
+        - The box stays 24px high and the second line extends below it.
+        - Both lines shrink to fit inside the 24px box.
+      answer: 1
+      explanation: At 16px, `1.5` gives each line 24px, so two lines need 48px. The fixed-height box remains 24px high; with overflow visible, the second line extends below its lavender background instead of shrinking.
+      explanationExample:
+        css: |
+          .notice {
+            margin: 0;
+            background: lavender;
+            font-size: 16px;
+            line-height: 1.5;
+            height: 24px;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 0
+  cssBudget: 0

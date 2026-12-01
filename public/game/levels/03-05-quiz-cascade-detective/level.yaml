@@ -1,0 +1,175 @@
+schemaVersion: 1
+levelId: 03-05-quiz-cascade-detective
+kind: quiz
+learningObjectives:
+  - Predict cascade winners from importance, specificity, and source order in ordinary author styles.
+  - Distinguish inherited text color from a non-inherited border.
+  - Choose a maintainable conflict repair without unnecessary !important.
+quiz:
+  instructions: Predict each result before checking your answer. Warm-up prompts state new cascade rules before asking you to apply them; later questions use the same ideas in a repair. Each question starts from the festival example unless it shows changed CSS. Examples use ordinary, unlayered author rules unless noted; other origins and inline styles need additional cascade context.
+  example:
+    title: Festival card
+    description: Use this card as the starting point for each question. Read the HTML and CSS before predicting the rendered styles.
+    html: |
+      <main class="festival">
+        <h1>Festival today</h1>
+        <article class="card">
+          <h2 class="notice">Main stage</h2>
+          <p class="notice">Doors open at six.</p>
+          <p class="ticket">Tickets required.</p>
+        </article>
+      </main>
+    css: |
+      .festival {
+        color: #30243b;
+      }
+      .card {
+        border: 2px solid #76518f;
+        padding: 1rem;
+      }
+      .notice {
+        color: #7a1f5c;
+      }
+      p {
+        color: #354052;
+      }
+  questions:
+    - prompt: The `.notice` class and `p` type rules both set the color of “Doors open at six.” They are ordinary author rules with equal importance. What color wins?
+      choices:
+        - The class rule's `#7a1f5c` color.
+        - The later `p` rule's `#354052` color.
+        - The inherited `.festival` color, `#30243b`.
+      answer: 0
+      explanation: Both selectors match the paragraph, but a class selector is more specific than a type selector. Under the stated equal-importance conditions, `.notice` wins even though `p` appears later. The paragraph therefore uses `#7a1f5c`.
+    - prompt: When two ordinary, unlayered author rules with equal specificity and importance both match, the later rule wins. In this example, which color does the heading use?
+      choices:
+        - Purple, because `.card .notice` appears first.
+        - Teal, because `.festival .notice` appears later.
+        - The heading inherits the card's border color.
+      answer: 1
+      questionExample:
+        css: |
+          .card .notice { color: purple; }
+          .festival .notice { color: teal; }
+        renderPreview: answer
+      explanation: >-
+        Both selectors contain two class selectors, so they have equal specificity. With the same origin and importance, source order resolves this tie: the later teal declaration wins.
+      explanationExample:
+        css: |
+          .card .notice { color: purple; }
+          .festival .notice { color: teal; }
+    - prompt: A declared `color` normally inherits from ancestors, but `border` does not. The `.festival` ancestor sets both; the paragraph has no direct `color` or `border`. What does the paragraph receive?
+      choices:
+        - It inherits the text color, but not the border.
+        - It inherits both the text color and the border.
+        - It inherits the border, but not the text color.
+      answer: 0
+      questionExample:
+        css: |
+          .festival { color: teal; border: 3px solid purple; }
+          p { margin: 0; }
+        renderPreview: answer
+      explanation: >-
+        `color` is inherited, so the paragraph's text is teal. `border` is not inherited by default, so the ancestor's border does not become a border around the paragraph.
+      explanationExample:
+        css: |
+          .festival { color: teal; border: 3px solid purple; }
+          p { margin: 0; }
+    - prompt: For these author declarations, importance is compared before selector specificity. The notice has a class rule marked `!important` and a more-specific ID rule without it. Which color wins?
+      choices:
+        - Purple, from the important class declaration.
+        - Orange, from the more-specific ID declaration.
+        - Whichever rule appears later, regardless of importance.
+      answer: 0
+      questionExample:
+        html: |
+          <p id="featured" class="notice">Doors open at six.</p>
+        css: |
+          .notice { color: purple !important; }
+          #featured { color: orange; }
+        renderPreview: answer
+      explanation: Importance is considered before specificity for these author declarations. The important class declaration wins over the normal ID declaration; `!important` is not extra specificity.
+      explanationExample:
+        html: |
+          <p id="featured" class="notice">Doors open at six.</p>
+        css: |
+          .notice { color: purple !important; }
+          #featured { color: orange; }
+    - prompt: Both author declarations below are important, so compare selector specificity. Here, one ID selector is more specific than two class selectors. Which declaration sets the featured notice's color?
+      choices:
+        - Purple, because `.card .notice` appears first.
+        - Teal, because `#featured` has greater specificity.
+        - Neither declaration applies because important rules ignore selectors.
+      answer: 1
+      questionExample:
+        html: |
+          <article class="card">
+            <p id="featured" class="notice">Doors open at six.</p>
+          </article>
+        css: |
+          .card .notice { color: purple !important; }
+          #featured { color: teal !important; }
+        renderPreview: answer
+      explanation: Both rules are important, so importance no longer separates them. The ID selector is more specific than two class selectors, so `#featured` wins even though it appears later.
+      explanationExample:
+        html: |
+          <article class="card">
+            <p id="featured" class="notice">Doors open at six.</p>
+          </article>
+        css: |
+          .card .notice { color: purple !important; }
+          #featured { color: teal !important; }
+    - prompt: When important declarations have equal specificity and origin, the later one wins. Which color does the notice use?
+      choices:
+        - Purple, because important declarations do not use source order.
+        - Teal, because the equally specific important rule appears later.
+        - The browser combines purple and teal.
+      answer: 1
+      questionExample:
+        html: |
+          <main class="festival">
+            <article class="card">
+              <p class="notice">Doors open at six.</p>
+            </article>
+          </main>
+        css: |
+          .card .notice { color: purple !important; }
+          .festival .notice { color: teal !important; }
+        renderPreview: answer
+      explanation: The selectors each contain two classes, so their specificity is equal. They also have equal origin and importance. Source order therefore breaks the tie, and the later teal declaration wins.
+      explanationExample:
+        html: |
+          <main class="festival">
+            <article class="card">
+              <p class="notice">Doors open at six.</p>
+            </article>
+          </main>
+        css: |
+          .card .notice { color: purple !important; }
+          .festival .notice { color: teal !important; }
+    - prompt: The featured paragraph should be teal, the other paragraphs should remain dark gray, and the stylesheet should not use unnecessary `!important`. Which replacement for the existing `.notice` rule meets all three requirements?
+      choices:
+        - 'Replace it with `.notice { color: teal; }` and keep `p { color: #354052; }`.'
+        - 'Replace it with `p { color: teal !important; }` and keep the class rule unchanged.'
+        - 'Replace it with `.notice { color: teal; }` but keep a later `.notice { color: purple !important; }` rule.'
+      answer: 0
+      questionExample:
+        html: |
+          <p class="notice">Featured: music at six.</p>
+          <p>Other event details.</p>
+        css: |
+          p { color: #354052; }
+          .notice { color: purple !important; }
+        renderPreview: answer
+      explanation: Removing the unnecessary importance lets the more-specific class rule set the featured paragraph to teal, while the type rule continues to style other paragraphs dark gray. The other options keep or add `!important`, so they do not meet the stated constraint.
+      explanationExample:
+        html: |
+          <p class="notice">Featured: music at six.</p>
+          <p>Other event details.</p>
+        css: |
+          p { color: #354052; }
+          .notice { color: teal; }
+scoring:
+  parSeconds: 180
+  htmlBudget: 0
+  cssBudget: 0

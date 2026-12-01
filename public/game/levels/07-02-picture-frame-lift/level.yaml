@@ -1,0 +1,30 @@
+schemaVersion: 1
+levelId: 07-02-picture-frame-lift
+kind: runner
+learningObjectives:
+  - Reduce an image's CSS height while its width remains automatic.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 30
+  htmlBudget: 41
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .photo
+  allowedProperties:
+    - "height: 80px"
+    - "height: 40px"
+    - "height: 30px"
+    - "height: 20px"

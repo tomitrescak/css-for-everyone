@@ -1,0 +1,95 @@
+schemaVersion: 1
+levelId: 06-16-quiz-timetable-padding-check
+kind: quiz
+learningObjectives:
+  - Identify header and data cells in a table.
+  - Predict how one- and two-value padding changes affect space inside table cells.
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 100
+  cssBudget: 40
+quiz:
+  instructions: Choose one answer for each question. Start each question from the original example. Check your answer for feedback.
+  example:
+    title: Library workshop schedule
+    description: A library lists two workshops in a table. Use its HTML, CSS, and rendered result for each question.
+    html: |
+      <table class="schedule">
+        <caption>Library workshops</caption>
+        <thead>
+          <tr><th scope="col">Time</th><th scope="col">Workshop</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>10:00</td><td>Drawing</td></tr>
+          <tr><td>14:00</td><td>Poetry</td></tr>
+        </tbody>
+      </table>
+    css: |
+      .schedule th, .schedule td {
+        border: 1px solid #405060;
+        padding: 6px 8px;
+      }
+  questions:
+    - prompt: In the original HTML, which elements hold the data for the Drawing workshop's time and name?
+      choices:
+        - The two `td` cells in the Drawing row.
+        - The two `th` cells in the header row.
+        - The `tr` elements in the header row.
+      answer: 0
+      explanation: The Drawing row is a `tr` containing two `td` data cells, for 10:00 and Drawing. The `th` cells label the columns.
+    - prompt: In the original rule, how much padding is on the left and right of each selected cell?
+      choices:
+        - 6px on each side.
+        - 8px on each side.
+        - 14px on each side.
+      answer: 1
+      explanation: >-
+        In `padding: 6px 8px`, the second value, 8px, sets both left and right padding. The first sets top and bottom.
+    - prompt: >-
+        Starting from the original example, change only `padding: 6px 8px` to `padding: 6px 16px`. What happens to the selected cells?
+      choices:
+        - Their left and right padding increases; their top and bottom padding stays 6px.
+        - Their top and bottom padding increases; their left and right padding stays 8px.
+        - Their padding stays the same, but the space outside their borders increases.
+      answer: 0
+      explanation: The second padding value sets both horizontal sides, so all selected `th` and `td` cells have 16px on the left and right. The first value remains 6px on top and bottom; padding is inside each border.
+      explanationExample:
+        css: |
+          .schedule th, .schedule td {
+            border: 1px solid #405060;
+            padding: 6px 16px;
+          }
+    - prompt: >-
+        Starting from the original example, which replacement for `padding: 6px 8px` gives every selected cell 12px of space inside its border on all four sides?
+      choices:
+        - "`margin: 12px;`"
+        - "`padding: 6px 12px;`"
+        - "`padding: 12px;`"
+      answer: 2
+      explanation: >-
+        A single padding value applies to all four sides inside each selected cell's border. Margin is outside the border, and `padding: 6px 12px` keeps 6px on top and bottom.
+      explanationExample:
+        css: |
+          .schedule th, .schedule td {
+            border: 1px solid #405060;
+            padding: 12px;
+          }
+    - prompt: >-
+        Starting from the original example, replace the rule with `.schedule th, .schedule td { border: 1px solid #405060; }` followed by `.schedule td { padding: 6px 8px; }`. Which cells still receive 6px top and bottom and 8px left and right from the padding rule?
+      choices:
+        - The header cells and the data cells.
+        - Only the data cells, including 10:00 and Drawing.
+        - Only the header cells, Time and Workshop.
+      answer: 1
+      explanation: The new padding selector matches only `td` data cells, so all four data cells keep those padding values. The `th` header cells no longer receive padding from that rule, though a browser may supply its own default. The separate border rule still selects both kinds of cell.
+      explanationExample:
+        css: |
+          .schedule th, .schedule td {
+            border: 1px solid #405060;
+          }
+          .schedule td {
+            padding: 6px 8px;
+          }

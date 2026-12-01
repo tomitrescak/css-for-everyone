@@ -1,0 +1,4 @@
+schemaVersion: 1
+levelId: 01-21-grouped-selector-route
+title: Grouped Selector Route
+objective: Group two class selectors to support the bridges without blocking the route.

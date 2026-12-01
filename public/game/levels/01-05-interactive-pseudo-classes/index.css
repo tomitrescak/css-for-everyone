@@ -1,12 +1,17 @@
-.switch {
-  --block-width: 350px;
-  background-color: #147c78;
-  color: #ffffff;
-  font: 700 11px/1 ui-monospace, monospace;
-  cursor: pointer;
+.gate {
+  background-color: #df3945;
 }
 
-.spike {
-  background-color: #df3945;
-  border: 3px solid #41151c;
+.teleport.tele-high,
+.teleport.pad-far {
+  background-color: #f08a24;
+}
+
+.teleport.pad-first,
+.teleport.tele-low {
+  background-color: #2f7de1;
+}
+
+.teleport.pad-low {
+  background-color: #8e44ad;
 }

@@ -1,0 +1,13 @@
+.festival-page {
+  color: #24213d;
+  background-color: #fff8e8;
+}
+
+.notice-title,
+.notice-copy {
+  display: inline;
+}
+
+nav a {
+  color: #365c3e;
+}

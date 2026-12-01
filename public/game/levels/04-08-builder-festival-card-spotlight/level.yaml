@@ -1,0 +1,50 @@
+schemaVersion: 1
+levelId: 04-08-builder-festival-card-spotlight
+kind: builder
+learningObjectives:
+  - Apply distinct box and text shadows to the cards and festival heading.
+  - Style both links with a contrasting, offset focus-visible outline without changing layout.
+  - Inspect focus visibility, clipping, and readability separately from a static image score.
+builder:
+  instructions: >-
+    Add the specified card and heading shadows, then make both links show the
+    requested offset outline when keyboard focus is visible. Compare both
+    references and manually check both links with Tab.
+  viewports:
+    - width: 360
+      height: 500
+    - width: 640
+      height: 500
+  references:
+    - width: 360
+      height: 500
+      image: /game/levels/04-08-builder-festival-card-spotlight/references/360x500-reference.png
+      mask: /game/levels/04-08-builder-festival-card-spotlight/references/360x500-mask.png
+    - width: 640
+      height: 500
+      image: /game/levels/04-08-builder-festival-card-spotlight/references/640x500-reference.png
+      mask: /game/levels/04-08-builder-festival-card-spotlight/references/640x500-mask.png
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 240
+  htmlBudget: 60
+  cssBudget: 10
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .card
+    - .spotlight
+    - ".event-link:focus-visible"
+  allowedProperties:
+    - box-shadow
+    - text-shadow
+    - outline
+    - outline-width
+    - outline-style
+    - outline-color
+    - outline-offset

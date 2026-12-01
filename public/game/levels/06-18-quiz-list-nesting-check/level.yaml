@@ -1,0 +1,116 @@
+schemaVersion: 1
+levelId: 06-18-quiz-list-nesting-check
+kind: quiz
+learningObjectives:
+  - Identify list items and the placement of a nested unordered list.
+  - Predict which list items match child and descendant selectors.
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the
+    original example. Check your answer to see feedback.
+  example:
+    title: A cafe menu
+    description: The cafe groups food choices inside the Food item. Look at the
+      HTML and CSS as well as the rendered menu.
+    html: |
+      <h1>Cafe menu</h1>
+      <ul class="menu">
+        <li class="choice">Tea</li>
+        <li>Food
+          <ul>
+            <li class="choice">Cake</li>
+            <li>Bread</li>
+          </ul>
+        </li>
+        <li class="choice">Coffee</li>
+      </ul>
+    css: |
+      .menu > .choice {
+        border-top: 3px solid teal;
+      }
+  questions:
+    - prompt: Which items are direct children of the outer `.menu` list?
+      choices:
+        - Tea, Food, and Coffee.
+        - Tea, Cake, Bread, and Coffee.
+        - Tea and Coffee only.
+      answer: 0
+      explanation: Tea, Food, and Coffee are the three `li` children directly inside
+        `.menu`. Cake and Bread are inside the inner `ul`.
+    - prompt: Where is the inner list containing Cake and Bread placed in the HTML?
+      choices:
+        - Inside the Food `li`.
+        - Inside the Tea `li`.
+        - Outside the Food `li` as a separate list after it.
+      answer: 0
+      explanation: The inner `ul` is inside the Food `li`, before its closing tag.
+        This makes Cake and Bread part of the Food item.
+    - prompt: What happens if you replace `.menu > .choice` with `.menu .choice`,
+        keeping the border declaration and HTML unchanged? Which items have
+        their own teal top border?
+      choices:
+        - Tea and Coffee only.
+        - Tea, Cake, and Coffee.
+        - Tea, Food, Cake, Bread, and Coffee.
+      answer: 1
+      explanation: The space selects `.choice` descendants at any depth inside
+        `.menu`. Tea, Cake, and Coffee have that class; Food and Bread do not.
+        Cake gains a border even though it is in the inner list.
+      explanationExample:
+        css: |
+          .menu .choice {
+            border-top: 3px solid teal;
+          }
+    - prompt: What happens if you add `class="choice"` to Bread, without changing
+        anything else? Which items have their own teal top border?
+      choices:
+        - Tea, Bread, and Coffee.
+        - Tea, Cake, Bread, and Coffee.
+        - Tea and Coffee only.
+      answer: 2
+      explanation: Bread now has the class, but its parent is the inner `ul`, not
+        `.menu`. The child selector still matches only Tea and Coffee. Cake is
+        also too deeply nested to match.
+      explanationExample:
+        html: |
+          <h1>Cafe menu</h1>
+          <ul class="menu">
+            <li class="choice">Tea</li>
+            <li>Food
+              <ul>
+                <li class="choice">Cake</li>
+                <li class="choice">Bread</li>
+              </ul>
+            </li>
+            <li class="choice">Coffee</li>
+          </ul>
+    - prompt: Move the entire Cake `li` from the inner list to the outer `.menu`
+        list, immediately after Food. Leave Bread inside Food and keep the CSS
+        unchanged. Which items then have their own teal top border?
+      choices:
+        - Tea, Cake, and Coffee.
+        - Tea and Coffee only.
+        - Cake and Bread only.
+      answer: 0
+      explanation: Cake keeps its `choice` class and is now a direct child of
+        `.menu`, so the child selector matches it as well as Tea and Coffee.
+        Bread stays inside Food's inner list and has no `choice` class.
+      explanationExample:
+        html: |
+          <h1>Cafe menu</h1>
+          <ul class="menu">
+            <li class="choice">Tea</li>
+            <li>Food
+              <ul>
+                <li>Bread</li>
+              </ul>
+            </li>
+            <li class="choice">Cake</li>
+            <li class="choice">Coffee</li>
+          </ul>
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 100
+  cssBudget: 40

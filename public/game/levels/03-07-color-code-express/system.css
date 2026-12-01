@@ -1,0 +1,8 @@
+/* Keep the world at its normal size; this is a guardrail, not a sandbox. */
+html,
+body,
+main.level {
+  transform: none !important;
+  scale: none !important;
+  zoom: 1 !important;
+}

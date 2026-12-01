@@ -1,0 +1,29 @@
+schemaVersion: 1
+levelId: 01-21-grouped-selector-route
+kind: runner
+learningObjectives:
+  - Write a comma-separated selector list that applies one declaration to two different classes.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 10
+  htmlBudget: 39
+  cssBudget: 5
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  allowedSelectors:
+    - .west
+    - .east
+    - "*"
+  allowedProperties:
+    - "border: 3px solid #ffe27a"
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: true
+  readonlyCss: false

@@ -1,0 +1,256 @@
+schemaVersion: 1
+levelId: 05-03-quiz-festival-size-badge-check
+learningObjectives:
+  - Predict a fixed-size element's outer dimensions with border-box and content-box sizing.
+  - Identify an absolute child's positioned parent and predict how its bottom offset or parent height affects its position.
+kind: quiz
+quiz:
+  instructions: Choose one answer for each question. Each question starts independently from the original example. Check your answer to see the explanation and changed example, then continue.
+  example:
+    title: Festival poster badge
+    description: The poster and badge use fixed dimensions and positioning. Start each question from this example.
+    html: |
+      <section class="poster" aria-labelledby="poster-title">
+        <h1 id="poster-title">Festival at Sunset</h1>
+        <p class="details">Food, music, and makers</p>
+        <span class="badge">Tonight</span>
+      </section>
+    css: |
+      body {
+        margin: 0;
+        padding: 16px;
+        color: #27213d;
+        background: #f4f3f8;
+        font: 16px/1.4 Arial, sans-serif;
+      }
+
+      .poster {
+        position: relative;
+        box-sizing: border-box;
+        width: 220px;
+        height: 160px;
+        padding: 12px;
+        border: 4px solid #624b98;
+        background: #fff8e8;
+      }
+
+      .poster h1 {
+        margin: 0 0 6px;
+        font-size: 1.15rem;
+      }
+
+      .details {
+        margin: 0;
+      }
+
+      .badge {
+        position: absolute;
+        left: 12px;
+        bottom: 16px;
+        margin: 0;
+        padding: 4px 6px;
+        background: #624b98;
+        color: white;
+        font-weight: bold;
+      }
+  questions:
+    - prompt: In the original example, what are the poster's outer border-to-border dimensions?
+      choices:
+        - 188px × 128px
+        - 220px × 160px
+        - 252px × 192px
+      answer: 1
+      explanation: >-
+        With `box-sizing: border-box`, the declared width and height include the
+        padding and border. The content area is 188px × 128px.
+    - prompt: >-
+        Which statement correctly describes the badge's `bottom: 16px`
+        placement?
+      choices:
+        - The offset is from the viewport's bottom edge because absolute children always use the viewport.
+        - The offset is from the poster's outer border edge to the badge's top edge.
+        - "`.poster` is the nearest positioned ancestor; the offset is from its padding edge to the badge's margin edge."
+      answer: 2
+      explanation: >-
+        `.poster` is the badge's nearest positioned ancestor because it is
+        positioned. The bottom offset is measured from its padding edge to the
+        badge's margin edge; the badge's margin is zero.
+    - prompt: >-
+        Starting independently from the original example, change only
+        `.poster`'s height from `160px` to `200px`. Keep its `border-box`
+        sizing, padding, border, position, and the badge's `bottom: 16px`
+        unchanged. What does the resulting CSS specify?
+      choices:
+        - The poster's border-box is 220px × 200px, and the badge's margin edge remains 16px above the poster's bottom padding edge.
+        - The poster's border-box is 220px × 200px, and the badge is 16px from the poster's outer border edge to the badge's top edge.
+        - The poster's border-box is 220px × 240px, and the badge's bottom offset becomes 56px.
+      answer: 0
+      explanation: >-
+        With `border-box`, the declared 220px width and 200px height include
+        padding and border. The absolute badge's unchanged `bottom: 16px` is
+        measured from the poster's padding edge to the badge's margin edge.
+      explanationExample:
+        html: |
+          <section class="poster" aria-labelledby="poster-title">
+            <h1 id="poster-title">Festival at Sunset</h1>
+            <p class="details">Food, music, and makers</p>
+            <span class="badge">Tonight</span>
+          </section>
+        css: |
+          body {
+            margin: 0;
+            padding: 16px;
+            color: #27213d;
+            background: #f4f3f8;
+            font: 16px/1.4 Arial, sans-serif;
+          }
+
+          .poster {
+            position: relative;
+            box-sizing: border-box;
+            width: 220px;
+            height: 200px;
+            padding: 12px;
+            border: 4px solid #624b98;
+            background: #fff8e8;
+          }
+
+          .poster h1 {
+            margin: 0 0 6px;
+            font-size: 1.15rem;
+          }
+
+          .details {
+            margin: 0;
+          }
+
+          .badge {
+            position: absolute;
+            left: 12px;
+            bottom: 16px;
+            margin: 0;
+            padding: 4px 6px;
+            background: #624b98;
+            color: white;
+            font-weight: bold;
+          }
+    - prompt: Starting independently from the original example, change only the badge's `bottom` from `16px` to `32px`. Keep the poster, padding, and border unchanged. Where does the badge move?
+      choices:
+        - Down 16px.
+        - Up 16px; its margin edge is now 32px above the poster's bottom padding edge.
+        - Up 32px.
+      answer: 1
+      explanation: >-
+        Increasing the bottom offset places the badge farther above the same
+        padding edge. The offset increases by 16px, so the badge moves up 16px.
+      explanationExample:
+        html: |
+          <section class="poster" aria-labelledby="poster-title">
+            <h1 id="poster-title">Festival at Sunset</h1>
+            <p class="details">Food, music, and makers</p>
+            <span class="badge">Tonight</span>
+          </section>
+        css: |
+          body {
+            margin: 0;
+            padding: 16px;
+            color: #27213d;
+            background: #f4f3f8;
+            font: 16px/1.4 Arial, sans-serif;
+          }
+
+          .poster {
+            position: relative;
+            box-sizing: border-box;
+            width: 220px;
+            height: 160px;
+            padding: 12px;
+            border: 4px solid #624b98;
+            background: #fff8e8;
+          }
+
+          .poster h1 {
+            margin: 0 0 6px;
+            font-size: 1.15rem;
+          }
+
+          .details {
+            margin: 0;
+          }
+
+          .badge {
+            position: absolute;
+            left: 12px;
+            bottom: 32px;
+            margin: 0;
+            padding: 4px 6px;
+            background: #624b98;
+            color: white;
+            font-weight: bold;
+          }
+    - prompt: >-
+        Starting independently from the original example, change only `.poster`
+        to `box-sizing: content-box`. Keep its declared width and height at
+        220px × 160px, with 12px padding and a 4px border on every side. What
+        are its outer dimensions?
+      choices:
+        - 220px × 160px
+        - 228px × 168px
+        - 252px × 192px
+      answer: 2
+      explanation: >-
+        With `content-box`, the declared dimensions measure the content. Add
+        24px of padding and 8px of border to each dimension: 252px wide × 192px
+        high. The badge remains anchored to the poster's padding edge.
+      explanationExample:
+        html: |
+          <section class="poster" aria-labelledby="poster-title">
+            <h1 id="poster-title">Festival at Sunset</h1>
+            <p class="details">Food, music, and makers</p>
+            <span class="badge">Tonight</span>
+          </section>
+        css: |
+          body {
+            margin: 0;
+            padding: 16px;
+            color: #27213d;
+            background: #f4f3f8;
+            font: 16px/1.4 Arial, sans-serif;
+          }
+
+          .poster {
+            position: relative;
+            box-sizing: content-box;
+            width: 220px;
+            height: 160px;
+            padding: 12px;
+            border: 4px solid #624b98;
+            background: #fff8e8;
+          }
+
+          .poster h1 {
+            margin: 0 0 6px;
+            font-size: 1.15rem;
+          }
+
+          .details {
+            margin: 0;
+          }
+
+          .badge {
+            position: absolute;
+            left: 12px;
+            bottom: 16px;
+            margin: 0;
+            padding: 4px 6px;
+            background: #624b98;
+            color: white;
+            font-weight: bold;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 90
+  htmlBudget: 0
+  cssBudget: 0

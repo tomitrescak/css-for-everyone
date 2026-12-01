@@ -165,3 +165,64 @@ test("@import is rejected by property-only restrictions too; @scope only by sele
   const none = { restrictions: { forbiddenSelectors: [], forbiddenProperties: [] } };
   assert.equal(findRestrictionIssues(none, { html: "", css: "@import \"a.css\";" }).length, 0);
 });
+
+test("allowlists accept exact selectors and property names or explicit values, with prohibitions taking precedence", () => {
+  const restricted = { restrictions: {
+    forbiddenSelectors: [], forbiddenProperties: ["display: none"],
+    allowedSelectors: [".bridge", "#portal"], allowedProperties: ["padding", "margin-left: 16px", "display"],
+    readonlyHtml: true,
+  } };
+  const check = (css) => findRestrictionIssues(restricted, { html: "", css });
+  assert.deepEqual(check(".bridge, #portal { padding: 2px 12px; margin-left: 16px; display: block }"), []);
+  for (const css of [".bridge, .other { padding: 2px }", ".bridge:hover { padding: 2px }", ".bridge { width: 10px }", "#portal { margin-left: 17px }", ".bridge { display: none }"]) {
+    assert.ok(check(css).length, css);
+  }
+  assert.ok(check(".bridge { margin-left: 16px !important }").length);
+});
+
+test("allowlists reject bypasses involving escaped identifiers, at-rules and selector comments", () => {
+  const restricted = { restrictions: { forbiddenSelectors: [], forbiddenProperties: [], allowedSelectors: [".bridge", ".bridge .tile"], allowedProperties: ["padding"] } };
+  for (const css of [
+    ".bridge { w\\69 dth: 100px }",
+    ".br\\69 dge { padding: 1px }",
+    ".bridge/**/.tile { padding: 1px }",
+    "@import url('data:text/css,.bridge{width:100px}');",
+    "@media (min-width:1px) {.bridge { padding: 1px }}",
+    ".bridge { padding: 1px; & .tile { width: 9px } }",
+    ".bridge { .bridge { padding: 1px } }",
+  ]) assert.ok(findRestrictionIssues(restricted, { html: "", css }).length, css);
+});
+
+test("empty allowlists do not change legacy restriction behavior", () => {
+  const unrestricted = { restrictions: { forbiddenSelectors: [], forbiddenProperties: [], allowedSelectors: [], allowedProperties: [] } };
+  assert.deepEqual(findRestrictionIssues(unrestricted, { html: "", css: "@import 'a.css'; .other { width: 1px }" }), []);
+});
+
+test("allowlisted values preserve significant whitespace inside strings", () => {
+  const restricted = { restrictions: { forbiddenSelectors: [], forbiddenProperties: [], allowedProperties: ['content: "a b"'] } };
+  assert.deepEqual(findRestrictionIssues(restricted, { html: "", css: '.x { content: "a b" }' }), []);
+  assert.ok(findRestrictionIssues(restricted, { html: "", css: '.x { content: "a  b" }' }).length);
+});
+
+test("allowlists reject embedded CSS in editable HTML but permit locked scaffolding", () => {
+  const original = globalThis.DOMParser;
+  globalThis.DOMParser = class {
+    parseFromString(html) { return { querySelector: () => html.includes("style=") ? {} : null }; }
+  };
+  try {
+    const restrictions = { forbiddenSelectors: [], forbiddenProperties: [], allowedProperties: ["padding"] };
+    const source = { html: '<div style="width: 500px"></div>', css: ".x { padding: 1px }" };
+    assert.ok(findRestrictionIssues({ restrictions }, source).some((issue) => issue.language === "html"));
+    assert.deepEqual(findRestrictionIssues({ restrictions: { ...restrictions, readonlyHtml: true } }, source), []);
+  } finally {
+    if (original === undefined) delete globalThis.DOMParser;
+    else globalThis.DOMParser = original;
+  }
+});
+
+
+test("allowlists preserve case for custom property names", () => {
+  const restricted = { restrictions: { forbiddenSelectors: [], forbiddenProperties: [], allowedProperties: ["--size", "COLOR"] } };
+  assert.deepEqual(findRestrictionIssues(restricted, { html: "", css: ".x { --size: 5px; color: red }" }), []);
+  assert.ok(findRestrictionIssues(restricted, { html: "", css: ".x { --Size: 5px }" }).length);
+});

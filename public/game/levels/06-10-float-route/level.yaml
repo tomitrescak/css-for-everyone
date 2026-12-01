@@ -1,0 +1,29 @@
+schemaVersion: 1
+levelId: 06-10-float-route
+kind: runner
+learningObjectives:
+  - Choose a float direction to move a bordered element to the required side of its container.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 20
+  htmlBudget: 45
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .bridge
+  allowedProperties:
+    - "float: left"
+    - "float: right"
+    - "float: none"

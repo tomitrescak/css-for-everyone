@@ -1,0 +1,49 @@
+schemaVersion: 1
+levelId: 03-12-builder-festival-page-flow
+learningObjectives:
+  - Predict how inline and block display affect line layout in normal flow.
+  - Repair the supplied display rule so the notice heading and description occupy separate lines while its two links remain together in normal flow.
+  - Verify that notice content remains visible and both links with href attributes are keyboard reachable in source order.
+kind: builder
+builder:
+  instructions: >-
+    Repair the notice's display rule so its heading and description each have
+    their own line. Keep both links visible and flowing together. Compare the
+    result with the reference, then use Tab to confirm both links are reachable
+    in source order. The HTML is fixed; edit the CSS only.
+  viewports:
+    - width: 360
+      height: 420
+    - width: 800
+      height: 420
+  references:
+    - width: 360
+      height: 420
+      image: /game/levels/03-12-builder-festival-page-flow/references/360x420-reference.png
+    - width: 800
+      height: 420
+      image: /game/levels/03-12-builder-festival-page-flow/references/800x420-reference.png
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 120
+  htmlBudget: 42
+  cssBudget: 12
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties:
+    - position
+    - float
+    - "display: none"
+    - "display: contents"
+    - "display: flex"
+    - "display: inline-flex"
+    - "display: grid"
+    - "display: inline-grid"
+    - visibility
+    - "opacity: 0"
+    - "color: transparent"
+    - "font-size: 0"
+  readonlyHtml: true
+  readonlyCss: false

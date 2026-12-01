@@ -1,0 +1,168 @@
+schemaVersion: 1
+levelId: 09-05-quiz-pagination-check
+kind: quiz
+learningObjectives:
+  - Identify the current page and keyboard order in a pagination navigation.
+  - Predict how an exact attribute selector follows the current-page marker.
+  - Predict how a focus selector affects a page link's visible border.
+  - Predict the total gap space between page links in a flex row.
+quiz:
+  instructions: Choose one answer for each question. Start each question from the original example, then check your answer for feedback.
+  example:
+    title: Gallery pages
+    description: These same-origin example URLs represent pages supplied by a website. Start each question from this original example.
+    html: |
+      <nav class="pages" aria-label="Gallery pages">
+        <a href="/gallery?page=1">1</a>
+        <a href="/gallery?page=2" aria-current="page">2 (current)</a>
+        <a href="/gallery?page=3">3</a>
+      </nav>
+    css: |
+      body {
+        padding: 16px;
+        color: #172f40;
+        background-color: white;
+        font: 16px Arial, sans-serif;
+      }
+      .pages {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pages a {
+        padding: 8px;
+        border: 1px solid #172f40;
+        color: #172f40;
+        background-color: white;
+      }
+      .pages a[aria-current="page"] {
+        font-weight: bold;
+        background-color: #d7eee9;
+      }
+      .pages a:focus {
+        border: 3px solid #172f40;
+      }
+  questions:
+    - prompt: In the original gallery navigation, which page link is marked as the current page?
+      choices:
+        - Page 1.
+        - Page 2.
+        - Page 3.
+      answer: 1
+      explanation: Page 2 has `aria-current="page"` and the visible text `(current)`. The exact attribute selector also gives it a bold, pale background.
+    - prompt: In the original navigation, page 1 has keyboard focus. When Tab moves to the next link inside this navigation, which page receives focus?
+      choices:
+        - Page 3, because it is the last link.
+        - Page 1 again, because it has focus.
+        - Page 2, the next link in HTML order.
+      answer: 2
+      explanation: The links are keyboard reachable in HTML order. Page 2 follows page 1, so Tab reaches it next; the current-page marker does not change that order.
+    - prompt: >-
+        Starting from the original, move `aria-current="page"` and the visible
+        text `(current)` from page 2 to page 3, leaving the other links and CSS
+        unchanged. Which links get the bold text and pale background from the
+        current-page rule?
+      choices:
+        - Only page 2.
+        - Both page 2 and page 3.
+        - Only page 3.
+      answer: 2
+      explanation: >-
+        Only page 3 now has `aria-current="page"`. The exact attribute selector
+        matches that link, not page 2. Moving the visible text keeps the
+        current-page cue in agreement with the attribute.
+      explanationExample:
+        html: |
+          <nav class="pages" aria-label="Gallery pages">
+            <a href="/gallery?page=1">1</a>
+            <a href="/gallery?page=2">2</a>
+            <a href="/gallery?page=3" aria-current="page">3 (current)</a>
+          </nav>
+    - prompt: >-
+        Starting from the original, replace `.pages a:focus` with `.pages
+        a:hover`, keeping its `border: 3px solid #172f40` declaration. Page 1
+        has keyboard focus but the pointer is not over it. Which border does
+        the shown CSS give page 1?
+      choices:
+        - The 3px border, because page 1 has focus.
+        - The 1px border, because the 3px rule now requires hover.
+        - No border, because page 1 has focus.
+      answer: 1
+      explanation: >-
+        `:hover` matches while the pointer is over the link, not merely when
+        the link has focus. With the pointer elsewhere, page 1 keeps the
+        1px border from `.pages a`. A browser's separate focus outline may
+        still appear; do not remove focus indication.
+      explanationExample:
+        css: |
+          body {
+            padding: 16px;
+            color: #172f40;
+            background-color: white;
+            font: 16px Arial, sans-serif;
+          }
+          .pages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+          }
+          .pages a {
+            padding: 8px;
+            border: 1px solid #172f40;
+            color: #172f40;
+            background-color: white;
+          }
+          .pages a[aria-current="page"] {
+            font-weight: bold;
+            background-color: #d7eee9;
+          }
+          .pages a:hover {
+            border: 3px solid #172f40;
+          }
+    - prompt: >-
+        Starting from the original, change `gap: 8px` to `gap: 16px` in
+        `.pages`. At a wide enough viewport, all three links remain in one row,
+        with no margins or extra distributed space between them. How much
+        space do the gaps occupy altogether?
+      choices:
+        - 32px.
+        - 16px.
+        - 48px.
+      answer: 0
+      explanation: >-
+        The `.pages` flex parent places a 16px gap between each pair of
+        neighboring links. Three links in one row have two gaps, so the gaps
+        occupy 16px + 16px = 32px altogether.
+      explanationExample:
+        css: |
+          body {
+            padding: 16px;
+            color: #172f40;
+            background-color: white;
+            font: 16px Arial, sans-serif;
+          }
+          .pages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+          }
+          .pages a {
+            padding: 8px;
+            border: 1px solid #172f40;
+            color: #172f40;
+            background-color: white;
+          }
+          .pages a[aria-current="page"] {
+            font-weight: bold;
+            background-color: #d7eee9;
+          }
+          .pages a:focus {
+            border: 3px solid #172f40;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

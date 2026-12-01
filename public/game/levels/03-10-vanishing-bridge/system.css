@@ -1,0 +1,9 @@
+/* Keep the 220px route slot present even when learner CSS targets it. */
+.tile {
+  display: flex !important;
+}
+
+/* Preserve a hidden baseline without preventing less-specific learner selectors. */
+:where(.bridge) {
+  display: none;
+}

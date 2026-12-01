@@ -1,0 +1,28 @@
+schemaVersion: 1
+levelId: 10-11-min-function-route
+kind: runner
+learningObjectives:
+  - Use one shared min() width with a percentage and a pixel limit across differently sized containing blocks.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 90
+  htmlBudget: 140
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  allowedSelectors:
+    - .bridge
+  allowedProperties:
+    - "width: 100px"
+    - "width: 180px"
+    - "width: min(100%, 280px)"
+    - "width: min(280px, 100%)"

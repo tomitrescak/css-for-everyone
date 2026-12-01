@@ -1,0 +1,44 @@
+schemaVersion: 1
+levelId: 10-04-builder-festival-fluid-sizing
+kind: builder
+learningObjectives:
+  - Predict the result of clamp() from its minimum, preferred value, and maximum.
+  - Use clamp() with rem and viewport-width units to size a festival heading.
+  - Compare the heading at different viewport widths and inspect its CSS value independently of the visual score.
+builder:
+  instructions: >-
+    Make the festival heading fluid using clamp(). Compare the narrow and wide
+    blueprints, inspect the CSS declaration, and check that text remains visible
+    when enlarged. The HTML is fixed; edit the CSS only.
+  viewports:
+    - width: 360
+      height: 320
+    - width: 800
+      height: 320
+  references:
+    - width: 360
+      height: 320
+      image: /game/levels/10-04-builder-festival-fluid-sizing/references/360x320-reference.png
+      mask: /game/levels/10-04-builder-festival-fluid-sizing/references/360x320-mask.png
+    - width: 800
+      height: 320
+      image: /game/levels/10-04-builder-festival-fluid-sizing/references/800x320-reference.png
+      mask: /game/levels/10-04-builder-festival-fluid-sizing/references/800x320-mask.png
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 240
+  htmlBudget: 23
+  cssBudget: 3
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .title
+  allowedProperties:
+    - "font-size: 16px"
+    - "font-size: clamp(1.5rem, 1rem + 2vw, 3rem)"
+    - "font-size: clamp(1.5rem, 2vw + 1rem, 3rem)"

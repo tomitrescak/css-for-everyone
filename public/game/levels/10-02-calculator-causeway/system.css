@@ -1,0 +1,38 @@
+.slot {
+  position: relative;
+  flex: none;
+  width: 300px;
+  height: 20px;
+  margin-left: -16px;
+  margin-right: -16px;
+}
+
+.bridge {
+  position: absolute;
+  left: 16px;
+  bottom: 0;
+  width: 100px;
+  height: 20px;
+  box-sizing: border-box;
+}
+
+.slot::before,
+.slot::after {
+  position: absolute;
+  bottom: 20px;
+  color: white;
+  font: 12px monospace;
+  pointer-events: none;
+}
+
+.slot::before {
+  content: "300px parent; 16px each side";
+  left: 36px;
+}
+
+.slot::after {
+  content: "target";
+  left: 284px;
+  border-left: 2px solid cyan;
+  height: 40px;
+}

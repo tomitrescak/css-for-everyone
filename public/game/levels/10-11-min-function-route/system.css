@@ -1,0 +1,19 @@
+.slot {
+  position: relative;
+  flex: none;
+  height: 20px;
+}
+
+.slot.narrow { width: 180px; }
+.slot.wide { width: 400px; margin-right: -120px; }
+
+.bridge {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 20px;
+  box-sizing: border-box;
+}
+
+.block.teleport.pair-one { background-color: #3267cf; }
+.block.teleport.pair-two { background-color: #1a86ae; }

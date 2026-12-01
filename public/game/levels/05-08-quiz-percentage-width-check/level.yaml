@@ -1,0 +1,166 @@
+schemaVersion: 1
+levelId: 05-08-quiz-percentage-width-check
+kind: quiz
+learningObjectives:
+  - Calculate a normal-flow child's percentage width from its containing block's content width.
+  - Predict how percentage and fixed pixel widths respond to a containing block width change.
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example. Check your answer for feedback, then continue.
+  example:
+    title: Library opening notice
+    description: The two labels are normal-flow children of the notice. The notice has no padding or border; neither label has padding or border.
+    html: |
+      <section class="notice" aria-label="Library opening notice">
+        <div class="flexible">Open today</div>
+        <div class="fixed">Ask staff</div>
+      </section>
+    css: |
+      body {
+        margin: 0;
+        padding: 8px;
+        font-family: Arial, sans-serif;
+        color: #17213d;
+        background: white;
+      }
+      .notice {
+        width: 240px;
+        padding: 0;
+        border: 0;
+        background: #e4e6ed;
+      }
+      .flexible {
+        width: 50%;
+        padding: 0;
+        border: 0;
+        background: #bce6d6;
+      }
+      .fixed {
+        width: 120px;
+        padding: 0;
+        border: 0;
+        background: #f9d99a;
+      }
+  questions:
+    - prompt: In the original example, which width is used to calculate the `50%` width of `.flexible`?
+      choices:
+        - The 240px content width of `.notice`.
+        - The width of the browser viewport.
+        - The 120px width of `.fixed`.
+      answer: 0
+      explanation: The normal-flow `.flexible` label uses `.notice` as its containing block. Its percentage width is based on the notice's 240px content width, not the viewport or the other label.
+    - prompt: In the original example, how wide is the `.flexible` label?
+      choices:
+        - 50px.
+        - 120px.
+        - 240px.
+      answer: 1
+      explanation: "`50%` of the notice's 240px content width is 120px. With no padding or border on the label, its visible width is also 120px."
+    - prompt: "Change only `.notice` from `width: 240px` to `width: 200px`. How wide are the two labels?"
+      choices:
+        - "`.flexible` is 100px; `.fixed` is 120px."
+        - "`.flexible` is 120px; `.fixed` is 100px."
+        - Both labels are 100px.
+      answer: 0
+      explanation: The flexible label is half of its containing block's new 200px content width, or 100px. The fixed label stays 120px because its pixel width does not depend on the notice's width.
+      explanationExample:
+        css: |
+          body {
+            margin: 0;
+            padding: 8px;
+            font-family: Arial, sans-serif;
+            color: #17213d;
+            background: white;
+          }
+          .notice {
+            width: 200px;
+            padding: 0;
+            border: 0;
+            background: #e4e6ed;
+          }
+          .flexible {
+            width: 50%;
+            padding: 0;
+            border: 0;
+            background: #bce6d6;
+          }
+          .fixed {
+            width: 120px;
+            padding: 0;
+            border: 0;
+            background: #f9d99a;
+          }
+    - prompt: "Change only `.flexible` from `width: 50%` to `width: 75%`. How wide are the two labels?"
+      choices:
+        - "`.flexible` is 75px; `.fixed` is 120px."
+        - "`.flexible` is 180px; `.fixed` is 120px."
+        - Both labels are 180px.
+      answer: 1
+      explanation: Three quarters of the notice's 240px content width is 180px. Only `.flexible` changed; `.fixed` still has a width of 120px.
+      explanationExample:
+        css: |
+          body {
+            margin: 0;
+            padding: 8px;
+            font-family: Arial, sans-serif;
+            color: #17213d;
+            background: white;
+          }
+          .notice {
+            width: 240px;
+            padding: 0;
+            border: 0;
+            background: #e4e6ed;
+          }
+          .flexible {
+            width: 75%;
+            padding: 0;
+            border: 0;
+            background: #bce6d6;
+          }
+          .fixed {
+            width: 120px;
+            padding: 0;
+            border: 0;
+            background: #f9d99a;
+          }
+    - prompt: To make `.flexible` fill the notice's content width, which value should replace its `50%` width, leaving everything else unchanged?
+      choices:
+        - "`100px`"
+        - "`75%`"
+        - "`100%`"
+      answer: 2
+      explanation: "`100%` is the whole 240px containing-block content width, so `.flexible` reaches the notice's far edge. `75%` is 180px and `100px` is fixed at 100px; neither fills this notice."
+      explanationExample:
+        css: |
+          body {
+            margin: 0;
+            padding: 8px;
+            font-family: Arial, sans-serif;
+            color: #17213d;
+            background: white;
+          }
+          .notice {
+            width: 240px;
+            padding: 0;
+            border: 0;
+            background: #e4e6ed;
+          }
+          .flexible {
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: #bce6d6;
+          }
+          .fixed {
+            width: 120px;
+            padding: 0;
+            border: 0;
+            background: #f9d99a;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 90
+  htmlBudget: 0
+  cssBudget: 0

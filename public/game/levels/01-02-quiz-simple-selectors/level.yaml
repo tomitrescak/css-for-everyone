@@ -23,18 +23,18 @@ quiz:
   questions:
     - prompt: Which selector matches every `<p>` element?
       choices:
-        - p
-        - .p
-        - "#p"
+        - "`p`"
+        - "`.p`"
+        - "`#p`"
       answer: 0
-      explanation: An element (type) selector is just the tag name.
+      explanation: An element (type) selector is just the tag name such as `div` or `b`
     - prompt: Which selector matches only the element with `id="intro"`?
       choices:
-        - .intro
-        - "#intro"
-        - intro
+        - "`.intro`"
+        - "`#intro`"
+        - "`intro`"
       answer: 1
-      explanation: An ID selector starts with a hash.
+      explanation: An ID selector starts with a hash. (`#id`)
     - prompt: How many elements does `.note` match in the example?
       choices:
         - "1"

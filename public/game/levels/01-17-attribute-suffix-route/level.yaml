@@ -1,0 +1,29 @@
+schemaVersion: 1
+levelId: 01-17-attribute-suffix-route
+kind: runner
+learningObjectives:
+  - Use a suffix attribute selector to select two elements sharing an ending while excluding a differently marked element.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 20
+  htmlBudget: 77
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  allowedSelectors:
+    - '[data-route]'
+    - '[data-route="start-link"]'
+    - '[data-route="decoy-loop"]'
+    - '[data-route$="-link"]'
+    - '[data-route$="link"]'
+  allowedProperties:
+    - '--route-color: #f08a24'
+  readonlyHtml: true
+  readonlyCss: false

@@ -1,54 +1,42 @@
 import { container } from "dom-testing";
 import { assert, it } from "skillpies-testing";
 
-it("keeps the authored route simple and exposes a keyboard-focusable switch", () => {
-	const switchButton = container.querySelector<HTMLButtonElement>(".switch");
-	const spikes = Array.from(
-		container.querySelectorAll<HTMLElement>(".trap .spike"),
-	);
-	assert.equal(Boolean(switchButton), true);
-	assert.equal(spikes.length, 2);
-	assert.equal(container.querySelector(".teleport"), null);
-	assert.equal(switchButton?.type, "button");
-	assert.equal(Boolean(switchButton?.getAttribute("aria-label")), true);
+const colorOf = (element: Element) =>
+  element.ownerDocument.defaultView!.getComputedStyle(element).backgroundColor;
 
-	const view = switchButton!.ownerDocument.defaultView!;
-	for (const spike of spikes) {
-		const style = view.getComputedStyle(spike);
-		assert.equal(style.display, "block");
-		assert.equal(style.borderTopStyle, "solid");
-	}
+it("closes both gates with a red stopping block until they are hovered", () => {
+  const gates = Array.from(container.querySelectorAll<HTMLElement>(".gate"));
+  assert.equal(gates.length, 2);
+  assert.equal(container.querySelectorAll(".trap .spike").length, 2);
+  for (const gate of gates) {
+    assert.equal(gate.classList.contains("ground"), true);
+    assert.equal(colorOf(gate), "rgb(223, 57, 69)");
+  }
 });
 
-it("retracts both spikes on hover or focus and keeps a visible focus ring", () => {
-	const switchButton = container.querySelector<HTMLButtonElement>(".switch");
-	const spikes = Array.from(
-		container.querySelectorAll<HTMLElement>(".trap .spike"),
-	);
-	const view = switchButton!.ownerDocument.defaultView!;
-	const rules = Array.from(switchButton!.ownerDocument.styleSheets).flatMap(
-		(sheet) => {
-			try {
-				return Array.from(sheet.cssRules);
-			} catch {
-				return [];
-			}
-		},
-	);
-	const selectors = rules
-		.map((rule) => ("selectorText" in rule ? rule.selectorText : ""))
-		.join(" ");
+it("keeps the high teleport focusable and matched to the exit pad until it is focused", () => {
+  const teleport = container.querySelector<HTMLElement>(".teleport.start.tele-high")!;
+  const ends = Array.from(container.querySelectorAll<HTMLElement>(".teleport.end"));
+  assert.equal(teleport.tabIndex, 0);
+  assert.equal(ends.length, 3);
+  assert.equal(ends.filter((end) => colorOf(end) === colorOf(teleport)).length, 1);
+  assert.equal(
+    colorOf(container.querySelector(".pad-far")!),
+    colorOf(teleport),
+  );
+});
 
-	assert.equal(selectors.includes(".switch:hover ~ .trap .spike"), true);
-	assert.equal(selectors.includes(".switch:focus ~ .trap .spike"), true);
-	switchButton!.focus();
-	assert.equal(view.getComputedStyle(switchButton!).outlineStyle, "solid");
-	assert.equal(
-		parseFloat(view.getComputedStyle(switchButton!).outlineWidth) >= 3,
-		true,
-	);
+it("gives the lower teleport a different pair than the high teleport", () => {
+  const high = container.querySelector<HTMLElement>(".tele-high")!;
+  const low = container.querySelector<HTMLElement>(".tele-low")!;
+  const ends = Array.from(container.querySelectorAll<HTMLElement>(".teleport.end"));
+  assert.equal(colorOf(high) !== colorOf(low), true);
+  assert.equal(ends.filter((end) => colorOf(end) === colorOf(low)).length, 1);
+  assert.equal(colorOf(container.querySelector(".pad-first")!), colorOf(low));
+});
 
-	for (const spike of spikes) {
-		assert.equal(view.getComputedStyle(spike).display, "none");
-	}
+it("places one gem in the lower row", () => {
+  const gems = container.querySelectorAll(".gem");
+  assert.equal(gems.length, 1);
+  assert.equal(gems[0].closest(".level-2"), null);
 });

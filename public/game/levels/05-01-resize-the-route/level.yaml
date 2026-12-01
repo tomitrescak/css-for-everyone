@@ -1,0 +1,36 @@
+schemaVersion: 1
+levelId: 05-01-resize-the-route
+kind: runner
+learningObjectives:
+  - Set a named platform's fixed width in pixels to reach a measured edge.
+  - Set a named step's fixed height in pixels to create a measured rise.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 30
+  htmlBudget: 50
+  cssBudget: 6
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .bridge
+    - "#bridge"
+    - .step
+    - "#step"
+  allowedProperties:
+    - "width: 120px"
+    - "width: 240px"
+    - "width: 240.0px"
+    - "height: 80px"
+    - "height: 40px"
+    - "height: 40.0px"

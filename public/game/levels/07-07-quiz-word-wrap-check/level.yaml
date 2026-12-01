@@ -1,0 +1,143 @@
+schemaVersion: 1
+levelId: 07-07-quiz-word-wrap-check
+kind: quiz
+learningObjectives:
+  - Predict how overflow-wrap anywhere changes wrapping and the minimum-content width of an unbroken label.
+  - Distinguish wrapping a long label from clipping its overflow.
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example unless it says otherwise.
+  example:
+    title: A narrow event listing
+    description: The original shows the long event name unbroken and Next following it beyond the row. The row is 120px wide; the name and Next are inline-blocks. Each question starts from this original.
+    html: |
+      <div class="event-row">
+        <div class="event-name">FestivalSuperLongName</div><div class="next">Next</div>
+      </div>
+    css: |
+      .event-row {
+        width: 120px;
+        white-space: nowrap;
+        font-size: 0;
+        background: #e7eef5;
+      }
+      .event-name, .next {
+        display: inline-block;
+        vertical-align: top;
+        white-space: normal;
+        font: 14px/16px monospace;
+      }
+      .event-name {
+        background: #fff3c4;
+      }
+      .next {
+        background: #ccecff;
+      }
+  questions:
+    - prompt: In the original HTML, which text is the long unbroken event name?
+      choices:
+        - "`FestivalSuperLongName`"
+        - "`Next`"
+        - Both texts together form one word.
+      answer: 0
+      explanation: The event name is the single unbroken word inside `.event-name`; Next is a separate element.
+    - prompt: In the original example, why can Next appear beyond the row?
+      choices:
+        - The unbroken name keeps its box wide, and Next follows that box.
+        - Next is hidden inside the event name.
+        - The event name is clipped to the row width.
+      answer: 0
+      explanation: The long name has no break point, so its automatic-width box is wider than the row. Next follows the box's right edge.
+    - prompt: "Add `overflow-wrap: anywhere` to `.event-name` without changing anything else. What happens to the name and Next?"
+      choices:
+        - The name can wrap and its box shrinks to the row width; Next moves left to the box's right edge.
+        - The name stays unbroken and Next stays where it was.
+        - The name is clipped and Next moves inside the name box.
+      answer: 0
+      explanation: "`anywhere` adds break opportunities inside the long word, including for minimum-content sizing. The automatic-width inline-block can shrink to the 120px row and the name wraps. Next follows its right edge, so it moves left; the row still keeps the two boxes on one line."
+      explanationExample:
+        css: |
+          .event-row {
+            width: 120px;
+            white-space: nowrap;
+            font-size: 0;
+            background: #e7eef5;
+          }
+          .event-name, .next {
+            display: inline-block;
+            vertical-align: top;
+            white-space: normal;
+            font: 14px/16px monospace;
+          }
+          .event-name {
+            overflow-wrap: anywhere;
+            background: #fff3c4;
+          }
+          .next {
+            background: #ccecff;
+          }
+    - prompt: "Starting from the original, add `width: 110px`, `white-space: nowrap`, and `overflow: hidden` to `.event-name`. What happens to the name?"
+      choices:
+        - It wraps onto additional lines and all of it is visible.
+        - It stays on one line and the part outside the 110px box is clipped.
+        - It disappears from the HTML entirely.
+      answer: 1
+      explanation: "`white-space: nowrap` keeps the name on one line and `overflow: hidden` clips the part outside the 110px box. The text still exists; hiding overflow does not create line breaks."
+      explanationExample:
+        css: |
+          .event-row {
+            width: 120px;
+            white-space: nowrap;
+            font-size: 0;
+            background: #e7eef5;
+          }
+          .event-name, .next {
+            display: inline-block;
+            vertical-align: top;
+            white-space: normal;
+            font: 14px/16px monospace;
+          }
+          .event-name {
+            width: 110px;
+            white-space: nowrap;
+            overflow: hidden;
+            background: #fff3c4;
+          }
+          .next {
+            background: #ccecff;
+          }
+    - prompt: "Starting from the original, add `width: 110px` to `.event-name` and keep its automatic height. Which further declaration lets the full long name wrap inside that width instead of clipping it?"
+      choices:
+        - "Add `overflow-wrap: anywhere`."
+        - "Add `overflow: hidden`."
+        - "Add `white-space: nowrap`."
+      answer: 0
+      explanation: "`overflow-wrap: anywhere` allows breaks within the unbroken name when it cannot fit, and the automatic height can grow to show the lines. Hiding overflow clips text rather than wrapping it; `nowrap` prevents wrapping."
+      explanationExample:
+        css: |
+          .event-row {
+            width: 120px;
+            white-space: nowrap;
+            font-size: 0;
+            background: #e7eef5;
+          }
+          .event-name, .next {
+            display: inline-block;
+            vertical-align: top;
+            white-space: normal;
+            font: 14px/16px monospace;
+          }
+          .event-name {
+            overflow-wrap: anywhere;
+            width: 110px;
+            background: #fff3c4;
+          }
+          .next {
+            background: #ccecff;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 180
+  htmlBudget: 0
+  cssBudget: 0

@@ -14,8 +14,10 @@ export function normalizeSelfClosingTileShorthand(markup: string) {
 		const classAttribute = tag.match(/\bclass\s*=\s*(["'])(.*?)\1/i);
 		if (!classAttribute) return tag;
 		const classes = classAttribute[2].split(/\s+/);
-		const isTile = classes.includes("tile") &&
-			classes.some((className) => EXPANDABLE_TILE_TYPES.has(className));
+		const isTile = classes.includes("gem") || (
+			classes.includes("tile") &&
+			classes.some((className) => EXPANDABLE_TILE_TYPES.has(className))
+		);
 		const isEndpointGround = /\bid\s*=\s*(["'])(?:start|portal)\1/i.test(tag) &&
 			classes.some((className) => ["block", "platform", "ground"].includes(className));
 		if (!isTile && !isEndpointGround) return tag;
@@ -28,7 +30,27 @@ export function normalizeSelfClosingTileShorthand(markup: string) {
  * A tile label can decorate shorthand without replacing its generated parts.
  */
 export function expandLevelTiles(root: ParentNode) {
+	root.querySelectorAll<HTMLElement>(
+		".gem:not(img, input, area, base, br, col, embed, hr, link, meta, param, source, track, wbr)",
+	).forEach((gem) => {
+		if (gem.querySelector(":scope > .tile-art")) return;
+		const isEmptyTile = gem.classList.contains("tile") &&
+			!gem.classList.contains("block") &&
+			!Array.from(gem.childNodes).some((node) =>
+				node.nodeType === 1
+					? !(node as Element).matches(".tile-label")
+					: node.nodeType === 3 && node.textContent?.trim(),
+			);
+		if (isEmptyTile) return;
+		gem.dataset.runnerGemOverlay = "true";
+		gem.insertAdjacentHTML(
+			"afterbegin",
+			`<div class="tile-art"><img class="pickup" src="${ASSET_BASE}/gem.png" alt="Gem" /></div>`,
+		);
+	});
+
 	root.querySelectorAll<HTMLElement>(".tile").forEach((tile) => {
+		if (tile.dataset.runnerGemOverlay) return;
 		if (
 			Array.from(tile.childNodes).some((node) =>
 				node.nodeType === 1

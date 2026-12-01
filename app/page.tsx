@@ -6,7 +6,7 @@ import CampaignGame from "./campaign-game";
 import CampaignProgressBar from "./campaign-progress-bar";
 import type { GameObjectsConfig } from "./game-engine";
 import { DEFAULT_LOCALE, loadCampaign, loadLevel } from "./level-loader";
-import { gameLevelPath } from "./level-routes";
+import { adminLevelPath, DEFAULT_WORLD_ID, findRoutedLevel, gameLevelPath } from "./level-routes";
 import { CURRENT_LEVEL_KEY, type CampaignLevel, type CampaignLevelSummary } from "./level-types";
 import {
   captureProgressStore,
@@ -46,7 +46,7 @@ export default function HomePage({ locale = DEFAULT_LOCALE, world, levelId: rout
         const library = loadedLevels;
         const visibleLevels = library.filter((level) => !level.hidden);
         const storedId = window.localStorage.getItem(CURRENT_LEVEL_KEY);
-        const routed = routeLevelId ? library.find((level) => level.levelId === routeLevelId && (!world || (level.worldId ?? "selectors") === world)) : undefined;
+        const routed = findRoutedLevel(library, routeLevelId, world);
         const stored = !routeLevelId ? visibleLevels.find((level) => level.levelId === storedId) : undefined;
         const current = routed ?? stored ?? visibleLevels[0];
         const loaded = current ? await loadLevel(current, locale) : null;
@@ -55,7 +55,9 @@ export default function HomePage({ locale = DEFAULT_LOCALE, world, levelId: rout
         setGameObjectsConfig(config);
         setSelected(loaded);
         setSelectedId(current?.levelId ?? "");
-        if (current && (!routed || !routeLevelId)) router.replace(gameLevelPath(locale, current));
+        if (current && (!routed || !routeLevelId || (!embedOptions && world && (current.worldId ?? DEFAULT_WORLD_ID) !== world))) {
+          router.replace(`${gameLevelPath(locale, current)}${window.location.search}${window.location.hash}`);
+        }
       })
       .catch((loadError: unknown) => { if (!disposed) setError(loadError instanceof Error ? loadError.message : "Level data failed to load."); });
     return () => { disposed = true; };
@@ -78,7 +80,7 @@ export default function HomePage({ locale = DEFAULT_LOCALE, world, levelId: rout
     return <CampaignGame levels={[selected]} gameObjectsConfig={gameObjectsConfig} selectedId={selectedId} onSelectLevel={() => {}} locale={locale} playbackOnly embedOnly autoRun playbackSource={selected[embedOptions.version]} speedMultiplier={embedOptions.speed} repeatDelayMs={embedOptions.delay} />;
   }
   return <>
-    <CampaignProgressBar levels={levels.filter((level) => !level.hidden)} locale={locale} selectedId={selectedId} onSelectLevel={selectLevel} />
+    <CampaignProgressBar levels={levels.filter((level) => !level.hidden)} locale={locale} selectedId={selectedId} onSelectLevel={selectLevel} adminHref={adminLevelPath(locale, selected)} />
     <CampaignGame levels={[selected]} navigationLevels={levels} gameObjectsConfig={gameObjectsConfig} selectedId={selectedId} onSelectLevel={selectLevel} locale={locale} />
   </>;
 }

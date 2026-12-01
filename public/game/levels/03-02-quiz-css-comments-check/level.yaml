@@ -1,0 +1,168 @@
+schemaVersion: 1
+levelId: 03-02-quiz-css-comments-check
+kind: quiz
+learningObjectives:
+  - Recognize CSS comment delimiters and distinguish them from HTML comments and double slashes.
+  - Predict how a comment affects declarations and rules in a stylesheet.
+  - Close an unfinished CSS comment before a rule so the rule applies.
+quiz:
+  instructions: Choose one answer for each question and check it for feedback.
+    Each question starts from the original example unless stated otherwise.
+  example:
+    title: Festival notice
+    description: The heading and notice use classes to match their rules.
+      Start each question from this original example.
+    html: |
+      <h2 class="heading">Festival music</h2>
+      <p class="notice notice-fill">Music starts at noon.</p>
+    css: |
+      /* Festival heading
+         for the notice */
+      .heading {
+        color: purple;
+      }
+      .notice {
+        border: 3px solid purple;
+      }
+      .notice-fill {
+        background-color: lavender;
+      }
+  questions:
+    - prompt: Which is a valid two-line CSS comment for the heading note in this
+        stylesheet?
+      choices:
+        - |-
+          ```css
+          /* Festival heading
+             for the notice */
+          ```
+        - |-
+          ```html
+          <!-- Festival heading
+               for the notice -->
+          ```
+        - |-
+          ```css
+          // Festival heading
+          // for the notice
+          ```
+      answer: 0
+      explanation: A CSS comment opens with `/*` and closes with `*/`, even across
+        lines. `<!-- ... -->` is an HTML comment; `//` is not CSS comment syntax.
+    - prompt: In the original CSS, what happens to the heading note and the
+        `.heading` rule that follows it?
+      choices:
+        - The note is ignored as CSS, and the heading becomes purple.
+        - The note is displayed above the heading, and the heading becomes purple.
+        - The note hides the `.heading` rule, so the heading does not become purple.
+      answer: 0
+      explanation: The browser ignores the comment's contents. Its `*/` comes before
+        `.heading`, so the rule applies to the heading.
+    - prompt: "Starting from the original CSS, wrap the whole `.notice` rule in a
+        comment: `/* .notice { border: 3px solid purple; } */`. Leave the other
+        rules unchanged. What happens to the notice?"
+      choices:
+        - It loses the purple border but keeps its lavender background.
+        - It keeps the purple border but loses its lavender background.
+        - It loses both the purple border and the lavender background.
+      answer: 0
+      explanation: The entire `.notice` rule, including its border declaration, is
+        inside the comment and ignored. The separate `.notice-fill` rule is outside
+        the comment and still gives the notice its lavender background.
+      explanationExample:
+        css: |
+          /* Festival heading
+             for the notice */
+          .heading {
+            color: purple;
+          }
+          /* .notice {
+            border: 3px solid purple;
+          } */
+          .notice-fill {
+            background-color: lavender;
+          }
+    - prompt: "Starting from the original CSS, remove the `*/` after `for the
+        notice`, without changing anything else. The changed CSS is available in
+        Question Preview. What happens to the heading and notice?"
+      choices:
+        - The heading stays purple and the notice keeps its purple border.
+        - The heading is not made purple, and the notice gets neither the purple
+          border nor the lavender background from this stylesheet.
+        - The heading stays purple, but the notice loses its border and background.
+      answer: 1
+      explanation: With no closing `*/`, the comment consumes the rest of the
+        stylesheet. The `.heading`, `.notice`, and `.notice-fill` rules are inside
+        it, so none applies.
+      questionExample:
+        css: |
+          /* Festival heading
+             for the notice
+          .heading {
+            color: purple;
+          }
+          .notice {
+            border: 3px solid purple;
+          }
+          .notice-fill {
+            background-color: lavender;
+          }
+        renderPreview: "answer"
+      explanationExample:
+        css: |
+          /* Festival heading
+             for the notice
+          .heading {
+            color: purple;
+          }
+          .notice {
+            border: 3px solid purple;
+          }
+          .notice-fill {
+            background-color: lavender;
+          }
+    - prompt: "Starting from the original CSS, remove the `*/` after `for the
+        notice`, as shown in Question Preview. Without changing any rule, where
+        should you add `*/` to restore all original styles while keeping the note a comment?"
+      choices:
+        - Immediately after `for the notice`, before `.heading`.
+        - After the closing brace of `.heading`, before `.notice`.
+        - After the closing brace of `.notice`.
+      answer: 0
+      explanation: Closing the comment after the note leaves all three rules outside it.
+        The heading becomes purple and the notice gets its border and background.
+        Closing it later would leave one or more rules inside the comment.
+      questionExample:
+        css: |
+          /* Festival heading
+             for the notice
+          .heading {
+            color: purple;
+          }
+          .notice {
+            border: 3px solid purple;
+          }
+          .notice-fill {
+            background-color: lavender;
+          }
+        renderPreview: "answer"
+      explanationExample:
+        css: |
+          /* Festival heading
+             for the notice */
+          .heading {
+            color: purple;
+          }
+          .notice {
+            border: 3px solid purple;
+          }
+          .notice-fill {
+            background-color: lavender;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

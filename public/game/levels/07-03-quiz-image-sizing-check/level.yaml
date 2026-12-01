@@ -1,0 +1,115 @@
+schemaVersion: 1
+levelId: 07-03-quiz-image-sizing-check
+kind: quiz
+learningObjectives:
+  - Predict image dimensions using intrinsic proportions and automatic sizing.
+  - Predict the effect of percentage max-width on an image.
+  - Choose between contain and cover for a fixed image box.
+quiz:
+  instructions: Choose one answer for each question. Start each question from the original example, then check your answer for feedback.
+  example:
+    title: Gallery postcard
+    description: The postcard has intrinsic dimensions of 300 × 150px. Each question starts from this original example.
+    html: |
+      <h1>Gallery postcard</h1>
+      <div class="panel">
+        <img class="postcard"
+             src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='150'%20viewBox='0%200%20300%20150'%3E%3Crect%20width='300'%20height='150'%20fill='gold'/%3E%3Ccircle%20cx='55'%20cy='75'%20r='34'%20fill='blue'/%3E%3Ccircle%20cx='245'%20cy='75'%20r='34'%20fill='red'/%3E%3C/svg%3E"
+             alt="Yellow postcard with a blue circle and a red circle">
+      </div>
+    css: |
+      .panel {
+        width: 200px;
+        background: #eee;
+      }
+      .postcard {
+        display: block;
+        width: 120px;
+        height: auto;
+        max-width: 80%;
+        background: white;
+      }
+  questions:
+    - prompt: What is the postcard's rendered size in the original example?
+      choices:
+        - 120 × 60px
+        - 120 × 120px
+        - 160 × 80px
+      answer: 0
+      explanation: >-
+        The 2:1 image keeps its ratio with `height: auto`, so it is 60px tall
+        at 120px wide. The 160px maximum does not restrict its 120px width.
+    - prompt: What is the postcard's maximum permitted width inside this panel?
+      choices:
+        - 80px
+        - 160px
+        - 200px
+      answer: 1
+      explanation: Eighty percent of the 200px panel is 160px. A maximum does not enlarge the requested 120px width.
+    - prompt: "Replace `width: 120px` with `width: auto` and `height: auto` with `height: 50px`. Leave everything else unchanged. What size is the postcard?"
+      choices:
+        - 50 × 50px
+        - 100 × 50px
+        - 160 × 50px
+      answer: 1
+      explanation: Automatic width preserves the 2:1 ratio, so the 50px-tall postcard is 100px wide. That width is below the 160px cap.
+      explanationExample:
+        css: |
+          .panel {
+            width: 200px;
+            background: #eee;
+          }
+          .postcard {
+            display: block;
+            width: auto;
+            height: 50px;
+            max-width: 80%;
+            background: white;
+          }
+    - prompt: "Change only the panel's width to `100px`. What size is the postcard?"
+      choices:
+        - 120 × 60px
+        - 100 × 50px
+        - 80 × 40px
+      answer: 2
+      explanation: The maximum becomes 80% of 100px, limiting the requested width to 80px. Automatic height preserves the 2:1 ratio, giving a height of 40px.
+      explanationExample:
+        css: |
+          .panel {
+            width: 100px;
+            background: #eee;
+          }
+          .postcard {
+            display: block;
+            width: 120px;
+            height: auto;
+            max-width: 80%;
+            background: white;
+          }
+    - prompt: "Replace `height: auto` with `height: 120px`. Keep the other declarations. Which `object-fit` value fills the 120 × 120px image box without stretching, even if some of the postcard is cropped?"
+      choices:
+        - "`contain`"
+        - "`cover`"
+      answer: 1
+      explanation: "`cover` fills the square and crops part of this wide image. `contain` shows the whole image but leaves space. The 160px maximum does not constrain the 120px box."
+      explanationExample:
+        css: |
+          .panel {
+            width: 200px;
+            background: #eee;
+          }
+          .postcard {
+            display: block;
+            width: 120px;
+            height: 120px;
+            max-width: 80%;
+            background: white;
+            object-fit: cover;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

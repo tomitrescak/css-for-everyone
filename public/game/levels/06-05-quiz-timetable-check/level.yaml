@@ -1,0 +1,163 @@
+schemaVersion: 1
+levelId: 06-05-quiz-timetable-check
+learningObjectives:
+  - Identify the roles of caption, tr, th, and td in a schedule table.
+  - Predict how one- and two-value padding changes affect table cells.
+kind: quiz
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example unless stated otherwise. Check your answer for feedback, then finish the quiz.
+  example:
+    title: Harbor Lights Festival schedule
+    description: Use the table markup and cell styles to reason about this Saturday schedule. Each question starts from this example unless it says otherwise.
+    html: |
+      <main>
+        <h1>Harbor Lights Festival</h1>
+        <table class="schedule">
+          <caption>Saturday schedule</caption>
+          <thead>
+            <tr><th scope="col">Time</th><th scope="col">Event</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>10:00</td><td>Lantern workshop</td></tr>
+            <tr><td>12:30</td><td>Local music</td></tr>
+            <tr><td>15:00</td><td>Community dance</td></tr>
+          </tbody>
+        </table>
+      </main>
+    css: |
+      .schedule th, .schedule td {
+        border: 1px solid #59636e;
+        padding: 6px;
+      }
+  questions:
+    - prompt: Which element contains “Saturday schedule” and names the table?
+      choices:
+        - "`<caption>`"
+        - "`<th>`"
+        - "`<td>`"
+      answer: 0
+      explanation: The `<caption>` contains the schedule name. A `<th>` labels a column, while a `<td>` holds a data cell.
+    - prompt: In the 12:30 row, which description matches the markup?
+      choices:
+        - "`tr` is the row, and its `td` elements contain the time and event data."
+        - "`td` is the row, and `tr` is a data cell."
+        - "`th` marks both values as data cells."
+      answer: 0
+      explanation: >-
+        The 12:30 `tr` contains two `td` data cells: one for the time and one
+        for the event.
+    - prompt: >-
+        Starting from the original example, change only `padding: 6px` to
+        `padding: 12px`. What changes?
+      choices:
+        - All selected header and data cells get more space inside their borders on all four sides.
+        - Only the horizontal padding grows.
+        - The spacing outside the table grows because padding is outside borders.
+      answer: 0
+      explanation: One padding value applies to all four sides. The rule selects both `th` and `td`, so all header and data cells get more space inside their borders. The caption is not selected.
+      questionExample:
+        css: |
+          .schedule th, .schedule td {
+            border: 1px solid #59636e;
+            padding: 12px;
+          }
+        renderPreview: "answer"
+      explanationExample:
+        html: |
+          <main>
+            <h1>Harbor Lights Festival</h1>
+            <table class="schedule">
+              <caption>Saturday schedule</caption>
+              <thead>
+                <tr><th scope="col">Time</th><th scope="col">Event</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>10:00</td><td>Lantern workshop</td></tr>
+                <tr><td>12:30</td><td>Local music</td></tr>
+                <tr><td>15:00</td><td>Community dance</td></tr>
+              </tbody>
+            </table>
+          </main>
+        css: |
+          .schedule th, .schedule td {
+            border: 1px solid #59636e;
+            padding: 12px;
+          }
+    - prompt: >-
+        Starting independently from the original example, change only the
+        declaration to `padding: 4px 14px`. Which result follows?
+      choices:
+        - Each selected cell has 4px top and bottom padding, and 14px left and right padding.
+        - Each selected cell has 14px top and bottom padding, and 4px left and right padding.
+        - Each cell gets 4px on all four sides; the second value is not used.
+      answer: 0
+      explanation: With two padding values, the first sets the top and bottom and the second sets the left and right. This rule selects the table's `th` and `td` cells.
+      questionExample:
+        css: |
+          .schedule th, .schedule td {
+            border: 1px solid #59636e;
+            padding: 4px 14px;
+          }
+        renderPreview: "answer"
+      explanationExample:
+        html: |
+          <main>
+            <h1>Harbor Lights Festival</h1>
+            <table class="schedule">
+              <caption>Saturday schedule</caption>
+              <thead>
+                <tr><th scope="col">Time</th><th scope="col">Event</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>10:00</td><td>Lantern workshop</td></tr>
+                <tr><td>12:30</td><td>Local music</td></tr>
+                <tr><td>15:00</td><td>Community dance</td></tr>
+              </tbody>
+            </table>
+          </main>
+        css: |
+          .schedule th, .schedule td {
+            border: 1px solid #59636e;
+            padding: 4px 14px;
+          }
+    - prompt: Starting independently from the original example, add an 18:00 “Closing concert” event after Community dance, keeping the same two-column table. Which insertion is appropriate?
+      choices:
+        - "`<tr><td>18:00</td><td>Closing concert</td></tr>`"
+        - "`<td>18:00</td><td>Closing concert</td>`"
+        - "`<tr><th>18:00</th><th>Closing concert</th></tr>`"
+      answer: 0
+      explanation: Add a new `tr` row containing two `td` data cells. A `th` labels a column; these new values are event data.
+      explanationExample:
+        html: |
+          <main>
+            <h1>Harbor Lights Festival</h1>
+            <table class="schedule">
+              <caption>Saturday schedule</caption>
+              <thead>
+                <tr><th scope="col">Time</th><th scope="col">Event</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>10:00</td><td>Lantern workshop</td></tr>
+                <tr><td>12:30</td><td>Local music</td></tr>
+                <tr><td>15:00</td><td>Community dance</td></tr>
+                <tr><td>18:00</td><td>Closing concert</td></tr>
+              </tbody>
+            </table>
+          </main>
+        css: |
+          .schedule th, .schedule td {
+            border: 1px solid #59636e;
+            padding: 6px;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 100
+  cssBudget: 40
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+  interactive: false

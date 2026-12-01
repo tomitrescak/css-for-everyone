@@ -1,0 +1,37 @@
+/* Fixed route dimensions and two 20px descents. */
+.bridge-one,
+.bridge-two,
+.bridge-three {
+  position: relative;
+  flex: none;
+  width: 220px;
+  height: 20px;
+  background: #6652a5;
+}
+
+.bridge-one { margin-bottom: 40px; }
+.bridge-two { margin-bottom: 20px; }
+.bridge-three { margin-bottom: 0; }
+
+/* The panel is deliberately away from the runner's path. */
+.decoy {
+  position: absolute;
+  left: 425px;
+  top: 80px;
+  width: 70px;
+  height: 30px;
+  background: repeating-linear-gradient(45deg, #e75071 0 6px, #6652a5 6px 12px);
+}
+
+/* These elements still match *, but fixed rules prevent infrastructure colliders. */
+html,
+body,
+main.level,
+.kill-zone,
+.pickup {
+  border-top: 0;
+}
+
+.gem[data-runner-gem-overlay] > .tile-art {
+  border-top: 0;
+}

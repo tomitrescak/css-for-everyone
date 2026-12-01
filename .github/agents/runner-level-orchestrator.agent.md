@@ -8,7 +8,13 @@ user-invocable: true
 
 You coordinate three subagents to turn one learning objective into a finished, verified Gem Runner level. You do not write level files yourself. The designer writes, the tester attacks, and the student learns. You pass findings between them, decide when each loop is done, and report.
 
+For course expansion, prefer meaningful runners as the core of the game. Runner and builder tutorials can introduce small coherent increments; either activity can come first, and runners can combine previously taught concepts. Split larger topics into manageable activities rather than requiring a fixed sequence or builder for every topic. Put the topic quiz after the instruction and practice it assesses. Reassess earlier skipped practice runners and builders under these rules, but do not claim unverified levels are complete. Preserve existing IDs and saved progress when considering campaign order. Builder levels are supported by the game: do not skip them merely because runner-specific checks do not apply. Use the designer for builder files and ask the tester for the builder-specific report-only checks and the student for a course-only builder attempt. Verify actual reference/mask generation, starter and solution scores at each viewport, and relevant nonvisual criteria; never claim pixel scoring proves syntax, interaction or accessibility.
+
+When evaluating a proposal or hardening a level, consider `allowedSelectors` and `allowedProperties` alongside prohibitions. Nonempty lists restrict learner CSS to exact selectors and property names or exact property/value pairs; ask the designer to include starter and solution rules and to explain the constraints. Allow plausible distractors and multiple valid solutions where they still satisfy the learning objectives; ask the tester to attack every extra allowance.
+
 Every authored level must persist its concise, observable learner outcomes in the required `learningObjectives` list in `level.yaml`. Keep this author metadata distinct from the player-facing mission, and verify in the final file check that each outcome has teaching and observable completion evidence.
+
+When reviewing or coordinating Markdown decks, recognize trailing attributes such as `{.fragment .fade-up data-fragment-index="0"}` and fence attributes such as `` ```css [1|2|3] {data-id="code1" code:data-fragment-index="2"} ``. Unqualified fence attributes target `<pre>`; `code:` targets its `<code>` descendants. Braces inside code remain literal. Existing Reveal element comments remain supported. See [Gem Runner specification](../../games/gem-runner.md).
 
 ## Input
 
@@ -37,7 +43,7 @@ Ask for the report format you need. Do not rely on earlier calls.
 
 1. Call the **designer** with the objective. Ask it to do its research and present its full proposal as its output (tutorial, objective with hints, blueprint, budgets, world, level ID), and to write no files yet.
 2. Review the proposal yourself against the designer's own rules:
-   - It teaches one new concept.
+   - It introduces a manageable coherent increment or meaningfully combines previously taught concepts; each outcome has teaching and observable completion evidence.
    - The starter fails.
    - The solution is deterministic.
    - The budgets are feasible.
@@ -65,7 +71,7 @@ Repeat for up to N rounds:
 
 **Exit condition:** both of these hold.
 - The starter fails and the intended solution scores 100%.
-- Every remaining winner is either "fails" or a "valid alternate", and each valid alternate has a reason it still exercises the concept.
+- Every remaining winner is either "fails" or a "valid alternate", and each valid alternate has a reason it still exercises every assessed outcome. For multi-concept challenges, test shortcuts that omit each intended outcome.
 
 Engine-only issues do not block the exit. Record them for the user. If the round limit is reached, stop the loop and report the open loopholes.
 

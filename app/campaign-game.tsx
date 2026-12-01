@@ -26,7 +26,7 @@ import {
 	adminWorldElements,
 	installAdminWorldHooks,
 } from "./admin-world-hooks";
-import BossLevel from "./boss-level";
+import BuilderLevel from "./builder-level";
 import styles from "./campaign.module.css";
 import {
 	DEFAULT_PLAYER_PREFERENCES,
@@ -64,6 +64,7 @@ import {
 	boxesOverlap,
 	edgeXAtY,
 	edgeYAtX,
+	canTeleportTo,
 	findTeleportDestination,
 	type GameObject,
 	type GameObjectsConfig,
@@ -77,9 +78,12 @@ import {
 	PORTAL_GROUND_SELECTOR,
 	playerReachedPortalGround,
 	playerReachedTileMidpoint,
+	pickupBoxesOverlap,
 	readGameObjects,
+	remainingLivesAfterHazard,
 	STAIR_HOP_SECONDS,
 	START_GROUND_SELECTOR,
+	spikeBoxesOverlap,
 	teleportPlayerTo,
 } from "./game-engine";
 import {
@@ -92,7 +96,6 @@ import {
 	RUNNER_WORLD_HEIGHT,
 	scoreLearnerBudget,
 } from "./game-rules";
-import { adminLevelPath } from "./level-routes";
 import { nextVisibleLevel } from "./level-order";
 import { levelTitleLabel, type CampaignLevel, type CampaignLevelSummary, type LevelCodeVersion, type LevelOptions } from "./level-types";
 import QuizLevel from "./quiz-level";
@@ -116,6 +119,7 @@ const PresentationPreview = dynamic(() => import("./presentation-preview"), {
 const ASSET_BASE = "/tiles";
 const SYSTEM_CSS_URL = "/game/system.css";
 const WIN_PRESENTATION_DELAY = 1800;
+const DEATH_SCREEN_DELAY = 2200;
 const WIN_SCREEN_DELAY = WIN_PRESENTATION_DELAY - 200;
 const RUNNER_TOUR_STEPS: DriveStep[] = [
 	{
@@ -123,7 +127,7 @@ const RUNNER_TOUR_STEPS: DriveStep[] = [
 		popover: {
 			title: "Your campaign progress",
 			description:
-				"Track completed levels here. Open the campaign map to search levels and see your results.",
+				"Open the campaign map to search levels and see your results.",
 			side: "bottom",
 		},
 	},
@@ -265,6 +269,27 @@ type WinScore = {
 };
 const PLAYER_WIDTH = 40;
 const PLAYER_HEIGHT = 60;
+// Updates parallax layers synchronously; React state lags a frame behind scrollLeft.
+function applyParallax(element: HTMLElement | null, scroll: number) {
+	if (!element) return;
+	element.style.setProperty("--sky-shift", `${scroll * 0.94}px`);
+	element.style.setProperty("--far-shift", `${scroll * 0.78}px`);
+	element.style.setProperty("--near-shift", `${scroll * 0.55}px`);
+}
+// Shrink at the start orb, then grow at the pad; scaled by the game speed.
+const TELEPORT_PLAYER_OUT_MS = 160;
+const TELEPORT_MIN_TRAVEL_MS = 500;
+const TELEPORT_MAX_TRAVEL_MS = 1600;
+// Fire ball speed in px/ms; keeps the camera pan near running speed.
+const TELEPORT_FIRE_SPEED = 0.9;
+const TELEPORT_FIRE_OUT_MS = 200;
+const TELEPORT_PLAYER_IN_MS = 160;
+// The 64px teleport arc sits on top of the start block; the fire ball starts at its center.
+const TELEPORT_ARC_CENTER_OFFSET = 34;
+// The fire ball fades out hovering just above the end pad artwork.
+const TELEPORT_PAD_HOVER_OFFSET = 50;
+const FIREBALL_WIDTH = 64;
+const FIREBALL_HEIGHT = 48;
 
 function starsForScore(score: number) {
 	if (score < 20) return 0;
@@ -453,15 +478,16 @@ export default function CampaignGame(props: CampaignGameProps) {
 			/>
 		);
 	}
-	if (level.kind === "boss") {
+	if (level.kind === "builder") {
 		return (
-			<BossLevel
+			<BuilderLevel
 				level={level}
 				locale={props.locale}
 				onSelectLevel={props.onSelectLevel}
 				nextLevel={nextLevel}
 				playbackOnly={props.playbackOnly}
 				playbackSource={props.playbackSource}
+				playbackSolution={props.playbackSolution}
 				adminPreview={props.adminPreview}
 				tourEnabled={!props.embedOnly && !props.adminPreview}
 			/>
@@ -555,7 +581,6 @@ function RunnerCampaignGame({
 		index: number;
 	} | null>(null);
 	const [frameReady, setFrameReady] = useState(false);
-	const [showLocalAdminLink, setShowLocalAdminLink] = useState(false);
 	const [runMode, setRunMode] = useState<GameMode>("ready");
 	const [motion, setMotion] = useState<MotionState>("idle");
 	const [lives, setLives] = useState(
@@ -614,6 +639,8 @@ function RunnerCampaignGame({
 		startY: number;
 		startScroll: number;
 		dragged: boolean;
+		captureTarget?: Element;
+		fromFrame: boolean;
 	} | null>(null);
 	const scrollbarRef = useRef<HTMLDivElement>(null);
 	const scrollbarThumbDragRef = useRef<{
@@ -630,6 +657,14 @@ function RunnerCampaignGame({
 	const solidBorderOverlayRef = useRef<SVGSVGElement>(null);
 	const tileOutlineOverlayRef = useRef<SVGSVGElement>(null);
 	const playerRef = useRef<HTMLDivElement>(null);
+	const fireballRef = useRef<HTMLImageElement | null>(null);
+	const stageCanvasRef = useRef<HTMLDivElement | null>(null);
+	const teleportRef = useRef<{
+		start: GameObject;
+		destination: GameObject;
+		elapsed: number;
+		moved: boolean;
+	} | null>(null);
 	const playerImageRef = useRef<HTMLImageElement>(null);
 	const idleAnimationNonceRef = useRef(0);
 	const physicsRef = useRef<PlayerPhysics>({
@@ -647,6 +682,9 @@ function RunnerCampaignGame({
 	const winDurationRef = useRef(WIN_PRESENTATION_DELAY);
 	const winStoppedRef = useRef(false);
 	const winOverlayTimerRef = useRef<number | null>(null);
+	const dyingRef = useRef(false);
+	const deathCauseRef = useRef("");
+	const [deathCause, setDeathCause] = useState("");
 	const runSegmentStartedAtRef = useRef(0);
 	const elapsedBeforeSegmentRef = useRef(0);
 	const lastTimerRef = useRef(0);
@@ -657,12 +695,6 @@ function RunnerCampaignGame({
 	const livesRef = useRef(lives);
 	const gemsRef = useRef(gems);
 	const [htmlForValidation, setHtmlForValidation] = useState(html);
-	useEffect(() => {
-		setShowLocalAdminLink(
-			["localhost", "127.0.0.1", "::1"].includes(window.location.hostname),
-		);
-	}, []);
-
 	useEffect(() => {
 		if (playbackOnly || embedOnly) {
 			setPreferencesLoaded(true);
@@ -728,6 +760,10 @@ function RunnerCampaignGame({
 		if (winOverlayTimerRef.current !== null)
 			window.clearTimeout(winOverlayTimerRef.current);
 		winOverlayTimerRef.current = null;
+		dyingRef.current = false;
+		teleportRef.current = null;
+		deathCauseRef.current = "";
+		setDeathCause("");
 		const savedSolution =
 			playbackOnly || embedOnly || adminPreview
 				? undefined
@@ -995,7 +1031,7 @@ function RunnerCampaignGame({
 				? readGameObjects(root, gameObjectsConfig)
 				: [];
 			const objects = allObjects.filter(
-				(object) => !collectedRef.current.has(object.id),
+				(object) => !collectedRef.current.has(object.id) || hasSolidBorder(object),
 			);
 			const totalGems = allObjects.filter(
 				(object) =>
@@ -1437,6 +1473,7 @@ function RunnerCampaignGame({
 				};
 				const currentContacts = new Set<string>();
 				const entered: GameObject[] = [];
+				let hazardHit = false;
 				const enteredTriggers: GameObject[] = [];
 				for (const object of objects) {
 					if (collectedRef.current.has(object.id)) continue;
@@ -1462,6 +1499,7 @@ function RunnerCampaignGame({
 							"exit",
 						) || isTeleportStart;
 					const isPortal = hasTag(object, "portal", "exit");
+					const isSpike = object.tags.has("spike");
 					const playerCenter = {
 						x: physics.x + PLAYER_WIDTH / 2,
 						y: physics.y + PLAYER_HEIGHT / 2,
@@ -1482,18 +1520,30 @@ function RunnerCampaignGame({
 						PLAYER_WIDTH,
 						physics.direction,
 					);
+					const isGemPickup =
+						hasTag(object, "gem", "pickable") &&
+						!hasTag(
+							object,
+							"health",
+							"enemy",
+							"spike",
+							"hazard",
+							"portal",
+							"exit",
+						);
 					const overlaps = isTeleportStart
 						? solidBorderContact && reachedActionPoint
 						: isPortal
 							? portalCenterContact
-							: isTrigger
-								? boxesOverlap(playerRect, object) &&
-									reachedActionPoint &&
-									// Gems are collected by running through them, not while jumping over them.
-									(physics.grounded || !hasTag(object, "gem", "pickable"))
-								: hasSolidBorder(object)
-									? solidBorderContact
-									: false;
+							: isSpike
+								? spikeBoxesOverlap(playerRect, object)
+							: isGemPickup
+								? pickupBoxesOverlap(playerRect, object)
+								: isTrigger
+									? boxesOverlap(playerRect, object) && reachedActionPoint
+									: hasSolidBorder(object)
+										? solidBorderContact
+										: false;
 					const isGameContact =
 						hasSolidBorder(object) ||
 						hasTag(
@@ -1522,13 +1572,15 @@ function RunnerCampaignGame({
 						const destination = findTeleportDestination(object, allObjects);
 						if (
 							destination &&
-							teleportPlayerTo(
-								physics,
-								destination,
-								PLAYER_WIDTH,
-								PLAYER_HEIGHT,
-							)
+							!teleportRef.current &&
+							canTeleportTo(destination)
 						) {
+							teleportRef.current = {
+								start: object,
+								destination,
+								elapsed: 0,
+								moved: false,
+							};
 							eventMessages.push(
 								`Teleported from ${object.label} to ${destination.label}`,
 							);
@@ -1579,19 +1631,28 @@ function RunnerCampaignGame({
 							eventMessages.push(`Health restored by ${object.label}`);
 						}
 					} else if (hasTag(object, "enemy", "spike", "hazard")) {
-						livesRef.current = Math.max(
-							0,
-							livesRef.current - numberParameter(object, "damage", 1),
+						livesRef.current = remainingLivesAfterHazard(
+							livesRef.current,
+							numberParameter(object, "damage", 1),
+							object.tags.has("spike"),
 						);
 						setLives(livesRef.current);
-						physics.x = Math.max(0, physics.x - physics.direction * 80);
-						const knockbackHeight = Math.max(
-							0,
-							numberParameter(object, "knockbackHeight", 30),
+						hazardHit = true;
+						if (livesRef.current > 0) {
+							physics.x = Math.max(0, physics.x - physics.direction * 80);
+							const knockbackHeight = Math.max(
+								0,
+								numberParameter(object, "knockbackHeight", 30),
+							);
+							physics.vy = -Math.sqrt(2 * gravity * knockbackHeight);
+							physics.grounded = false;
+							physics.launched = true;
+						} else physics.vy = 0;
+						const hazardKind = ["spike", "enemy", "hazard"].find((tag) =>
+							hasTag(object, tag),
 						);
-						physics.vy = -Math.sqrt(2 * gravity * knockbackHeight);
-						physics.grounded = false;
-						physics.launched = true;
+						deathCauseRef.current = `Hit a ${hazardKind} on ${object.label}`;
+						setDeathCause(deathCauseRef.current);
 						eventMessages.push(
 							`Damage from ${object.label} (${livesRef.current} hearts remain)`,
 						);
@@ -1656,8 +1717,20 @@ function RunnerCampaignGame({
 				if (livesRef.current <= 0 && modeRef.current === "running") {
 					modeRef.current = "paused";
 					setRunMode("paused");
-					setEndOverlay("death");
-					setMessage("You ran out of lives.");
+					const cause = deathCauseRef.current;
+					setMessage(
+						cause ? `You ran out of lives. ${cause}.` : "You ran out of lives.",
+					);
+					if (hazardHit) {
+						dyingRef.current = true;
+						setPlayerAnimation("die.gif", true);
+						if (winOverlayTimerRef.current !== null)
+							window.clearTimeout(winOverlayTimerRef.current);
+						winOverlayTimerRef.current = window.setTimeout(() => {
+							setEndOverlay("death");
+							winOverlayTimerRef.current = null;
+						}, DEATH_SCREEN_DELAY);
+					} else setEndOverlay("death");
 				}
 				priorContactsRef.current = currentContacts;
 
@@ -1677,11 +1750,96 @@ function RunnerCampaignGame({
 					}
 				}
 			};
+			let teleportScale = 1;
+			let cameraX = physics.x;
+			let fireScale = 0;
+			let fireX = 0;
+			let fireY = 0;
+			let fireRotation = "";
+			const teleport = teleportRef.current;
+			if (teleport && modeRef.current === "running") {
+				// Physics and collisions stay paused until the transition ends.
+				const animated = !reducedMotion.matches;
+				const outEnd = animated ? TELEPORT_PLAYER_OUT_MS : 0;
+				const travelMs = Math.min(
+					TELEPORT_MAX_TRAVEL_MS,
+					Math.max(
+						TELEPORT_MIN_TRAVEL_MS,
+						Math.abs(
+							(teleport.destination.left + teleport.destination.right) / 2 -
+								(teleport.start.left + teleport.start.right) / 2,
+						) / TELEPORT_FIRE_SPEED,
+					),
+				);
+				const travelEnd = outEnd + (animated ? travelMs : 0);
+				const fadeEnd = travelEnd + (animated ? TELEPORT_FIRE_OUT_MS : 0);
+				const duration = fadeEnd + (animated ? TELEPORT_PLAYER_IN_MS : 0);
+				teleport.elapsed += frameDelta * 1000 * gameSpeed;
+				const t = teleport.elapsed;
+				if (!teleport.moved && t >= travelEnd) {
+					teleport.moved = teleportPlayerTo(
+						physics,
+						teleport.destination,
+						PLAYER_WIDTH,
+						PLAYER_HEIGHT,
+					);
+					if (!teleport.moved) teleport.elapsed = duration;
+					// cameraX was read before the move; keep it on the destination.
+					else cameraX = physics.x;
+				}
+				if (teleport.elapsed >= duration) teleportRef.current = null;
+				else if (animated) {
+					const { start, destination } = teleport;
+					const startX = (start.left + start.right) / 2;
+					const startY = start.top - TELEPORT_ARC_CENTER_OFFSET;
+					const endX = (destination.left + destination.right) / 2;
+					const endY = destination.top - TELEPORT_PAD_HOVER_OFFSET;
+					// The artwork faces right; mirror it for leftward flights so it stays upright.
+					const dx = endX - startX;
+					const dy = endY - startY;
+					fireRotation =
+						dx < 0
+							? `rotate(${Math.atan2(-dy, -dx)}rad) scaleX(-1)`
+							: `rotate(${Math.atan2(dy, dx)}rad)`;
+					if (t < outEnd) {
+						teleportScale = 1 - t / outEnd;
+						fireScale = t / outEnd;
+						fireX = startX;
+						fireY = startY;
+					} else if (t < travelEnd) {
+						teleportScale = 0;
+						const progress = (t - outEnd) / travelMs;
+						const eased = progress * progress * (3 - 2 * progress);
+						fireX = startX + (endX - startX) * eased;
+						fireY = startY + (endY - startY) * eased;
+						fireScale = 1 + 0.3 * Math.sin(progress * Math.PI * 6);
+						cameraX = fireX;
+					} else if (t < fadeEnd) {
+						teleportScale = 0;
+						fireScale = 1 - (t - travelEnd) / TELEPORT_FIRE_OUT_MS;
+						fireX = endX;
+						fireY = endY;
+					} else {
+						teleportScale = (t - fadeEnd) / TELEPORT_PLAYER_IN_MS;
+					}
+				}
+			}
+			if (fireballRef.current) {
+				const fire = fireballRef.current;
+				const visible = fireScale > 0;
+				fire.style.visibility = visible ? "visible" : "hidden";
+				if (visible) {
+					fire.style.transform = `translate3d(${fireX - FIREBALL_WIDTH / 2}px, ${fireY - FIREBALL_HEIGHT / 2}px, 0) scale(${fireScale}) ${fireRotation}`;
+					fire.style.opacity = String(Math.min(1, fireScale));
+				}
+			}
 			// Scale simulation time, not just running velocity, to preserve jumps.
 			const simulationSteps = Math.ceil(gameSpeed);
 			for (
 				let substep = 0;
-				substep < simulationSteps && modeRef.current === "running";
+				substep < simulationSteps &&
+				modeRef.current === "running" &&
+				!teleportRef.current;
 				substep++
 			) {
 				advancePhysics((frameDelta * gameSpeed) / simulationSteps);
@@ -1713,11 +1871,13 @@ function RunnerCampaignGame({
 					(stairHop
 						? getStairHopOffset(stairHop.startOffset, stairHop.elapsed)
 						: 0);
-				playerRef.current.style.transform = `translate3d(${physics.x}px, ${spriteY}px, 0) scaleX(${physics.direction})`;
+				playerRef.current.style.transform = `translate3d(${physics.x}px, ${spriteY}px, 0) scaleX(${physics.direction}) scale(${Math.max(0, teleportScale)})`;
+				playerRef.current.style.opacity = String(Math.max(0, teleportScale));
 				playerRef.current.dataset.motion = nextMotion;
 			}
-			const imageName =
-				nextMotion === "win"
+			const imageName = dyingRef.current
+				? "die.gif"
+				: nextMotion === "win"
 					? "win.gif"
 					: nextMotion === "jump" || nextMotion === "run"
 						? "run.gif"
@@ -1733,13 +1893,19 @@ function RunnerCampaignGame({
 					0,
 					Math.min(
 						worldWidth - view.clientWidth,
-						physics.x - view.clientWidth * 0.34,
+						cameraX - view.clientWidth * 0.34,
 					),
 				);
 				// Keep the runner at a steady screen position once the camera starts following.
 				// Easing scrollLeft made the runner appear to decelerate despite constant world speed.
-				if (Math.abs(view.scrollLeft - targetScroll) > 0.5)
-					view.scrollLeft = targetScroll;
+				if (Math.abs(view.scrollLeft - targetScroll) > 0.5) {
+					// Ease toward the fire ball so long teleports pan smoothly.
+					view.scrollLeft = teleportRef.current
+						? view.scrollLeft +
+							(targetScroll - view.scrollLeft) * Math.min(1, frameDelta * 8)
+						: targetScroll;
+					applyParallax(stageCanvasRef.current, view.scrollLeft);
+				}
 			}
 			if (modeRef.current === "running" && now - lastTimerRef.current >= 50) {
 				setSeconds(
@@ -1772,7 +1938,10 @@ function RunnerCampaignGame({
 		const viewport = viewportRef.current;
 		if (!viewport) return;
 		const measure = () => setVisibleWorldWidth(viewport.clientWidth);
-		const handleScroll = () => setScrollPosition(viewport.scrollLeft);
+		const handleScroll = () => {
+			applyParallax(stageCanvasRef.current, viewport.scrollLeft);
+			setScrollPosition(viewport.scrollLeft);
+		};
 		measure();
 		viewport.addEventListener("scroll", handleScroll, { passive: true });
 		const resizeObserver = new ResizeObserver(measure);
@@ -1829,6 +1998,13 @@ function RunnerCampaignGame({
 		lastTimerRef.current = runSegmentStartedAtRef.current;
 		setComplete(false);
 		setEndOverlay(null);
+		dyingRef.current = false;
+		teleportRef.current = null;
+		deathCauseRef.current = "";
+		setDeathCause("");
+		if (winOverlayTimerRef.current !== null)
+			window.clearTimeout(winOverlayTimerRef.current);
+		winOverlayTimerRef.current = null;
 		setRunMode("running");
 		modeRef.current = "running";
 		setMessage("Running. Solid borders and trigger bounds are active.");
@@ -1874,6 +2050,10 @@ function RunnerCampaignGame({
 		if (winOverlayTimerRef.current !== null)
 			window.clearTimeout(winOverlayTimerRef.current);
 		winOverlayTimerRef.current = null;
+		dyingRef.current = false;
+		teleportRef.current = null;
+		deathCauseRef.current = "";
+		setDeathCause("");
 		frameRef.current?.contentDocument
 			?.querySelectorAll<HTMLElement>("[data-runner-collected]")
 			.forEach((element) => {
@@ -1932,90 +2112,183 @@ function RunnerCampaignGame({
 		let timer: number | undefined;
 		if (runMode === "ready" && !complete)
 			timer = window.setTimeout(startRun, 300);
-		else if (
-			(runMode === "complete" || runMode === "paused") &&
-			endOverlay !== "death"
-		)
+		else if (runMode === "complete" || runMode === "paused")
 			timer = window.setTimeout(resetRun, repeatDelayMs);
 		return () => {
 			if (timer !== undefined) window.clearTimeout(timer);
 		};
-	}, [autoRun, complete, endOverlay, frameReady, repeatDelayMs, runMode]);
+	}, [autoRun, complete, frameReady, repeatDelayMs, runMode]);
+
+	const startWorldPan = useCallback(
+		(event: PointerEvent, captureTarget?: Element, fromFrame = false) => {
+			if (event.pointerType === "mouse" && event.button !== 0) return;
+			const viewport = viewportRef.current;
+			if (!viewport) return;
+			worldPanRef.current = {
+				pointerId: event.pointerId,
+				startX: event.screenX,
+				startY: event.clientY,
+				startScroll: viewport.scrollLeft,
+				dragged: false,
+				captureTarget,
+				fromFrame,
+			};
+			captureTarget?.setPointerCapture(event.pointerId);
+		},
+		[],
+	);
 
 	const beginWorldPan = (event: ReactPointerEvent<HTMLDivElement>) => {
-		if (event.pointerType === "mouse" && event.button !== 0) return;
-		worldPanRef.current = {
-			pointerId: event.pointerId,
-			startX: event.clientX,
-			startY: event.clientY,
-			startScroll: event.currentTarget.scrollLeft,
-			dragged: false,
-		};
-		event.currentTarget.setPointerCapture(event.pointerId);
+		startWorldPan(event.nativeEvent, event.currentTarget);
 	};
 
-	const moveWorldPan = (event: ReactPointerEvent<HTMLDivElement>) => {
+	const moveWorldPanPointer = useCallback((event: PointerEvent) => {
 		const pan = worldPanRef.current;
-		if (!pan || pan.pointerId !== event.pointerId) return;
-		const delta = event.clientX - pan.startX;
+		const viewport = viewportRef.current;
+		if (!pan || pan.pointerId !== event.pointerId || !viewport) return;
+		const delta = event.screenX - pan.startX;
 		if (!pan.dragged && Math.abs(delta) > 3) {
 			pan.dragged = true;
 			setIsPanningWorld(true);
 		}
 		if (pan.dragged) {
 			event.preventDefault();
-			event.currentTarget.scrollLeft = pan.startScroll - delta;
+			viewport.scrollLeft = pan.startScroll - delta;
 		}
+	}, []);
+
+	const moveWorldPan = (event: ReactPointerEvent<HTMLDivElement>) => {
+		moveWorldPanPointer(event.nativeEvent);
 	};
 
-	const endWorldPan = (event: ReactPointerEvent<HTMLDivElement>) => {
-		const pan = worldPanRef.current;
-		if (pan?.pointerId !== event.pointerId) return;
-		worldPanRef.current = null;
-		setIsPanningWorld(false);
-		if (event.currentTarget.hasPointerCapture(event.pointerId))
-			event.currentTarget.releasePointerCapture(event.pointerId);
-		if (
-			!playbackOnly &&
-			!embedOnly &&
-			event.type === "pointerup" &&
-			!pan.dragged &&
-			Math.hypot(event.clientX - pan.startX, event.clientY - pan.startY) <= 3
-		) {
-			const frame = frameRef.current;
-			if (frame) {
-				const rect = frame.getBoundingClientRect();
-				const definitions = worldDefinitionsRef.current;
-				const element = worldElementAtPoint(
-					frame.contentDocument,
-					definitions,
-					event.clientX - rect.left,
-					event.clientY - rect.top,
-				);
-				setWorldSelection(
-					element
-						? {
+	const endWorldPanPointer = useCallback(
+		(event: PointerEvent, selectWorld: boolean) => {
+			const pan = worldPanRef.current;
+			if (pan?.pointerId !== event.pointerId) return;
+			worldPanRef.current = null;
+			setIsPanningWorld(false);
+			if (pan.captureTarget?.hasPointerCapture(event.pointerId))
+				pan.captureTarget.releasePointerCapture(event.pointerId);
+			if (
+				selectWorld &&
+				!playbackOnly &&
+				!embedOnly &&
+				event.type === "pointerup" &&
+				!pan.dragged &&
+				Math.hypot(event.screenX - pan.startX, event.clientY - pan.startY) <= 3
+			) {
+				const frame = frameRef.current;
+				if (frame) {
+					const rect = frame.getBoundingClientRect();
+					const definitions = worldDefinitionsRef.current;
+					const element = worldElementAtPoint(
+						frame.contentDocument,
+						definitions,
+						event.clientX - rect.left,
+						event.clientY - rect.top,
+					);
+					setWorldSelection(
+						element
+							? {
 								levelId: level.levelId,
 								source: html,
 								index: Array.from(definitions.keys()).indexOf(element),
 							}
-						: null,
-				);
+							: null,
+					);
+				}
 			}
-		}
-		if (pan.dragged && modeRef.current === "running" && viewportRef.current) {
-			const view = viewportRef.current;
-			const targetScroll = Math.max(
-				0,
-				Math.min(
-					worldWidth - view.clientWidth,
-					physicsRef.current.x - view.clientWidth * 0.34,
-				),
-			);
-			view.scrollLeft = targetScroll;
-		}
+			const viewport = viewportRef.current;
+			if (pan.dragged && modeRef.current === "running" && viewport) {
+				const targetScroll = Math.max(
+					0,
+					Math.min(
+						worldWidth - viewport.clientWidth,
+						physicsRef.current.x - viewport.clientWidth * 0.34,
+					),
+				);
+				viewport.scrollLeft = targetScroll;
+			}
+		},
+		[embedOnly, html, level.levelId, playbackOnly, worldWidth],
+	);
+
+	const endWorldPan = (event: ReactPointerEvent<HTMLDivElement>) => {
+		endWorldPanPointer(event.nativeEvent, true);
 	};
 
+	useEffect(() => {
+		if (!frameReady) return;
+		const frameWindow = frameRef.current?.contentWindow;
+		if (!frameWindow) return;
+		const beginFramePan = (event: PointerEvent) => {
+			const target = event.target;
+			if (
+				adminPreview &&
+				target &&
+				"nodeType" in target &&
+				target.nodeType === 1 &&
+				(target as Element).closest("[data-admin-index]")
+			)
+				return;
+			startWorldPan(event, undefined, true);
+		};
+		const moveFramePan = (event: PointerEvent) => {
+			const pan = worldPanRef.current;
+			if (!pan?.fromFrame) return;
+			moveWorldPanPointer(event);
+			if (pan.dragged) event.stopPropagation();
+		};
+		const endFramePan = (event: PointerEvent) => {
+			const pan = worldPanRef.current;
+			if (!pan?.fromFrame) return;
+			if (pan.dragged) {
+				event.preventDefault();
+				event.stopPropagation();
+			}
+			endWorldPanPointer(event, false);
+		};
+		const moveFramePanFromParent = (event: PointerEvent) => {
+			const pan = worldPanRef.current;
+			if (!pan?.fromFrame) return;
+			moveWorldPanPointer(event);
+			if (pan.dragged) {
+				event.preventDefault();
+				event.stopPropagation();
+			}
+		};
+		const endFramePanFromParent = (event: PointerEvent) => {
+			const pan = worldPanRef.current;
+			if (!pan?.fromFrame) return;
+			if (pan.dragged) {
+				event.preventDefault();
+				event.stopPropagation();
+			}
+			endWorldPanPointer(event, false);
+		};
+		frameWindow.addEventListener("pointerdown", beginFramePan, true);
+		frameWindow.addEventListener("pointermove", moveFramePan, true);
+		frameWindow.addEventListener("pointerup", endFramePan, true);
+		frameWindow.addEventListener("pointercancel", endFramePan, true);
+		window.addEventListener("pointermove", moveFramePanFromParent, true);
+		window.addEventListener("pointerup", endFramePanFromParent, true);
+		window.addEventListener("pointercancel", endFramePanFromParent, true);
+		return () => {
+			frameWindow.removeEventListener("pointerdown", beginFramePan, true);
+			frameWindow.removeEventListener("pointermove", moveFramePan, true);
+			frameWindow.removeEventListener("pointerup", endFramePan, true);
+			frameWindow.removeEventListener("pointercancel", endFramePan, true);
+			window.removeEventListener("pointermove", moveFramePanFromParent, true);
+			window.removeEventListener("pointerup", endFramePanFromParent, true);
+			window.removeEventListener("pointercancel", endFramePanFromParent, true);
+		};
+	}, [
+		adminPreview,
+		endWorldPanPointer,
+		frameReady,
+		moveWorldPanPointer,
+		startWorldPan,
+	]);
 	const scrollMaximum = Math.max(0, worldWidth - visibleWorldWidth);
 	const scrollbarThumbWidth =
 		worldWidth > 0
@@ -2140,6 +2413,9 @@ function RunnerCampaignGame({
 	);
 	const pinSplit = cssPinned;
 	const nextCampaignLevel = nextVisibleLevel(navigationLevels, level.levelId);
+	const statusMessage = restrictionWarnings.length
+		? `${complete && restrictionViolations.length ? "This solution is not accepted. " : ""}${restrictionWarnings.join(" ")} ${message}`
+		: message;
 	const viewportStyle = {
 		"--world-width": `${worldWidth}px`,
 		"--sky-shift": `${scrollPosition * 0.94}px`,
@@ -2183,85 +2459,90 @@ function RunnerCampaignGame({
 						</span>
 						<span>{formatRunTime(seconds)}</span>
 					</header>
-				) : (
-					!playbackOnly && (
-						<header className={styles.hud}>
-							<a href="/" className={styles.brand}>
-								<img
-									src={withContentVersion(
-										`${ASSET_BASE}/gem.png`,
-										level.contentVersion,
-									)}
-									alt=""
-								/>
-								<span>GEM RUNNER</span>
-							</a>
-							<div className={styles.hudStat}>
-								<img
-									src={withContentVersion(
-										`${ASSET_BASE}/gem.png`,
-										level.contentVersion,
-									)}
-									alt=""
-								/>
-								<span>{gems} gems</span>
-							</div>
-							<div className={styles.hudStat}>
-								<span className={styles.hearts}>
-									{Array.from(
-										{ length: level.options.maxLives },
-										(_, index) => (
-											<span
-												key={index}
-												className={
-													index < lives ? styles.heart : styles.heartLost
-												}
-											>
-												♥
-											</span>
-										),
-									)}
-								</span>
-								<span>{lives}</span>
-							</div>
-							<div className={styles.hudStat}>
-								<span>◷</span>
-								<span>{formatRunTime(seconds)}</span>
-							</div>
-							<div className={styles.hudActions}>
-								{showLocalAdminLink && (
-									<a
-										className={styles.adminLink}
-										href={adminLevelPath(locale, level)}
-									>
-										Admin
-										<svg
-											aria-hidden="true"
-											viewBox="0 0 16 16"
-											width="14"
-											height="14"
-											fill="none"
-										>
-											<path
-												d="M3 8h9m-4-4 4 4-4 4"
-												stroke="currentColor"
-												strokeWidth="1.8"
-												strokeLinecap="round"
-												strokeLinejoin="round"
-											/>
-										</svg>
-									</a>
-								)}
-							</div>
-						</header>
-					)
-				)}
+				) : null}
 
 				<section
 					className={styles.gameStageSection}
 					aria-label="Playable level"
 					data-tour="world"
 				>
+					{!embedOnly && (
+						<div className={styles.worldHud}>
+							{(!playbackOnly || adminPreview) && (
+								<div className={styles.worldHudGroup}>
+									<div className={styles.worldHudStat} aria-label={`${lives} lives remaining`}>
+										<span className={styles.hearts} aria-hidden="true">
+											{Array.from({ length: level.options.maxLives }, (_, index) => (
+												<span key={index} className={index < lives ? styles.heart : styles.heartLost}>♥</span>
+											))}
+										</span>
+										<span>{lives}</span>
+									</div>
+									<div className={styles.worldHudStat}>
+										<img src={withContentVersion(`${ASSET_BASE}/gem.png`, level.contentVersion)} alt="" />
+										<span>{gems} gems</span>
+									</div>
+								</div>
+							)}
+							<div className={styles.stageToolbar}>
+								<button
+									type="button"
+									className={styles.scrollArrow}
+									aria-label="Scroll left"
+									onClick={() =>
+										viewportRef.current?.scrollBy({
+											left: -220,
+											behavior: "smooth",
+										})
+									}
+								>
+									‹
+								</button>
+								<div
+									className={styles.scrollTrack}
+									ref={scrollbarRef}
+									role="group"
+									onPointerDown={jumpToScrollbarPosition}
+									aria-label="World scroll position"
+								>
+									<div
+										className={styles.scrollThumb}
+										role="slider"
+										aria-label="Scroll level"
+										aria-orientation="horizontal"
+										aria-valuemin={0}
+										aria-valuemax={scrollMaximum}
+										aria-valuenow={Math.round(scrollPosition)}
+										aria-valuetext={`${Math.round(scrollPosition)} of ${scrollMaximum} pixels`}
+										tabIndex={0}
+										style={{
+											width: `${scrollbarThumbWidth}%`,
+											left: `${scrollbarThumbLeft}%`,
+										}}
+										onPointerDown={beginScrollbarThumbDrag}
+										onPointerMove={moveScrollbarThumbDrag}
+										onPointerUp={endScrollbarThumbDrag}
+										onPointerCancel={endScrollbarThumbDrag}
+										onKeyDown={handleScrollbarKeyDown}
+									/>
+								</div>
+								<button
+									type="button"
+									className={styles.scrollArrow}
+									aria-label="Scroll right"
+									onClick={() =>
+										viewportRef.current?.scrollBy({
+											left: 220,
+											behavior: "smooth",
+										})
+									}
+								>
+									›
+								</button>
+							</div>
+							{(!playbackOnly || adminPreview) && runMode !== "ready" && <div className={styles.worldHudStat} aria-label={`Elapsed time ${formatRunTime(seconds)}`}>◷ {formatRunTime(seconds)}</div>}
+						</div>
+					)}
 					<div
 						className={styles.stageViewport}
 						ref={viewportRef}
@@ -2272,6 +2553,7 @@ function RunnerCampaignGame({
 						onPointerCancel={endWorldPan}
 					>
 						<div
+							ref={stageCanvasRef}
 							className={styles.stageCanvas}
 							data-background={showBackground}
 							style={viewportStyle}
@@ -2348,6 +2630,16 @@ function RunnerCampaignGame({
 									alt=""
 								/>
 							</div>
+							<img
+								ref={fireballRef}
+								className={styles.teleportFireball}
+								src={withContentVersion(
+									`${ASSET_BASE}/fire-ball.png`,
+									level.contentVersion,
+								)}
+								alt=""
+								aria-hidden="true"
+							/>
 							{!embedOnly && (
 								<RunnerWorldInspection
 									key={html}
@@ -2359,64 +2651,6 @@ function RunnerCampaignGame({
 							)}
 						</div>
 					</div>
-					{!embedOnly && (
-						<div className={styles.stageToolbar}>
-							<button
-								type="button"
-								className={styles.scrollArrow}
-								aria-label="Scroll left"
-								onClick={() =>
-									viewportRef.current?.scrollBy({
-										left: -220,
-										behavior: "smooth",
-									})
-								}
-							>
-								‹
-							</button>
-							<div
-								className={styles.scrollTrack}
-								ref={scrollbarRef}
-								role="group"
-								onPointerDown={jumpToScrollbarPosition}
-								aria-label="World scroll position"
-							>
-								<div
-									className={styles.scrollThumb}
-									role="slider"
-									aria-label="Scroll level"
-									aria-orientation="horizontal"
-									aria-valuemin={0}
-									aria-valuemax={scrollMaximum}
-									aria-valuenow={Math.round(scrollPosition)}
-									aria-valuetext={`${Math.round(scrollPosition)} of ${scrollMaximum} pixels`}
-									tabIndex={0}
-									style={{
-										width: `${scrollbarThumbWidth}%`,
-										left: `${scrollbarThumbLeft}%`,
-									}}
-									onPointerDown={beginScrollbarThumbDrag}
-									onPointerMove={moveScrollbarThumbDrag}
-									onPointerUp={endScrollbarThumbDrag}
-									onPointerCancel={endScrollbarThumbDrag}
-									onKeyDown={handleScrollbarKeyDown}
-								/>
-							</div>
-							<button
-								type="button"
-								className={styles.scrollArrow}
-								aria-label="Scroll right"
-								onClick={() =>
-									viewportRef.current?.scrollBy({
-										left: 220,
-										behavior: "smooth",
-									})
-								}
-							>
-								›
-							</button>
-						</div>
-					)}
 				</section>
 
 				{playbackOnly &&
@@ -2545,6 +2779,7 @@ function RunnerCampaignGame({
 									}}
 								>
 									<PresentationPreview
+										wide
 										source={applyNameTemplate(
 											learningTab === "objective"
 												? level.objectiveHtml
@@ -2577,6 +2812,8 @@ function RunnerCampaignGame({
 								)}
 								{utilityTab === "rules" && (
 									<LevelRulesPanel
+										allowedSelectors={level.restrictions.allowedSelectors ?? []}
+										allowedProperties={level.restrictions.allowedProperties ?? []}
 										forbiddenSelectors={level.restrictions.forbiddenSelectors}
 										forbiddenProperties={level.restrictions.forbiddenProperties}
 										readonlyHtml={level.restrictions.readonlyHtml}
@@ -2686,21 +2923,9 @@ function RunnerCampaignGame({
 								) : (
 									renderMonaco(editorTab)
 								)}
-								<div
-									className={styles.gameMessage}
-									role="status"
-									aria-live="polite"
-								>
-									<span
-										className={
-											restrictionWarnings.length
-												? styles.errorDot
-												: styles.readyDot
-										}
-									/>
-									{restrictionWarnings.length
-										? `${complete && restrictionViolations.length ? "This solution is not accepted. " : ""}${restrictionWarnings.join(" ")}`
-										: message}
+								<div className={styles.gameMessage} role="status" aria-live="polite" title={statusMessage}>
+									<span className={restrictionWarnings.length ? styles.errorDot : styles.readyDot} aria-hidden="true" />
+									<span className={styles.gameMessageText}>{statusMessage}</span>
 								</div>
 							</section>
 						}
@@ -2735,7 +2960,7 @@ function RunnerCampaignGame({
 										? `You reached the portal, but this solution breaks the level rules. ${winRejections.join(" ")} Fix it and run again.`
 										: endOverlay === "death"
 											? lives <= 0
-												? "You ran out of lives. Reset the level to try again."
+												? `${deathCause ? `${deathCause}. ` : ""}You ran out of lives. Reset the level to try again.`
 												: "You fell into the kill zone. Restart the level to try again."
 											: nextCampaignLevel
 												? `Level complete! ${levelTitleLabel(nextCampaignLevel)} is waiting for you.`
@@ -3536,11 +3761,15 @@ export function CodeTabsNav({
 }
 
 export function LevelRulesPanel({
+	allowedSelectors = [],
+	allowedProperties = [],
 	forbiddenSelectors,
 	forbiddenProperties,
 	readonlyHtml,
 	readonlyCss,
 }: {
+	allowedSelectors?: string[];
+	allowedProperties?: string[];
 	forbiddenSelectors: string[];
 	forbiddenProperties: string[];
 	readonlyHtml?: boolean;
@@ -3549,13 +3778,18 @@ export function LevelRulesPanel({
 	return (
 		<section className={styles.computedInspector}>
 			<h2>Rules</h2>
-			{forbiddenSelectors.length === 0 &&
+			{allowedSelectors.length === 0 &&
+			allowedProperties.length === 0 &&
+			forbiddenSelectors.length === 0 &&
 			forbiddenProperties.length === 0 &&
 			!readonlyHtml &&
 			!readonlyCss ? (
 				<p>Nothing is prohibited in this level.</p>
 			) : (
 				<>
+					{allowedSelectors.length > 0 && <><p>Only these exact selectors are allowed:</p><ul className={styles.rulesList}>{allowedSelectors.map((rule) => <li key={rule}><code>{rule}</code></li>)}</ul></>}
+					{allowedProperties.length > 0 && <><p>Only these CSS properties or values are allowed:</p><ul className={styles.rulesList}>{allowedProperties.map((rule) => <li key={rule}><code>{rule}</code></li>)}</ul></>}
+					{(allowedSelectors.length > 0 || allowedProperties.length > 0) && <p>CSS at-rules and escapes are not allowed; selector allowlists also reject nested rules. Editable HTML cannot contain inline styles, stylesheets, or embedded documents.</p>}
 					{forbiddenSelectors.length > 0 && (
 						<>
 							<p>These selectors are not allowed:</p>

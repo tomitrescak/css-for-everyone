@@ -1,0 +1,26 @@
+schemaVersion: 1
+levelId: 03-01-comment-cave
+learningObjectives:
+  - Identify where a CSS comment starts and ends.
+  - Close an unfinished comment to restore a following CSS rule.
+kind: runner
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 6
+  htmlBudget: 0
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: true
+  readonlyCss: false
+  allowedSelectors: []
+  allowedProperties: []

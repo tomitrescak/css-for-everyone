@@ -1,0 +1,19 @@
+.level {
+  padding: 16px;
+}
+
+div {
+  padding: 8px;
+}
+
+p {
+  color: #234c60;
+}
+
+.event-card {
+  background-color: #e4d7f4;
+}
+
+#featured-event {
+  border: 4px solid #6b2b72;
+}

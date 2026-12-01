@@ -1,0 +1,4 @@
+/* The generated gem artwork is a pickup, not an extra platform. */
+.gem[data-runner-gem-overlay] > .tile-art {
+  border-top: 0;
+}

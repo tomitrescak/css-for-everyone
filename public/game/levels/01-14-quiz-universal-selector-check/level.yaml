@@ -1,0 +1,112 @@
+schemaVersion: 1
+levelId: 01-14-quiz-universal-selector-check
+learningObjectives:
+  - Predict which nested and unrelated elements match the universal selector.
+  - Compare universal, type, and class selector matches in a web page.
+  - Predict and choose matches for selectors grouped in one CSS rule.
+kind: quiz
+quiz:
+  instructions: Choose one answer for each question. Each change starts from the original example. Check your answer for feedback.
+  example:
+    title: Library opening notice
+    description: The HTML shows a library notice and a separate returns message. The CSS draws outlines around matching elements.
+    html: |
+      <section class="card">
+        <h1>Library hours</h1>
+        <p class="notice">Open <strong>today</strong>.</p>
+      </section>
+      <p>Returns box outside.</p>
+    css: |
+      * {
+        outline: 2px solid teal;
+      }
+  questions:
+    - prompt: In the original example, which of the elements shown in the HTML does the `*` rule match?
+      choices:
+        - Only the section and its heading.
+        - Only the two paragraphs.
+        - The section, heading, both paragraphs, and strong element.
+      answer: 2
+      explanation: The universal selector `*` matches every element shown, including the nested `strong` and the separate paragraph. In the complete preview document it also matches elements such as `html` and `body`.
+    - prompt: In the original HTML, which element directly contains the word `today`?
+      choices:
+        - The `strong` element inside the notice paragraph.
+        - The separate returns paragraph.
+        - The `h1` heading.
+      answer: 0
+      explanation: The word `today` is inside `strong`, which is nested inside the notice paragraph. Both `strong` and its paragraph match `*`.
+    - prompt: "Starting from the original, replace `*` with `p`, keeping the outline declaration. Among the elements shown in the HTML, which receive their own outline from this rule?"
+      choices:
+        - Both paragraphs, but not the section, heading, or strong element.
+        - Only the notice paragraph and its strong element.
+        - Every element shown in the HTML.
+      answer: 0
+      explanation: The type selector `p` matches both paragraphs, including the separate returns message. It does not match the section, heading, or nested `strong`, so those elements do not get their own outline from this rule.
+      explanationExample:
+        css: |
+          p {
+            outline: 2px solid teal;
+          }
+    - prompt: "Starting from the original, replace `*` with `.notice`, keeping the outline declaration. Among the elements shown in the HTML, which receive their own outline from this rule?"
+      choices:
+        - Both paragraphs, because both use the `p` tag.
+        - Only the paragraph with `class="notice"`.
+        - The notice paragraph and its nested strong element.
+      answer: 1
+      explanation: >-
+        `.notice` matches the paragraph with that class, not the separate paragraph or the nested `strong`, which has no class. Only the matching paragraph gets its own outline from this rule.
+      explanationExample:
+        css: |
+          .notice {
+            outline: 2px solid teal;
+          }
+    - prompt: 'Starting from the original, add `<small>Holiday hours vary.</small>` inside the section after the notice paragraph and add `<div>Ask at the desk.</div>` after the returns paragraph. Keep the original CSS. Which of the two new elements does the rule match?'
+      choices:
+        - Only the nested small element.
+        - Only the separate div element.
+        - Both new elements.
+      answer: 2
+      explanation: >-
+        `*` matches both new elements regardless of tag or class: the `small` nested in the section and the separate `div`. The original elements still match too.
+      explanationExample:
+        html: |
+          <section class="card">
+            <h1>Library hours</h1>
+            <p class="notice">Open <strong>today</strong>.</p>
+            <small>Holiday hours vary.</small>
+          </section>
+          <p>Returns box outside.</p>
+          <div>Ask at the desk.</div>
+    - prompt: "Starting from the original, replace `*` with a grouped selector. Which choice gives the heading and the notice paragraph their own outlines, but not the nested strong element or the separate returns paragraph? Keep the outline declaration unchanged."
+      choices:
+        - "`h1, p`"
+        - "`h1, .notice`"
+        - "`.notice, strong`"
+      answer: 1
+      explanation: >-
+        `h1, .notice` groups two selectors sharing the outline declaration. `h1` matches the heading and `.notice` matches the notice paragraph. Neither selector matches the nested `strong` or the separate returns paragraph. `h1, p` also matches the returns paragraph; `.notice, strong` matches the strong element instead of the heading.
+      explanationExample:
+        css: |
+          h1, .notice {
+            outline: 2px solid teal;
+          }
+    - prompt: "Starting from the original, replace `*` with `strong, p`, keeping the outline declaration. Among the elements shown in the HTML, which receive their own outline from this grouped rule?"
+      choices:
+        - Only the strong element and the notice paragraph.
+        - The heading and both paragraphs, but not the strong element.
+        - The strong element and both paragraphs, but not the heading or section.
+      answer: 2
+      explanation: >-
+        The comma lets `strong` and `p` share the outline declaration. `strong` matches the nested element, and `p` matches both the notice and returns paragraphs. Neither selector matches the heading or section.
+      explanationExample:
+        css: |
+          strong, p {
+            outline: 2px solid teal;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 90
+  htmlBudget: 100
+  cssBudget: 40

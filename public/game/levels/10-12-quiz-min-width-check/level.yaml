@@ -1,0 +1,120 @@
+schemaVersion: 1
+levelId: 10-12-quiz-min-width-check
+kind: quiz
+learningObjectives:
+  - Predict a width chosen by min() from a percentage of the parent and a fixed pixel limit.
+quiz:
+  instructions: Choose one answer for each question. Each change starts from the original example. Check your answer for feedback.
+  example:
+    title: A library notice
+    description: The notice sits in a shelf with no padding or border. Its width includes its own padding and border.
+    html: |
+      <div class="shelf">
+        <div class="notice">Library hours: 9 to 5</div>
+      </div>
+    css: |
+      .shelf {
+        width: 240px;
+        padding: 0;
+        border: 0;
+        background: #dce8f0;
+      }
+      .notice {
+        box-sizing: border-box;
+        width: min(100%, 300px);
+        padding: 10px;
+        border: 2px solid #26485c;
+        background: #fff3c4;
+        color: #172f3b;
+      }
+  questions:
+    - prompt: In the original example, what is the content width of the notice's parent, `.shelf`?
+      choices:
+        - 240px
+        - 300px
+        - 540px
+      answer: 0
+      explanation: "The shelf has `width: 240px` and no padding or border, so its content width is 240px."
+    - prompt: In the original notice rule, what width does `100%` represent?
+      choices:
+        - 100px
+        - 240px, the shelf's content width
+        - 300px, the fixed limit
+      answer: 1
+      explanation: The notice's `100%` refers to its containing block, the shelf's 240px content width. The other value, `300px`, is fixed.
+    - prompt: "Change only `.shelf` to `width: 400px`. How wide is the notice, including its padding and border?"
+      choices:
+        - 240px
+        - 300px
+        - 400px
+      answer: 1
+      explanation: "`100%` is now 400px, so `min(100%, 300px)` chooses the smaller 300px. With `border-box`, that width includes the notice's padding and border; 100px of the shelf remains beside it."
+      explanationExample:
+        css: |
+          .shelf {
+            width: 400px;
+            padding: 0;
+            border: 0;
+            background: #dce8f0;
+          }
+          .notice {
+            box-sizing: border-box;
+            width: min(100%, 300px);
+            padding: 10px;
+            border: 2px solid #26485c;
+            background: #fff3c4;
+            color: #172f3b;
+          }
+    - prompt: "Change only `.shelf` to `width: 300px`. How wide is the notice, including its padding and border?"
+      choices:
+        - 240px, because the original width stays in force
+        - 300px, because both values in `min()` are equal
+        - 600px, because the values are added together
+      answer: 1
+      explanation: "`100%` of the shelf is 300px, equal to the fixed 300px. Either value gives the same 300px width; `min()` does not add them. The notice fills the shelf."
+      explanationExample:
+        css: |
+          .shelf {
+            width: 300px;
+            padding: 0;
+            border: 0;
+            background: #dce8f0;
+          }
+          .notice {
+            box-sizing: border-box;
+            width: min(100%, 300px);
+            padding: 10px;
+            border: 2px solid #26485c;
+            background: #fff3c4;
+            color: #172f3b;
+          }
+    - prompt: "Starting from the original, change `.shelf` to `width: 400px` and change the notice width to `min(50%, 300px)`. How wide is the notice, including its padding and border?"
+      choices:
+        - 200px
+        - 300px
+        - 400px
+      answer: 0
+      explanation: "`50%` of the 400px shelf is 200px. That is smaller than the fixed 300px, so `min()` gives the notice a 200px border-box width."
+      explanationExample:
+        css: |
+          .shelf {
+            width: 400px;
+            padding: 0;
+            border: 0;
+            background: #dce8f0;
+          }
+          .notice {
+            box-sizing: border-box;
+            width: min(50%, 300px);
+            padding: 10px;
+            border: 2px solid #26485c;
+            background: #fff3c4;
+            color: #172f3b;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 90
+  htmlBudget: 0
+  cssBudget: 0

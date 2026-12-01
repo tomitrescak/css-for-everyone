@@ -1,0 +1,5 @@
+/* The shared teleport style sets white; restore inheritance for this route. */
+.block.teleport { color: inherit; }
+.route-teal { color: teal; }
+.route-navy { color: navy; }
+.route-purple { color: purple; }

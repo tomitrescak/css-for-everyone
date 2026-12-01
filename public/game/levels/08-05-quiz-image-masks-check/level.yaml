@@ -1,0 +1,131 @@
+schemaVersion: 1
+levelId: 08-05-quiz-image-masks-check
+kind: quiz
+learningObjectives:
+  - Predict the visible edge of the taught alpha mask on an image.
+  - Distinguish the effects of a mask, a grayscale filter, and a background color.
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example. Check your answer to see the explanation.
+  example:
+    title: Garden postcard
+    description: A local illustration sits on a pale garden card. Start each question from this original example.
+    html: |
+      <article class="card">
+        <h1>Garden postcard</h1>
+        <img class="photo"
+          src="/game/levels/08-05-quiz-image-masks-check/garden.svg"
+          alt="A yellow sun above green hills">
+        <p>A view from the garden.</p>
+      </article>
+    css: |
+      .card {
+        max-width: 320px;
+        padding: 16px;
+        background-color: #e7f4df;
+        color: #20331e;
+      }
+      .photo {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+  questions:
+    - prompt: In the original HTML, which element has the `photo` class?
+      choices:
+        - The image.
+        - The heading.
+        - The article.
+      answer: 0
+      explanation: The `<img>` has `class="photo"`, so the `.photo` rule selects the image.
+    - prompt: In the original example, what does the `.card` rule's `background-color` set?
+      choices:
+        - The card's pale background, visible around the image.
+        - The colors inside the image file.
+        - The heading's text color.
+      answer: 0
+      explanation: '`background-color` paints the card surface behind its content. It does not recolor the image file or set the heading text color.'
+    - prompt: >-
+        Starting from the original, add `mask-image: linear-gradient(to right, black, transparent);`
+        to `.photo`. In this alpha mask, which edge of the picture fades away?
+      choices:
+        - The right edge.
+        - The left edge.
+        - Neither edge; the image becomes grayscale instead.
+      answer: 0
+      explanation: >-
+        This is the rightward alpha mask shown in Invisible Is Not Gone: opaque
+        black reveals the left end and transparent hides the right end, with a fade
+        between. The source image file is unchanged. A visual mask is not a way
+        to remove sensitive content, and it does not provide meaningful alternative
+        text: the HTML image still needs an appropriate `alt` description.
+      explanationExample:
+        css: |
+          .card {
+            max-width: 320px;
+            padding: 16px;
+            background-color: #e7f4df;
+            color: #20331e;
+          }
+          .photo {
+            display: block;
+            width: 100%;
+            height: auto;
+            mask-image: linear-gradient(to right, black, transparent);
+          }
+    - prompt: >-
+        Starting from the original, add `filter: grayscale(100%);` to `.photo`.
+        What happens to the picture and its source file?
+      choices:
+        - The displayed picture becomes grayscale; its source file stays unchanged.
+        - Its right edge fades away; its source file stays unchanged.
+        - The source image file is permanently changed to grayscale.
+      answer: 0
+      explanation: >-
+        `filter: grayscale(100%)` makes the rendered picture grayscale without
+        editing its source file. Unlike the taught mask, this filter changes its
+        colors rather than fading the right edge.
+      explanationExample:
+        css: |
+          .card {
+            max-width: 320px;
+            padding: 16px;
+            background-color: #e7f4df;
+            color: #20331e;
+          }
+          .photo {
+            display: block;
+            width: 100%;
+            height: auto;
+            filter: grayscale(100%);
+          }
+    - prompt: >-
+        Starting from the original, change only `.card`'s `background-color` to
+        `#dcecff`. What changes?
+      choices:
+        - The card surface becomes pale blue; the picture stays colored and unfaded.
+        - The picture becomes pale blue and fades at the right edge.
+        - The picture becomes grayscale; the card surface stays pale green.
+      answer: 0
+      explanation: >-
+        The card's background color paints its surface pale blue. It is not a
+        mask or a filter, so it neither fades nor turns the image grayscale.
+      explanationExample:
+        css: |
+          .card {
+            max-width: 320px;
+            padding: 16px;
+            background-color: #dcecff;
+            color: #20331e;
+          }
+          .photo {
+            display: block;
+            width: 100%;
+            height: auto;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 90
+  htmlBudget: 0
+  cssBudget: 0

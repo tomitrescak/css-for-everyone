@@ -1,0 +1,106 @@
+schemaVersion: 1
+levelId: 11-02-quiz-depth-check
+kind: quiz
+learningObjectives:
+  - Identify parent perspective and a child's vertical-axis rotation.
+  - Predict changes to a decorative tile's depth effect and matching elements.
+  - Distinguish a visual decoration from the flat bridge's supporting border.
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 90
+  htmlBudget: 0
+  cssBudget: 0
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example. Check your answer for feedback.
+  example:
+    title: Festival announcement
+    description: A decorative tile sits above the event information.
+    html: |
+      <div class="scene">
+        <div class="tile" aria-hidden="true"></div>
+      </div>
+      <p>Festival events: Saturday</p>
+    css: |
+      .scene {
+        width: 150px;
+        perspective: 500px;
+      }
+      .tile {
+        width: 150px;
+        height: 70px;
+        background: #315a9b;
+        transform: rotateY(35deg);
+      }
+  questions:
+    - prompt: In the original example, which element has the viewing distance for the tilted child?
+      choices:
+        - "`.scene`, the tile's parent."
+        - "`.tile`, the tilted child."
+        - The event-information paragraph.
+      answer: 0
+      explanation: "`.scene` has `perspective: 500px`, which sets the viewing distance for its transformed child, `.tile`. The paragraph is outside the scene."
+    - prompt: In Depth Detective, which part supports the runner after the bridge is repaired, unlike the decorative tile in this web example?
+      choices:
+        - The tilted decoration, because its visual depth makes it solid.
+        - The separate flat bridge, because it has a nonzero solid top border.
+        - Neither part; a solid top border cannot support the runner.
+      answer: 1
+      explanation: The tilted panel is decoration without a colliding border. The separate flat bridge supports the runner once its top border is nonzero and solid; visual depth alone is not that support.
+    - prompt: >-
+        Change only `.scene` from `perspective: 500px` to `perspective: 250px`. Keep the tile's `rotateY(35deg)`. Compared with the original, what happens to the tile's depth effect?
+      choices:
+        - It becomes stronger.
+        - It becomes weaker.
+        - The tile turns flat because the distance is smaller.
+      answer: 0
+      explanation: The tile keeps its 35-degree turn. A smaller positive perspective distance on its parent exaggerates the projected depth, so 250px makes the effect stronger than 500px.
+      explanationExample:
+        css: |
+          .scene {
+            width: 150px;
+            perspective: 250px;
+          }
+          .tile {
+            width: 150px;
+            height: 70px;
+            background: #315a9b;
+            transform: rotateY(35deg);
+          }
+    - prompt: >-
+        Change only the tile's `rotateY(35deg)` to `rotateY(20deg)`, keeping the parent's `perspective: 500px`. How does the tile turn?
+      choices:
+        - It turns 20 degrees around its vertical axis.
+        - It turns 20 degrees around its horizontal axis.
+        - It becomes a solid object instead of a flat box.
+      answer: 0
+      explanation: "`rotateY(20deg)` turns the tile 20 degrees around its vertical axis. Changing the angle does not change the axis or make the flat tile a solid object; the parent still supplies the viewing distance."
+      explanationExample:
+        css: |
+          .scene {
+            width: 150px;
+            perspective: 500px;
+          }
+          .tile {
+            width: 150px;
+            height: 70px;
+            background: #315a9b;
+            transform: rotateY(20deg);
+          }
+    - prompt: Add a second `<div class="scene"><div class="tile" aria-hidden="true"></div></div>` immediately before the paragraph. Leave the original HTML and CSS otherwise unchanged. Which parts have the tilted decoration's depth effect?
+      choices:
+        - Both tiles, but not the event-information paragraph.
+        - Only the original tile, not the new tile or the paragraph.
+        - Both tiles and the event-information paragraph.
+      answer: 0
+      explanation: Both `.scene` parents get the viewing distance and both `.tile` children get `rotateY(35deg)`. The paragraph is outside both scenes and matches neither rule, so it stays flat.
+      explanationExample:
+        html: |
+          <div class="scene">
+            <div class="tile" aria-hidden="true"></div>
+          </div>
+          <div class="scene">
+            <div class="tile" aria-hidden="true"></div>
+          </div>
+          <p>Festival events: Saturday</p>

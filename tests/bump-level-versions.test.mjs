@@ -7,6 +7,7 @@ import test from "node:test";
 
 const source = process.cwd();
 const indexPath = "public/game/levels/levels.en-US.json";
+const versionPath = "app/level-index-version.ts";
 
 function fixture(t) {
   const root = mkdtempSync(path.join(tmpdir(), "level-hook-"));
@@ -28,6 +29,7 @@ function fixture(t) {
       { id: "examples", levels: [{ id: "demo", version: "release" }] },
     ],
   }, null, 2)}\n`);
+  write(versionPath, "export const LEVEL_INDEX_VERSION = 1;\n");
   write("public/game/levels/first/index.html", "before");
   write("public/game/levels/second/index.css", "before");
   write("public/game/examples/demo/en-US/tutorial.md", "before");
@@ -56,6 +58,7 @@ test("commit bumps only affected levels, including examples, and stages the inde
   assert.equal(index.worlds[0].levels[0].version, "4");
   assert.equal(index.worlds[0].levels[1].version, 9);
   assert.equal(index.worlds[1].levels[0].version, "release-1");
+  assert.equal(f.run("show", `HEAD:${versionPath}`), "export const LEVEL_INDEX_VERSION = 2;\n");
   assert.equal(JSON.parse(f.run("show", `HEAD:${indexPath}`)).worlds[0].levels[0].version, "4");
   assert.equal(f.run("show", "HEAD:public/game/levels/first/index.html"), "staged");
   assert.equal(f.read("public/game/levels/first/index.html"), "unstaged");
@@ -88,11 +91,13 @@ test("retries do not bump twice; the next commit bumps again", (t) => {
   assert.equal(f.hook().status, 0);
   assert.equal(f.hook().status, 0);
   assert.equal(f.index().worlds[0].levels[0].version, "4");
+  assert.equal(f.read(versionPath), "export const LEVEL_INDEX_VERSION = 2;\n");
   f.run("commit", "-qm", "first change");
   f.write("public/game/levels/first/index.html", "changed again");
   f.run("add", "public/game/levels/first/index.html");
   f.run("commit", "-qm", "second change");
   assert.equal(f.index().worlds[0].levels[0].version, "5");
+  assert.equal(f.read(versionPath), "export const LEVEL_INDEX_VERSION = 3;\n");
 });
 
 test("unstaged index edits block the hook without staging or overwriting them", (t) => {
@@ -122,6 +127,7 @@ test("preserves staged index changes and updates every affected locale", (t) => 
   assert.equal(f.index().worlds[0].levels[1].name, "Edited name");
   assert.equal(JSON.parse(f.run("show", `:${indexPath}`)).worlds[0].levels[0].version, "4");
   assert.equal(JSON.parse(f.run("show", `:${otherIndex}`)).worlds[0].levels[0].version, "4");
+  assert.equal(f.run("show", `:${versionPath}`), "export const LEVEL_INDEX_VERSION = 2;\n");
 });
 
 test("deletions and renames bump both affected indexed levels", (t) => {
@@ -143,4 +149,53 @@ test("unrelated and unregistered files do not change the index", (t) => {
   assert.equal(f.hook().status, 0);
   assert.equal(f.read(indexPath), originalIndex);
   assert.equal(f.run("diff", "--cached", "--name-only", "--", indexPath), "");
+  assert.equal(f.read(versionPath), "export const LEVEL_INDEX_VERSION = 1;\n");
+});
+
+test("index-only changes bump the index URL once", (t) => {
+  const f = fixture(t);
+  const index = f.index();
+  index.worlds[0].levels[0].name = "Changed title";
+  f.write(indexPath, `${JSON.stringify(index, null, 2)}\n`);
+  f.run("add", indexPath);
+  assert.equal(f.hook().status, 0);
+  assert.equal(f.hook().status, 0);
+  assert.equal(f.run("show", `:${versionPath}`), "export const LEVEL_INDEX_VERSION = 2;\n");
+});
+
+test("a manually bumped level still bumps the index URL", (t) => {
+  const f = fixture(t);
+  const index = f.index();
+  index.worlds[0].levels[0].version = "99";
+  f.write(indexPath, `${JSON.stringify(index, null, 2)}\n`);
+  f.write("public/game/levels/first/index.html", "changed");
+  f.run("add", indexPath, "public/game/levels/first/index.html");
+  assert.equal(f.hook().status, 0);
+  assert.equal(f.index().worlds[0].levels[0].version, "99");
+  assert.equal(f.run("show", `:${versionPath}`), "export const LEVEL_INDEX_VERSION = 2;\n");
+});
+
+test("unstaged URL version changes block all automatic updates", (t) => {
+  const f = fixture(t);
+  f.write("public/game/levels/first/index.html", "changed");
+  f.run("add", "public/game/levels/first/index.html");
+  f.write(versionPath, "export const LEVEL_INDEX_VERSION = 99;\n");
+  const result = f.hook();
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /unstaged changes/);
+  assert.equal(f.read(versionPath), "export const LEVEL_INDEX_VERSION = 99;\n");
+  assert.equal(f.index().worlds[0].levels[0].version, undefined);
+  assert.equal(f.run("diff", "--cached", "--name-only", "--", indexPath), "");
+});
+
+
+test("missing staged URL version fails before changing indexes", (t) => {
+  const f = fixture(t);
+  f.run("rm", "--cached", versionPath);
+  f.write("public/game/levels/first/index.html", "changed");
+  f.run("add", "public/game/levels/first/index.html");
+  const result = f.hook();
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Stage it before committing/);
+  assert.equal(f.index().worlds[0].levels[0].version, undefined);
 });

@@ -1,0 +1,28 @@
+main.level {
+  width: 480px;
+}
+
+.route {
+  position: relative;
+  width: 90px;
+  flex: none;
+  white-space: nowrap;
+  font-size: 0;
+  line-height: 0;
+}
+
+.panel,
+.route > .block {
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.panel {
+  width: 200px;
+  height: 20px;
+  background: #315568;
+}
+
+.panel .bridge {
+  width: 90px;
+}

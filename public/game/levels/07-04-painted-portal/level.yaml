@@ -1,0 +1,27 @@
+schemaVersion: 1
+levelId: 07-04-painted-portal
+kind: runner
+learningObjectives:
+  - Identify the computed background color beneath a decorative background image.
+  - Match a destination's background-color to the start while preserving its image.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 20
+  htmlBudget: 77
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  allowedSelectors:
+    - ".block.teleport.gem-destination"
+  allowedProperties:
+    - background-color
+  forbiddenSelectors: []
+  forbiddenProperties: []

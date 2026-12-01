@@ -1,0 +1,20 @@
+.route {
+  display: block;
+  position: relative;
+  flex: none;
+  width: 200px;
+  height: 20px;
+}
+
+.route .support {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100px;
+  height: 20px;
+}
+
+.route .bridge {
+  width: 100px;
+  height: 20px;
+}

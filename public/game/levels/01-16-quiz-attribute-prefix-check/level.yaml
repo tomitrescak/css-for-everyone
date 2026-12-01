@@ -1,0 +1,116 @@
+schemaVersion: 1
+levelId: 01-16-quiz-attribute-prefix-check
+kind: quiz
+learningObjectives:
+  - Predict which elements match an attribute-value prefix selector.
+  - Compare prefix, presence, and exact-value selectors for case-sensitive data attributes.
+quiz:
+  instructions: The first two questions use the original example. For each of the last three, apply the stated change independently to the original. Choose one answer and check it for feedback.
+  example:
+    title: Library event notices
+    description: The library marks some event notices with a data-event value. Each question starts from this original example.
+    html: |
+      <h1>Library events</h1>
+      <p data-event="workshop-art">Painting</p>
+      <p data-event="workshop-music">Drumming</p>
+      <p data-event="pre-workshop-art">Art preview</p>
+      <p data-event="Workshop-dance">Dancing</p>
+      <p data-event="">Welcome desk</p>
+      <p>Opening</p>
+    css: |
+      body {
+        color: #222;
+        background: white;
+      }
+      [data-event^="workshop-"] {
+        color: purple;
+      }
+  questions:
+    - prompt: In the original HTML, which notice has no `data-event` attribute?
+      choices:
+        - Welcome desk.
+        - Opening.
+        - Art preview.
+      answer: 1
+      explanation: Opening has no `data-event` attribute. Welcome desk has the attribute with an empty value, and Art preview has a nonempty value.
+    - prompt: In the original example, which notices have purple text?
+      choices:
+        - Painting and Drumming only.
+        - Painting, Drumming, and Dancing.
+        - Painting, Drumming, and Art preview.
+      answer: 0
+      explanation: Painting and Drumming begin with lowercase `workshop-`. Art preview has `pre-` before that text, Dancing begins with uppercase `Workshop-`, and the empty or absent values do not match.
+    - prompt: >-
+        Starting from the original, replace `[data-event^="workshop-"]` with
+        `[data-event="workshop-art"]`, leaving the declaration and HTML unchanged.
+        Which notices now have purple text?
+      choices:
+        - Painting only.
+        - Painting and Art preview.
+        - Painting and Drumming.
+      answer: 0
+      explanation: >-
+        The `=` selector requires the entire value `workshop-art`. Only Painting
+        has that exact value; Art preview has extra text at the beginning and
+        Drumming has a different ending. The other notices do not match either.
+      explanationExample:
+        css: |
+          body {
+            color: #222;
+            background: white;
+          }
+          [data-event="workshop-art"] {
+            color: purple;
+          }
+    - prompt: >-
+        Starting from the original, replace `[data-event^="workshop-"]` with
+        `[data-event]`, leaving the declaration and HTML unchanged. Which notices
+        now have purple text?
+      choices:
+        - Painting and Drumming only.
+        - Painting, Drumming, Art preview, Dancing, and Welcome desk.
+        - All six notices, including Opening.
+      answer: 1
+      explanation: >-
+        `[data-event]` checks for the attribute's presence, not its value. The
+        first five notices have it, including Welcome desk with an empty value.
+        Opening has no `data-event`, so it stays dark.
+      explanationExample:
+        css: |
+          body {
+            color: #222;
+            background: white;
+          }
+          [data-event] {
+            color: purple;
+          }
+    - prompt: >-
+        Starting from the original, change Painting's value to `Workshop-art`
+        and Dancing's value to `workshop-dance`. Leave the other HTML and all
+        CSS unchanged. What happens to their text colors?
+      choices:
+        - Painting becomes dark and Dancing becomes purple.
+        - Painting stays purple and Dancing stays dark.
+        - Both become purple.
+      answer: 0
+      explanation: >-
+        The prefix comparison is case-sensitive for these `data-event` values.
+        `Workshop-art` no longer begins with lowercase `workshop-`, while
+        `workshop-dance` does. Painting loses the purple rule and Dancing gains
+        it; the other notices are unchanged.
+      explanationExample:
+        html: |
+          <h1>Library events</h1>
+          <p data-event="Workshop-art">Painting</p>
+          <p data-event="workshop-music">Drumming</p>
+          <p data-event="pre-workshop-art">Art preview</p>
+          <p data-event="workshop-dance">Dancing</p>
+          <p data-event="">Welcome desk</p>
+          <p>Opening</p>
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

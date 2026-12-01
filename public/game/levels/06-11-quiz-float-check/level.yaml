@@ -1,0 +1,126 @@
+schemaVersion: 1
+levelId: 06-11-quiz-float-check
+kind: quiz
+learningObjectives:
+  - Predict where a left- or right-floated box and following text appear.
+  - Predict how float none and a floated box's width affect surrounding text.
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example. Check your answer for feedback, then finish the quiz.
+  example:
+    title: Community garden notice
+    description: A callout appears before a paragraph in a garden notice. Use the original HTML and CSS for each question.
+    html: |
+      <article class="notice">
+        <div class="callout">Free seeds</div>
+        <p>Visit the community garden this Saturday. Meet local growers, share tips, and take home seeds for your own garden.</p>
+      </article>
+    css: |
+      .notice {
+        width: 280px;
+        min-height: 110px;
+        padding: 8px;
+        background: #edf5eb;
+        color: #172b20;
+        font: 16px/1.35 Arial, sans-serif;
+      }
+      .callout {
+        float: left;
+        width: 90px;
+        padding: 4px;
+        background: #b7e5d7;
+      }
+      .notice p { margin: 0; }
+  questions:
+    - prompt: In the original HTML, which comes first inside the notice?
+      choices:
+        - The Free seeds callout.
+        - The paragraph beginning with Visit.
+        - The callout and paragraph are in separate notices.
+      answer: 0
+      explanation: The `div` containing Free seeds comes before the paragraph inside the same `article`.
+    - prompt: In the original example, where can the first lines of the paragraph appear?
+      choices:
+        - To the right of the callout.
+        - To the left of the callout.
+        - Only above the callout.
+      answer: 0
+      explanation: The callout floats toward the left side of the notice. With room beside it, the following paragraph's first lines wrap on its right.
+    - prompt: "Change only `.callout` from `float: left` to `float: right`. Where do the callout and the first lines of the paragraph appear?"
+      choices:
+        - The callout moves toward the right side; the first lines can wrap on its left.
+        - The callout stays on the left; the first lines wrap on its right.
+        - The callout disappears and the paragraph fills its place.
+      answer: 0
+      explanation: "`float: right` moves the callout toward the right side of the notice. The following text can wrap on its left; floating does not make the callout disappear."
+      explanationExample:
+        css: |
+          .notice {
+            width: 280px;
+            min-height: 110px;
+            padding: 8px;
+            background: #edf5eb;
+            color: #172b20;
+            font: 16px/1.35 Arial, sans-serif;
+          }
+          .callout {
+            float: right;
+            width: 90px;
+            padding: 4px;
+            background: #b7e5d7;
+          }
+          .notice p { margin: 0; }
+    - prompt: "Change only `.callout` from `float: left` to `float: none`. What happens to the paragraph and callout?"
+      choices:
+        - The callout stays visible in normal block flow, and the paragraph starts below it.
+        - The callout floats right, and the paragraph wraps on its left.
+        - The callout disappears, and the paragraph takes its place.
+      answer: 0
+      explanation: "`float: none` stops the callout floating; it does not hide it. The callout is a block before the paragraph, so the paragraph starts below it in normal flow."
+      explanationExample:
+        css: |
+          .notice {
+            width: 280px;
+            min-height: 110px;
+            padding: 8px;
+            background: #edf5eb;
+            color: #172b20;
+            font: 16px/1.35 Arial, sans-serif;
+          }
+          .callout {
+            float: none;
+            width: 90px;
+            padding: 4px;
+            background: #b7e5d7;
+          }
+          .notice p { margin: 0; }
+    - prompt: "Change only `.callout` width from `90px` to `140px`, keeping `float: left` and the notice width unchanged. What happens to the horizontal space beside the callout for the paragraph's first lines?"
+      choices:
+        - It gets smaller; the callout stays on the left.
+        - It gets larger; the callout stays on the left.
+        - It stays the same; the callout moves to the right.
+      answer: 0
+      explanation: The wider callout still floats left, but occupies more of the unchanged notice width. The following text has less horizontal room to the right of the callout before continuing beneath it.
+      explanationExample:
+        css: |
+          .notice {
+            width: 280px;
+            min-height: 110px;
+            padding: 8px;
+            background: #edf5eb;
+            color: #172b20;
+            font: 16px/1.35 Arial, sans-serif;
+          }
+          .callout {
+            float: left;
+            width: 140px;
+            padding: 4px;
+            background: #b7e5d7;
+          }
+          .notice p { margin: 0; }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 100
+  cssBudget: 40

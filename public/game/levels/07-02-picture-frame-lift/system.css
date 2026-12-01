@@ -1,0 +1,20 @@
+.carrier {
+  height: auto;
+}
+
+.photo {
+  display: block;
+  width: auto;
+}
+
+/* Reference height for the 30px solution; this is not a collider. */
+main.level::after {
+  content: "";
+  position: absolute;
+  left: 330px;
+  bottom: 34px;
+  width: 4px;
+  height: 2px;
+  background: cyan;
+  pointer-events: none;
+}

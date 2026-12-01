@@ -1,0 +1,39 @@
+main.level {
+  width: 700px;
+}
+
+.route {
+  position: relative;
+  width: 50px;
+  flex: none;
+  white-space: nowrap;
+  line-height: 0;
+  font-size: 0;
+}
+
+.route .block,
+.carrier {
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.label {
+  white-space: normal;
+  font: 14px/16px monospace;
+}
+
+.bridge {
+  width: 50px;
+}
+
+/* Decoration only: the cyan line marks the landing's intended left edge. */
+.route::after {
+  content: "";
+  position: absolute;
+  left: 50px;
+  bottom: 20px;
+  width: 2px;
+  height: 40px;
+  background: #00ffff;
+  pointer-events: none;
+}

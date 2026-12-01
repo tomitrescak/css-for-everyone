@@ -1,0 +1,138 @@
+schemaVersion: 1
+levelId: 09-14-quiz-flex-alignment-check
+kind: quiz
+learningObjectives:
+  - Identify the main and cross axes of a row or column flex container.
+  - Predict how flex direction and cross-axis alignment affect flex items.
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example. Check your answer to see feedback.
+  example:
+    title: Workshop topic buttons
+    description: Two buttons sit inside a taller, wider workshop topic bar.
+    html: |
+      <div class="topics" dir="ltr">
+        <button type="button">Music</button>
+        <button type="button">Art</button>
+      </div>
+    css: |
+      .topics {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: 240px;
+        height: 160px;
+        border: 2px solid #334e68;
+        background: #eaf3f8;
+      }
+      .topics button {
+        width: 70px;
+        height: 40px;
+        color: #172f42;
+        background: #fff;
+        border: 2px solid #376781;
+      }
+  questions:
+    - prompt: In the original example, which elements are the flex items of `.topics`?
+      choices:
+        - The Music and Art buttons.
+        - The `.topics` element itself.
+        - The words inside the buttons, but not the buttons.
+      answer: 0
+      explanation: The `.topics` element is the flex parent. Its two direct children, the Music and Art buttons, are the flex items.
+    - prompt: In the original row, which direction is the cross axis?
+      choices:
+        - Horizontal, from left to right.
+        - Vertical, from top to bottom.
+        - Diagonal, from the top left to the bottom right.
+      answer: 1
+      explanation: >-
+        With `flex-direction: row`, the main axis is horizontal and the cross axis is vertical. `align-items` works on that vertical cross axis.
+    - prompt: "Starting from the original, change only `align-items: flex-start` to `align-items: flex-end` on `.topics`. Where are the buttons?"
+      choices:
+        - At the top, both together on the right.
+        - At the bottom, still separated across the row.
+        - At the bottom, both together on the left.
+      answer: 1
+      explanation: >-
+        In this row, `align-items: flex-end` moves both buttons to the bottom on the vertical cross axis. The unchanged `justify-content: space-between` keeps them separated horizontally.
+      explanationExample:
+        css: |
+          .topics {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-end;
+            width: 240px;
+            height: 160px;
+            border: 2px solid #334e68;
+            background: #eaf3f8;
+          }
+          .topics button {
+            width: 70px;
+            height: 40px;
+            color: #172f42;
+            background: #fff;
+            border: 2px solid #376781;
+          }
+    - prompt: "Starting from the original, change only `flex-direction: row` to `flex-direction: column`. In which direction does `space-between` now distribute the available space between the buttons?"
+      choices:
+        - Horizontally, between buttons in a row.
+        - Diagonally, between opposite corners.
+        - Vertically, between buttons in a column.
+      answer: 2
+      explanation: >-
+        A column has a vertical main axis, so the unchanged `justify-content: space-between` separates Music and Art vertically. Its cross axis is horizontal, so `align-items: flex-start` puts both at the left in this left-to-right example.
+      explanationExample:
+        css: |
+          .topics {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 240px;
+            height: 160px;
+            border: 2px solid #334e68;
+            background: #eaf3f8;
+          }
+          .topics button {
+            width: 70px;
+            height: 40px;
+            color: #172f42;
+            background: #fff;
+            border: 2px solid #376781;
+          }
+    - prompt: "Starting from the original, keep the buttons separated across the row but center them vertically within the bar. Which single change to `.topics` does that?"
+      choices:
+        - "Change `flex-direction: row` to `flex-direction: column`."
+        - "Change `align-items: flex-start` to `align-items: center`."
+        - "Change `align-items: flex-start` to `align-items: flex-end`."
+      answer: 1
+      explanation: >-
+        In a row, `align-items: center` centers both buttons on the vertical cross axis. `space-between` remains in place horizontally. A column changes the axes, while `flex-end` moves the buttons to the bottom rather than the center.
+      explanationExample:
+        css: |
+          .topics {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            width: 240px;
+            height: 160px;
+            border: 2px solid #334e68;
+            background: #eaf3f8;
+          }
+          .topics button {
+            width: 70px;
+            height: 40px;
+            color: #172f42;
+            background: #fff;
+            border: 2px solid #376781;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 90
+  htmlBudget: 0
+  cssBudget: 0

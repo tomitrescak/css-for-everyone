@@ -1,5 +1,5 @@
 import type { CampaignLevel, LevelCodeVersion } from "./level-types";
-import { compileSelectorRule, describeSelectorRule } from "./selector-rules";
+import { compileSelectorRule, describeSelectorRule } from "./selector-rules.ts";
 
 export const BUDGET_COSTS = { htmlElement: 5, htmlParameter: 1, cssSelector: 2, cssParameter: 1 } as const;
 export const DEFAULT_HTML_BUDGET = 30;
@@ -261,6 +261,8 @@ type CssScan = {
   unsure: Range[];
   /** At-rules (statements or blocks) with escapes decoded and the name lowercased, e.g. "import". */
   atRules: Array<Range & { name: string }>;
+  escapes: Range[];
+  nestedBlocks: Range[];
 };
 
 /** Decodes CSS escapes in an at-rule name: `@\69mport` and `@IMPORT` both become "import". */
@@ -279,11 +281,11 @@ function atRuleName(text: string) {
  * Comments are blanked; text inside strings and brackets never splits a rule, selector, or declaration.
  */
 function scanCss(css: string): CssScan {
-  const scan: CssScan = { selectors: [], declarations: [], unsure: [], atRules: [] };
+  const scan: CssScan = { selectors: [], declarations: [], unsure: [], atRules: [], escapes: [], nestedBlocks: [] };
   let masked = "";
   let chunkStart = 0;
   let commas: number[] = [];
-  let depth = 0;
+  let depth = 0, blockDepth = 0;
   const flush = (end: number, kind: "prelude" | "declaration") => {
     const raw = masked.slice(chunkStart, end);
     const lead = raw.length - raw.trimStart().length;
@@ -335,6 +337,7 @@ function scanCss(css: string): CssScan {
     }
     masked += character;
     if (character === "\\") {
+      scan.escapes.push({ start: index, end: Math.min(css.length, index + 2) });
       masked += css[index + 1] ?? "";
       index += 1;
     } else if (character === "(" || character === "[") depth += 1;
@@ -342,10 +345,13 @@ function scanCss(css: string): CssScan {
     else if (depth === 0) {
       if (character === ",") commas.push(masked.length - 1);
       else if (character === "{") {
+        if (blockDepth > 0) scan.nestedBlocks.push({ start: index, end: index + 1 });
+        blockDepth += 1;
         flush(masked.length - 1, "prelude");
         chunkStart = masked.length;
         commas = [];
       } else if (character === ";" || character === "}") {
+        if (character === "}") blockDepth = Math.max(0, blockDepth - 1);
         flush(masked.length - 1, "declaration");
         chunkStart = masked.length;
         commas = [];
@@ -380,11 +386,46 @@ function cssPropertyRanges(scan: CssScan, rule: string): { ranges: Array<Range &
 export function findRestrictionIssues(level: CampaignLevel, playerSource: LevelCodeVersion): RestrictionIssue[] {
   const issues: RestrictionIssue[] = [];
   const scan = scanCss(playerSource.css);
-  if (scan.unsure.length && (level.restrictions.forbiddenSelectors.length || level.restrictions.forbiddenProperties.length)) {
+  const allowedSelectors = (level.restrictions.allowedSelectors ?? []).map((entry) => entry.trim()).filter(Boolean);
+  const allowedProperties = (level.restrictions.allowedProperties ?? []).map((entry) => entry.trim()).filter(Boolean);
+  const hasAllowlist = allowedSelectors.length > 0 || allowedProperties.length > 0;
+  if (scan.unsure.length && (hasAllowlist || level.restrictions.forbiddenSelectors.length || level.restrictions.forbiddenProperties.length)) {
     // Fail safe: CSS the scanner cannot read with certainty is rejected rather than allowed.
     issues.push({ message: "The CSS has an unterminated string, comment, or bracket. Close it so the rules can be checked.", language: "css", ranges: scan.unsure });
   }
-  if (level.restrictions.forbiddenSelectors.length || level.restrictions.forbiddenProperties.length) {
+  if (hasAllowlist) {
+    if (scan.escapes.length) issues.push({ message: "CSS escapes are not allowed when this level uses an allowlist. Write the selector, property, or value without escapes.", language: "css", ranges: scan.escapes });
+    if (scan.atRules.length) issues.push({ message: "CSS at-rules are not allowed when this level uses an allowlist.", language: "css", ranges: scan.atRules.map(({ start, end }) => ({ start, end })) });
+    if (allowedSelectors.length) {
+      if (scan.nestedBlocks.length) issues.push({ message: "Nested CSS rules are not allowed when this level limits selectors.", language: "css", ranges: scan.nestedBlocks });
+      for (const selector of scan.selectors) {
+        const original = playerSource.css.slice(selector.start, selector.end);
+        if (original.includes("/*") || !allowedSelectors.includes(selector.text.trim())) {
+          issues.push({ message: `The selector ${original.trim()} is not in this level's allowed selectors.`, language: "css", ranges: [{ start: selector.start, end: selector.end }] });
+        }
+      }
+    }
+    if (allowedProperties.length) {
+      for (const declaration of scan.declarations) {
+        const name = declaration.name.startsWith("--") ? declaration.name : declaration.name.toLowerCase();
+        const value = declaration.value.trim();
+        const allowed = allowedProperties.some((rule) => {
+          const separator = rule.indexOf(":");
+          const rawProperty = (separator < 0 ? rule : rule.slice(0, separator)).trim();
+          const property = rawProperty.startsWith("--") ? rawProperty : rawProperty.toLowerCase();
+          return property === name && (separator < 0 || rule.slice(separator + 1).trim() === value);
+        });
+        if (!allowed) issues.push({ message: `${declaration.name}: ${declaration.value.trim()} is not in this level's allowed CSS properties or values.`, language: "css", ranges: [{ start: declaration.start, end: declaration.end }] });
+      }
+    }
+    if (!level.restrictions.readonlyHtml && typeof DOMParser !== "undefined") {
+      const doc = new DOMParser().parseFromString(playerSource.html, "text/html");
+      if (doc.querySelector("[style], style, link[rel~='stylesheet'], iframe, object, embed")) {
+        issues.push({ message: "Inline styles, stylesheets, and embedded documents in editable HTML are not allowed when this level uses an allowlist.", language: "html", ranges: [] });
+      }
+    }
+  }
+  if (!hasAllowlist && (level.restrictions.forbiddenSelectors.length || level.restrictions.forbiddenProperties.length)) {
     // @import pulls in rules the scanner cannot read; @scope and @layer can bypass selector restrictions.
     const hasSelectorRestrictions = level.restrictions.forbiddenSelectors.length > 0;
     const blocked = scan.atRules.filter((rule) =>

@@ -1,0 +1,32 @@
+schemaVersion: 1
+levelId: 06-08-line-height-lift
+kind: runner
+learningObjectives:
+  - Adjust a label's unitless line-height to change the height of its auto-height carrier.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 20
+  htmlBudget: 44
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .label
+  allowedProperties:
+    - "line-height: 0.6"
+    - "line-height: 1"
+    - "line-height: 1.2"
+    - "line-height: 1.5"
+    - "line-height: 1.6"
+    - "line-height: 1.8"

@@ -1,0 +1,27 @@
+/* The route is a flex row; these two siblings remain in ordinary block flow. */
+.stack { position: relative; flex: none; width: 220px; height: 140px; }
+.upper { width: 220px; height: 20px; margin: 0 0 20px; border: 3px dotted #e8c85b; }
+.lower { width: 220px; height: 20px; }
+.ceiling { position: absolute; left: 60px; top: -18px; width: 20px; height: 20px; }
+#portal { height: 40px; margin-bottom: 56px; }
+
+/* A visual measurement cue, not a collision surface. */
+.ruler {
+  position: absolute;
+  left: 122px;
+  top: 60px;
+  width: 98px;
+  height: 2px;
+  background: #00fff0;
+  pointer-events: none;
+}
+.ruler::after {
+  content: "40px gap";
+  position: absolute;
+  left: 0;
+  top: -25px;
+  color: #fff;
+  background: #152034;
+  font: bold 12px sans-serif;
+  white-space: nowrap;
+}

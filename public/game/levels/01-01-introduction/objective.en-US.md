@@ -20,25 +20,25 @@ First,  **try to solve the problem by yourself** and if you are stuck, check out
 
 ## Hints
 
-Click on the HTML tab on the right and explore the HTML source of this level. You should see two `<divs>`  with `.panel` class that represent the purple panels in the game view.
+Click on the HTML tab on the right and explore the HTML source of this level. You should see two `<divs>`  with `.block` class that represent the purple panels in the game view.
 
 ```html[3-4]
 <main class="level">
   <div id="start" class="block ground"></div>
-  <div class="panel"></div>
-  <div class="panel ground"></div>
-  <div id="portal" class="block ground"></div>
+  <div class="block xl ground"></div>
+  <div class="block xl ground"></div>
+  <div id="portal" class="block xl ground"></div>
 </main>
 ```
 
-> ![controller](/icons/info.svg) Try moving the mouse over a  tile in the game view to see its HTML source 
+> ![controller](/icons/info.svg) Try moving the mouse over a purple block tile in the game view to see its HTML source 
 <!-- .element class="fragment fade-down" -->
 ---
 <!-- .slide: data-auto-animate -->
 
 ## Hints
 
-Now, let's take a look at the source CSS. Note that `.ground` has a border, but  `.panel` is missing it. 
+Now, let's take a look at the source CSS. Note that `.ground` has a border, but  `.block` is missing it. 
 
 **Let's add it!**
 
@@ -65,7 +65,7 @@ Now, let's take a look at the source CSS. Note that `.ground` has a border, but 
 **Let's add it!**
 
 ```css[1-10]
-.panel {
+.block {
   border: solid 3px #251d4b; /* Added */
   height: 20px;
   width: 100px;
@@ -110,7 +110,7 @@ You can use multiple classes with one element. Note that `.ground` class creates
 
 So, let's remove the border from the `.panel` class
 
-```css[1-6]
+```css[1-6] {data-id="s6"}
 .panel {
   height: 20px;
   width: 100px;
@@ -136,12 +136,11 @@ You can use multiple classes with one element. Note that `.ground` class creates
 
 So, let's remove the border from the `.panel` class
 
-```css[1-6]
+```css[1-6] {data-id="s6"}
 .panel {
   height: 20px;
   width: 100px;
   background: #6652a5;
-  border: solid 3px #251d4b; /* REMOVE THIS */
 }
 ```
 <!-- .element data-id="code1" -->
@@ -154,7 +153,7 @@ So, let's remove the border from the `.panel` class
 
 And in the HTML add the `.ground` class to the panel.
 
-```html[1-6]
+```html[1-6] {data-id="code1"}
 <main class="level">
   <div id="start" class="block ground"></div>
   <div class="panel"></div>
@@ -162,7 +161,6 @@ And in the HTML add the `.ground` class to the panel.
   <div id="portal" class="block ground"></div>
 </main>
 ```
-<!-- .element data-id="code1" -->
 ---
 <!-- .slide: data-auto-animate -->
 
@@ -170,7 +168,7 @@ And in the HTML add the `.ground` class to the panel.
 
 And in the HTML add the `.ground` class to the panel.
 
-```html[1-6]
+```html[1-6] {data-id="code1"}
 <main class="level">
   <div id="start" class="block ground"></div>
   <div class="panel ground"></div> <!-- CHANGED -->
@@ -178,4 +176,14 @@ And in the HTML add the `.ground` class to the panel.
   <div id="portal" class="block ground"></div>
 </main>
 ```
-<!-- .element data-id="code1" -->
+
+
+---
+# Success!
+
+If you did everything as instructed, your score should be 100% and player makes it to the portal!
+
+
+<iframe src="/gem-runner/en-US/selectors/01-01-introduction/embed/?speed=1&amp;delay=200&amp;version=solution" title="Reference run: Learn the rules of the game and some basic CSS syntax" width="450" height="300" loading="lazy"></iframe>
+
+Congratulations! Let's explore some more CSS now!

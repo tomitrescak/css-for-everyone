@@ -2,7 +2,8 @@ schemaVersion: 1
 levelId: 01-02-simple-selectors
 learningObjectives:
   - Compare element, ID, and class selectors by the elements they match.
-  - Use a shared class selector to make both landing platforms solid and collect the gem.
+  - Use a shared class selector to make both landing platforms solid and collect
+    the gem.
 kind: runner
 source:
   solutionHtml: index.html
@@ -11,11 +12,12 @@ source:
 scoring:
   parSeconds: 2
   htmlBudget: 52
-  cssBudget: 10
+  cssBudget: 8
 options:
   gravity: 980
   runSpeed: 180
   maxLives: 2
+  interactive: false
 restrictions:
   forbiddenSelectors:
     - .block

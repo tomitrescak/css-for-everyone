@@ -1,0 +1,21 @@
+.carrier {
+  height: auto;
+}
+
+.label {
+  font-size: 20px;
+  line-height: 0.6;
+  white-space: nowrap;
+}
+
+/* Decoration only: the mark indicates the top of the ledge. */
+main.level::after {
+  content: "";
+  position: absolute;
+  left: 210px;
+  bottom: 80px;
+  width: 10px;
+  height: 2px;
+  background: cyan;
+  pointer-events: none;
+}

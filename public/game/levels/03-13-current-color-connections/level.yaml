@@ -1,0 +1,29 @@
+schemaVersion: 1
+levelId: 03-13-current-color-connections
+kind: runner
+learningObjectives:
+  - Reuse an element's computed color for its background-color with currentColor.
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 12
+  htmlBudget: 118
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  allowedSelectors:
+    - .block.teleport
+  allowedProperties:
+    - "background-color: transparent"
+    - "background-color: currentColor"
+    - "background-color: CurrentColor"
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: true
+  readonlyCss: false

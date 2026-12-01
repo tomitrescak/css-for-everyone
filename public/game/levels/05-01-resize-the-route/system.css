@@ -1,0 +1,46 @@
+#start {
+  height: 22px;
+}
+
+.slot {
+  position: relative;
+  flex: none;
+  width: 240px;
+  height: 22px;
+}
+
+.bridge {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 120px;
+  height: 22px;
+  box-sizing: border-box;
+}
+
+.step {
+  height: 80px;
+  box-sizing: border-box;
+}
+
+.slot::before,
+.slot::after {
+  position: absolute;
+  bottom: 22px;
+  color: white;
+  font: 12px monospace;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.slot::before {
+  content: "240px slot";
+  left: 8px;
+}
+
+.slot::after {
+  content: "target";
+  left: 240px;
+  height: 35px;
+  border-left: 2px solid cyan;
+}

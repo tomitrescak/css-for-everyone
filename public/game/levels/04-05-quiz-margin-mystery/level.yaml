@@ -1,0 +1,147 @@
+schemaVersion: 1
+levelId: 04-05-quiz-margin-mystery
+kind: quiz
+learningObjectives:
+  - Predict the gap between adjacent normal-flow blocks with positive vertical margins.
+  - Choose a margin change to produce a specified gap between block siblings.
+  - Compare the same margins on normal-flow blocks and column flex items.
+quiz:
+  instructions: Choose one answer and check it for feedback. Each changed scenario starts from the original example.
+  css: |
+    [aria-label="Changed example"] > header {
+      flex-wrap: wrap;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .quiz-question > [aria-hidden="true"] > span {
+        transition: none;
+      }
+    }
+  example:
+    title: Community notices
+    description: Two adjacent notice blocks sit in a normal-flow stack. Measure the vertical gap from the upper notice's bottom border edge to the lower notice's top border edge.
+    html: |
+      <main class="stack" aria-label="Community notices">
+        <div class="notice first">Doors open at 6</div>
+        <div class="notice second">Talk starts at 7</div>
+      </main>
+    css: |
+      body {
+        margin: 0;
+        padding: 12px;
+        color: #24213d;
+        background: white;
+      }
+      .stack {
+        padding: 8px;
+        background: #e9eef8;
+      }
+      .notice {
+        margin: 0;
+        padding: 8px;
+        border: 2px solid #624b98;
+        background: #fff3c4;
+      }
+      .first { margin-bottom: 20px; }
+      .second { margin-top: 30px; }
+  questions:
+    - prompt: In the original HTML, which elements are adjacent siblings inside `.stack`?
+      choices:
+        - The two notice divs.
+        - The `body` and `.stack`.
+        - "`.stack` and the first notice."
+      answer: 0
+      explanation: The two notice divs share `.stack` as their parent and appear next to each other in it. The other pairs are parent and child.
+    - prompt: In the original normal-flow stack, what is the vertical gap from the upper notice's bottom border edge to the lower notice's top border edge?
+      choices:
+        - 20px.
+        - 30px.
+        - 50px.
+      answer: 1
+      explanation: The adjacent normal-flow blocks have touching positive vertical margins of 20px and 30px. They collapse, so the gap is the larger margin, 30px, not their sum. The stack's padding does not stop sibling margins collapsing. Negative margins follow a different rule.
+    - prompt: "Starting from the original example, change only `.first` from `margin-bottom: 20px` to `margin-bottom: 25px`. What is the gap from the upper notice's bottom border edge to the lower notice's top border edge?"
+      choices:
+        - 25px.
+        - 30px.
+        - 55px.
+      answer: 1
+      explanation: The blocks remain adjacent normal-flow siblings. Their positive 25px and 30px vertical margins collapse to the larger value, so the gap stays 30px, not 55px.
+      explanationExample:
+        css: |
+          body {
+            margin: 0;
+            padding: 12px;
+            color: #24213d;
+            background: white;
+          }
+          .stack {
+            padding: 8px;
+            background: #e9eef8;
+          }
+          .notice {
+            margin: 0;
+            padding: 8px;
+            border: 2px solid #624b98;
+            background: #fff3c4;
+          }
+          .first { margin-bottom: 25px; }
+          .second { margin-top: 30px; }
+    - prompt: "Starting from the original example, keep `.first` at `margin-bottom: 20px` and change only `.second`'s top margin. Which value makes the gap from the upper notice's bottom border edge to the lower notice's top border edge 40px?"
+      choices:
+        - "`20px`"
+        - "`30px`"
+        - "`40px`"
+      answer: 2
+      explanation: "Set `.second` to `margin-top: 40px`. The adjacent positive 20px and 40px margins collapse, making the border-edge gap 40px. Changing the lower margin to 20px or leaving it at 30px gives a 20px or 30px gap instead."
+      explanationExample:
+        css: |
+          body {
+            margin: 0;
+            padding: 12px;
+            color: #24213d;
+            background: white;
+          }
+          .stack {
+            padding: 8px;
+            background: #e9eef8;
+          }
+          .notice {
+            margin: 0;
+            padding: 8px;
+            border: 2px solid #624b98;
+            background: #fff3c4;
+          }
+          .first { margin-bottom: 20px; }
+          .second { margin-top: 40px; }
+    - prompt: "Starting from the original example, add `display: flex` and `flex-direction: column` to `.stack`; change nothing else. What is the gap from the upper notice's bottom border edge to the lower notice's top border edge?"
+      choices:
+        - 30px, because the margins still collapse.
+        - 50px, because the direct flex items' margins do not collapse.
+        - 20px, because the lower top margin disappears.
+      answer: 1
+      explanation: The notices become direct flex items stacked in a column. Their margins do not collapse, so the 20px bottom margin and 30px top margin add to a 50px gap. In the original normal-flow stack they collapse to 30px.
+      explanationExample:
+        css: |
+          body {
+            margin: 0;
+            padding: 12px;
+            color: #24213d;
+            background: white;
+          }
+          .stack {
+            padding: 8px;
+            background: #e9eef8;
+            display: flex;
+            flex-direction: column;
+          }
+          .notice {
+            margin: 0;
+            padding: 8px;
+            border: 2px solid #624b98;
+            background: #fff3c4;
+          }
+          .first { margin-bottom: 20px; }
+          .second { margin-top: 30px; }
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

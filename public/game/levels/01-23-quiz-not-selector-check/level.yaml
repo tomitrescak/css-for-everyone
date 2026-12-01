@@ -1,0 +1,89 @@
+schemaVersion: 1
+levelId: 01-23-quiz-not-selector-check
+kind: quiz
+learningObjectives:
+  - Predict which elements match a class selector with a simple :not() exclusion.
+  - Compare same-element class selectors with descendant selectors.
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example. Check your answer for feedback.
+  example:
+    title: Library notices
+    description: A library page uses a purple border to highlight some notices. Each question starts from this example.
+    html: |
+      <section>
+        <h1>Library notices</h1>
+        <p class="notice">Borrow books</p>
+        <p class="notice urgent">Library closed Friday</p>
+        <p class="urgent">Map updated</p>
+        <div class="notice">
+          <span class="urgent">Return books by Friday</span>
+        </div>
+      </section>
+    css: |
+      .notice:not(.urgent) {
+        border: 3px solid purple;
+      }
+  questions:
+    - prompt: In the original HTML, which element has both the `notice` and `urgent` classes on the same element?
+      choices:
+        - The paragraph containing Borrow books.
+        - The paragraph containing Library closed Friday.
+        - The span containing Return books by Friday.
+      answer: 1
+      explanation: The Library closed Friday paragraph has both classes. Borrow books has only `notice`; the Return books span has `urgent`, but its parent has `notice`.
+    - prompt: In the original example, which elements receive a purple border from the rule?
+      choices:
+        - The Borrow books paragraph and the div containing Return books by Friday.
+        - The Borrow books and Library closed Friday paragraphs.
+        - The Return books by Friday span and the Map updated paragraph.
+      answer: 0
+      explanation: The selector `.notice:not(.urgent)` matches elements with `notice` that do not themselves have `urgent`. The Borrow books paragraph and the div match. The div's urgent span does not give the div the `urgent` class.
+    - prompt: Add `urgent` to the Borrow books paragraph, so its class becomes `notice urgent`. Keep the rest of the original HTML and CSS unchanged. Which elements now receive the rule's purple border?
+      choices:
+        - Only the Borrow books paragraph.
+        - Only the div containing Return books by Friday.
+        - The Borrow books paragraph and the div containing Return books by Friday.
+      answer: 1
+      explanation: Borrow books now has `urgent` on the same element, so `:not(.urgent)` excludes it. The div still has `notice` without `urgent`, even though its span has `urgent`, so only the div receives the border.
+      explanationExample:
+        html: |
+          <section>
+            <h1>Library notices</h1>
+            <p class="notice urgent">Borrow books</p>
+            <p class="notice urgent">Library closed Friday</p>
+            <p class="urgent">Map updated</p>
+            <div class="notice">
+              <span class="urgent">Return books by Friday</span>
+            </div>
+          </section>
+    - prompt: Replace the original selector `.notice:not(.urgent)` with `.notice.urgent`, keeping the border declaration and HTML unchanged. Which element receives the purple border?
+      choices:
+        - The div containing Return books by Friday.
+        - The span containing Return books by Friday.
+        - The paragraph containing Library closed Friday.
+      answer: 2
+      explanation: The selector `.notice.urgent` requires both classes on the same element. Only the Library closed Friday paragraph has both. The div and its span each have only one of the classes.
+      explanationExample:
+        css: |
+          .notice.urgent {
+            border: 3px solid purple;
+          }
+    - prompt: Replace the original selector `.notice:not(.urgent)` with `.notice .urgent`, keeping the border declaration and HTML unchanged. Which element receives the purple border?
+      choices:
+        - The paragraph containing Library closed Friday.
+        - The span containing Return books by Friday.
+        - The div containing Return books by Friday.
+      answer: 1
+      explanation: The space in `.notice .urgent` selects an `urgent` element inside a `notice` element. The Return books span is inside the notice div, so the border is on the span, not the div. Library closed Friday has both classes on one element, not an urgent descendant.
+      explanationExample:
+        css: |
+          .notice .urgent {
+            border: 3px solid purple;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

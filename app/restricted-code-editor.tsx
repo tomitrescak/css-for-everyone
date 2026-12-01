@@ -36,6 +36,8 @@ export default function RestrictedCodeEditor({
 	const restrictionKey = JSON.stringify([
 		restrictions.forbiddenSelectors,
 		restrictions.forbiddenProperties,
+		restrictions.allowedSelectors,
+		restrictions.allowedProperties,
 	]);
 	// biome-ignore lint/correctness/useExhaustiveDependencies: restrictionKey tracks restriction contents
 	const diagnostics = useMemo(() => {

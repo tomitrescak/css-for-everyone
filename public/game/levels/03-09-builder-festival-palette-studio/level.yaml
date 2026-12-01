@@ -1,0 +1,34 @@
+schemaVersion: 1
+levelId: 03-09-builder-festival-palette-studio
+kind: builder
+learningObjectives:
+  - Apply the supplied page background/text and card background/text colors to their matching elements.
+  - Set --accent on .festival-page to the supplied value and observe the heading, card rule, and status surface update together.
+  - Inspect the CSS source to identify the inherited --accent value and its three var(--accent, fallback) consumers.
+builder:
+  instructions: >-
+    Apply the supplied page and card foreground/background colors, then set
+    --accent on .festival-page to #9C174D. Compare the page, cards, heading,
+    card accent rule, and status surface with the reference. Finally inspect
+    the CSS source to confirm the inherited value feeds all three var() uses.
+    The image score and CSS budget do not verify custom-property reuse;
+    source inspection is required.
+  viewports:
+    - width: 360
+      height: 420
+  references:
+    - width: 360
+      height: 420
+      image: /game/levels/03-09-builder-festival-palette-studio/references/360x420-reference.png
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 240
+  htmlBudget: 65
+  cssBudget: 45
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: true
+  readonlyCss: false

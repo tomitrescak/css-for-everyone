@@ -1,0 +1,295 @@
+schemaVersion: 1
+levelId: 09-02-quiz-flexbox-check
+kind: quiz
+learningObjectives:
+  - Predict the main and cross axes of row and column flex containers.
+  - Predict how justify-content and align-items affect flex items on those axes.
+  - Predict spacing from gap and when flex-wrap moves items to a new line.
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the original example unless it says otherwise. Check your answer to see the explanation and changed example.
+  example:
+    title: Festival area buttons
+    description: >-
+      The button group is a 240 × 120px row flex container. It has three
+      direct-child buttons, each 70 × 32px with flex: none. Its gap is 8px.
+      Each question starts from this example unless it says otherwise.
+    html: |
+      <main class="festival" aria-labelledby="page-title">
+        <h1 id="page-title">Campus Arts Festival</h1>
+        <div class="button-row" role="group" aria-label="Festival areas">
+          <button type="button">Music</button>
+          <button type="button">Art</button>
+          <button type="button">Film</button>
+        </div>
+      </main>
+    css: |
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 16px;
+        color: #23343a;
+        background: #f2f6f7;
+        font: 16px/1.5 Arial, sans-serif;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: 1.25rem;
+      }
+
+      .button-row {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 8px;
+        width: 240px;
+        height: 120px;
+        outline: 2px solid #52636a;
+        outline-offset: 2px;
+        background: #e6f3ef;
+      }
+
+      .button-row button {
+        flex: none;
+        width: 70px;
+        height: 32px;
+        padding: 0;
+        border: 1px solid #155e63;
+        border-radius: 4px;
+        color: #123b40;
+        background: #ffffff;
+        font: inherit;
+        cursor: pointer;
+      }
+  questions:
+    - prompt: >-
+        Warm-up 1. In the original example, `.button-row` has
+        `flex-direction: row`. Which direction is its main axis?
+      choices:
+        - Horizontal; its cross axis is vertical.
+        - Vertical; its cross axis is horizontal.
+        - Both axes are horizontal.
+      answer: 0
+      explanation: >-
+        A row flex container has a horizontal main axis and a vertical cross
+        axis. The three buttons are its direct flex items.
+    - prompt: >-
+        Warm-up 2. In the original row, what is the distance between the
+        border edges of neighboring buttons? The container uses
+        `justify-content: flex-start`, and the buttons have no margins.
+      choices:
+        - 8px, from the container's `gap`.
+        - 0px, because `gap` only affects column containers.
+        - 16px, because the gap adds 8px on each side of a neighboring pair.
+      answer: 0
+      explanation: >-
+        The `gap: 8px` declaration sets 8px between neighboring flex items.
+        `justify-content: flex-start` places the items at the main-axis start;
+        it does not add distributed space between them.
+    - prompt: >-
+        Applied 1. Starting again from the original example, change only
+        `.button-row` from `align-items: flex-start` to `align-items: center`.
+        The container is 120px high and each button is 32px high. What changes?
+      choices:
+        - >-
+          The buttons move vertically to the center of the container, 44px
+          below its top; their horizontal positions stay the same.
+        - >-
+          The buttons move horizontally to the center; their vertical
+          positions stay at the top.
+        - >-
+          The buttons change order, with Film first.
+      answer: 0
+      explanation: >-
+        In a row, the cross axis is vertical. `align-items: center` centers
+        each 32px-high button in the 120px-high container, leaving
+        (120px - 32px) / 2 = 44px above it. This does not change the row's
+        horizontal positions or the buttons' order.
+      explanationExample:
+        html: |
+          <main class="festival" aria-labelledby="page-title">
+            <h1 id="page-title">Campus Arts Festival</h1>
+            <div class="button-row" role="group" aria-label="Festival areas">
+              <button type="button">Music</button>
+              <button type="button">Art</button>
+              <button type="button">Film</button>
+            </div>
+          </main>
+        css: |
+          * { box-sizing: border-box; }
+          body {
+            margin: 0;
+            padding: 16px;
+            color: #23343a;
+            background: #f2f6f7;
+            font: 16px/1.5 Arial, sans-serif;
+          }
+          h1 { margin: 0 0 12px; font-size: 1.25rem; }
+          .button-row {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 8px;
+            width: 240px;
+            height: 120px;
+            outline: 2px solid #52636a;
+            outline-offset: 2px;
+            background: #e6f3ef;
+          }
+          .button-row button {
+            flex: none;
+            width: 70px;
+            height: 32px;
+            padding: 0;
+            border: 1px solid #155e63;
+            border-radius: 4px;
+            color: #123b40;
+            background: #ffffff;
+            font: inherit;
+            cursor: pointer;
+          }
+    - prompt: >-
+        Applied 2. Independently from the original example, set
+        `flex-direction: column`, `justify-content: center`, and
+        `align-items: center` on `.button-row`. The container remains
+        240 × 120px; each of its three buttons remains 70 × 32px, and the gap
+        remains 8px. Where do the buttons sit?
+      choices:
+        - >-
+          They stack vertically and are centered on both axes: the stack
+          starts 4px below the top, and each button starts 85px from the
+          container's left edge.
+        - >-
+          They stay in a horizontal row; `flex-direction` only changes the gap.
+        - >-
+          They stack vertically at the top-left because `align-items` controls
+          the main axis in a column.
+      answer: 0
+      explanation: >-
+        In a column, the main axis is vertical and the cross axis is
+        horizontal. `justify-content: center` centers the 112px-tall stack
+        (three 32px buttons plus two 8px gaps) in 120px, leaving 4px at each
+        end. `align-items: center` centers each 70px button in 240px, placing
+        it 85px from the left edge.
+      explanationExample:
+        html: |
+          <main class="festival" aria-labelledby="page-title">
+            <h1 id="page-title">Campus Arts Festival</h1>
+            <div class="button-row" role="group" aria-label="Festival areas">
+              <button type="button">Music</button>
+              <button type="button">Art</button>
+              <button type="button">Film</button>
+            </div>
+          </main>
+        css: |
+          * { box-sizing: border-box; }
+          body {
+            margin: 0;
+            padding: 16px;
+            color: #23343a;
+            background: #f2f6f7;
+            font: 16px/1.5 Arial, sans-serif;
+          }
+          h1 { margin: 0 0 12px; font-size: 1.25rem; }
+          .button-row {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            width: 240px;
+            height: 120px;
+            outline: 2px solid #52636a;
+            outline-offset: 2px;
+            background: #e6f3ef;
+          }
+          .button-row button {
+            flex: none;
+            width: 70px;
+            height: 32px;
+            padding: 0;
+            border: 1px solid #155e63;
+            border-radius: 4px;
+            color: #123b40;
+            background: #ffffff;
+            font: inherit;
+            cursor: pointer;
+          }
+    - prompt: >-
+        Applied 3. Independently from the original example, set the container
+        width to 150px and change `flex-wrap` to `wrap`. It remains a row;
+        each button is still 70px wide with `flex: none`, and the gap is 8px.
+        Which buttons fit on the first line?
+      choices:
+        - >-
+          Music and Art fit on the first line; Film wraps to the next line.
+        - >-
+          All three fit on the first line because flex items shrink to fit.
+        - >-
+          Only Music fits on the first line; Art and Film both wrap.
+      answer: 0
+      explanation: >-
+        Two 70px buttons plus one 8px gap need 148px, so Music and Art fit in
+        the 150px-wide container. Three buttons and two gaps need 226px.
+        Because the buttons have `flex: none`, they do not shrink; with
+        `flex-wrap: wrap`, Film moves to the next line.
+      explanationExample:
+        html: |
+          <main class="festival" aria-labelledby="page-title">
+            <h1 id="page-title">Campus Arts Festival</h1>
+            <div class="button-row" role="group" aria-label="Festival areas">
+              <button type="button">Music</button>
+              <button type="button">Art</button>
+              <button type="button">Film</button>
+            </div>
+          </main>
+        css: |
+          * { box-sizing: border-box; }
+          body {
+            margin: 0;
+            padding: 16px;
+            color: #23343a;
+            background: #f2f6f7;
+            font: 16px/1.5 Arial, sans-serif;
+          }
+          h1 { margin: 0 0 12px; font-size: 1.25rem; }
+          .button-row {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            align-items: flex-start;
+            gap: 8px;
+            width: 150px;
+            height: 120px;
+            outline: 2px solid #52636a;
+            outline-offset: 2px;
+            background: #e6f3ef;
+          }
+          .button-row button {
+            flex: none;
+            width: 70px;
+            height: 32px;
+            padding: 0;
+            border: 1px solid #155e63;
+            border-radius: 4px;
+            color: #123b40;
+            background: #ffffff;
+            font: inherit;
+            cursor: pointer;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 120
+  htmlBudget: 0
+  cssBudget: 0

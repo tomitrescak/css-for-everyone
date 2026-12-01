@@ -1,0 +1,45 @@
+schemaVersion: 1
+levelId: 05-04-builder-festival-poster-badge
+kind: builder
+learningObjectives:
+  - Establish a positioned containing block without removing the poster from normal flow.
+  - Position a badge inside that containing block using the supplied offsets.
+  - Check that the badge and title do not overlap at two viewport widths.
+builder:
+  instructions: >-
+    Attach the Art Day badge to the poster's top-right corner using the
+    supplied 16px offsets. Compare both references and check that the title
+    remains readable.
+  viewports:
+    - width: 360
+      height: 500
+    - width: 640
+      height: 500
+  references:
+    - width: 360
+      height: 500
+      image: /game/levels/05-04-builder-festival-poster-badge/references/360x500-reference.png
+      mask: /game/levels/05-04-builder-festival-poster-badge/references/360x500-mask.png
+    - width: 640
+      height: 500
+      image: /game/levels/05-04-builder-festival-poster-badge/references/640x500-reference.png
+      mask: /game/levels/05-04-builder-festival-poster-badge/references/640x500-mask.png
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 240
+  htmlBudget: 60
+  cssBudget: 6
+restrictions:
+  readonlyHtml: true
+  readonlyCss: false
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  allowedSelectors:
+    - .poster
+    - .badge
+  allowedProperties:
+    - "position: static"
+    - "position: relative"
+    - "position: absolute"
