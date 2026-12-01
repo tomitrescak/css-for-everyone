@@ -1,0 +1,33 @@
+schemaVersion: 1
+levelId: 01-10-boss-newsletter
+learningObjectives:
+  - Recreate a newsletter design using HTML and CSS.
+  - Adapt the layout to the provided mobile and desktop viewport sizes.
+kind: boss
+boss:
+  instructions: Recreate the reference at both viewport sizes. Match the layout,
+    spacing, color, and type as closely as possible.
+  viewports:
+    - width: 390
+      height: 844
+    - width: 1280
+      height: 800
+  references:
+    - width: 390
+      height: 844
+      image: /game/examples/01-10-boss-newsletter/references/390x844.png
+    - width: 1280
+      height: 800
+      image: /game/examples/01-10-boss-newsletter/references/1280x800.png
+scoring:
+  parSeconds: 60
+  htmlBudget: 130
+  cssBudget: 200
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+restrictions:
+  forbiddenClasses: []
+  forbiddenTriggers: []
+  forbiddenProperties: []

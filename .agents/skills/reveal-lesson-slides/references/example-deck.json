@@ -1,0 +1,109 @@
+{
+  "format": "reveal-lesson-deck",
+  "version": "1.0",
+  "lesson": {
+    "id": "flexible-card-layouts",
+    "title": "Flexible Card Layouts",
+    "objectives": [
+      "Explain how flex-grow distributes free space.",
+      "Use a flexible item to align actions across cards."
+    ]
+  },
+  "speakers": [
+    {
+      "id": "HOST",
+      "name": "Maya",
+      "role": "Curious guide who frames problems and asks learner-minded questions."
+    },
+    {
+      "id": "EXPERT",
+      "name": "Leo",
+      "role": "Practitioner who explains mechanisms and corrects misconceptions."
+    }
+  ],
+  "reveal": {
+    "width": 1280,
+    "height": 720,
+    "hash": true,
+    "slideNumber": "c/t",
+    "plugins": ["highlight", "notes"]
+  },
+  "slides": [
+    {
+      "id": "uneven-card-actions",
+      "html": "<section data-slide-id=\"uneven-card-actions\"><h2>Why don't these buttons align?</h2><div class=\"card-row\" aria-label=\"Two cards with buttons at different heights\">Card comparison</div><p id=\"cause\" class=\"fragment fade-up\" data-fragment-index=\"0\">The content has different heights.</p></section>",
+      "intro_narration": [
+        {
+          "speaker": "HOST",
+          "text": "These two cards use the same component, but their buttons land at different heights. What in the visible layout is creating that mismatch?"
+        },
+        {
+          "speaker": "EXPERT",
+          "text": "Look at the amount of text in each card. The taller content pushes its button farther down."
+        }
+      ],
+      "animations": [
+        {
+          "index": 0,
+          "effect": "fade-up",
+          "target": "#cause",
+          "narration": [
+            {
+              "speaker": "HOST",
+              "text": "So the buttons are only exposing the real cause: unequal content height."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grow-the-content",
+      "html": "<section data-slide-id=\"grow-the-content\"><h2>Let the content absorb free space</h2><pre><code class=\"language-css\" data-trim data-line-numbers=\"1|2-4|6-8\">.card {\n  display: flex;\n  flex-direction: column;\n}\n\n.card__content {\n  flex-grow: 1;\n}</code></pre></section>",
+      "intro_narration": [
+        {
+          "speaker": "EXPERT",
+          "text": "This slide turns each card into a vertical flex container, then lets the content region claim any unused height."
+        }
+      ],
+      "animations": [
+        {
+          "index": 0,
+          "effect": "code-highlight",
+          "target": "code:lines:1",
+          "narration": [
+            {
+              "speaker": "HOST",
+              "text": "We begin with the card selector—the element whose children need to share vertical space."
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "effect": "code-highlight",
+          "target": "code:lines:2-4",
+          "narration": [
+            {
+              "speaker": "EXPERT",
+              "text": "These declarations create a column layout. In the next step, the content can grow within that vertical flex context."
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "effect": "code-highlight",
+          "target": "code:lines:6-8",
+          "narration": [
+            {
+              "speaker": "HOST",
+              "text": "Now the content region takes the spare height, which pushes every card action to the same lower edge."
+            },
+            {
+              "speaker": "EXPERT",
+              "text": "Exactly. Flex-grow solves the alignment by distributing free space, not by guessing a fixed content height."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

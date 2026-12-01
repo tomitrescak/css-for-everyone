@@ -1,0 +1,21 @@
+{
+  "yaml.schemas": {
+    "./public/game/schemas/level.schema.json": "public/game/levels/**/level.yaml",
+    "./public/game/schemas/levels-index.schema.json": "public/game/**/levels*.json",
+    "./public/game/schemas/triggers.schema.json": "public/game/triggers.yaml",
+    "./public/game/schemas/gameobjects.schema.json": "public/game/gameobjects.yaml"
+  },
+  "js/ts.tsdk.path": "node_modules/typescript",
+  "revealjs.width": 640,
+  "revealjs.height": 640,
+  "revealjs.margin": 0.01,
+  "revealjs.embedded": false,
+  "revealjs.center": true,
+  "revealjs.theme": "black",
+  "revealjs.controls": true,
+  "revealjs.progress": false,
+  "revealjs.transition": "fade",
+  "revealjs.css": [
+    "http://localhost:3000/game/presentation-preview.css?v=liberation-mono-2.1.5-dark-1"
+  ]
+}

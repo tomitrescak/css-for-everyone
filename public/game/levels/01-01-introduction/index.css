@@ -1,0 +1,9 @@
+.panel {
+  height: 20px;
+  width: 100px;
+  background: #6652a5;
+}
+
+.ground {
+  border: solid 3px #251d4b;
+}

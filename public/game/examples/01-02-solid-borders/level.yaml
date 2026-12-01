@@ -1,0 +1,23 @@
+schemaVersion: 1
+levelId: 01-02-solid-borders
+learningObjectives:
+  - Distinguish solid and non-solid border styles in rendered elements.
+  - Give a platform a solid border so it can support the runner.
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 119
+  cssBudget: 33
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+restrictions:
+  forbiddenClasses:
+    - noclip
+  forbiddenProperties:
+    - transform
+    - position
+  forbiddenTriggers: []

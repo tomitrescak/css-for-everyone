@@ -1,0 +1,33 @@
+schemaVersion: 1
+levelId: 02-01-boss-profile
+learningObjectives:
+  - Recreate the trail guide profile design using HTML and CSS.
+  - Match the reference layout at mobile and desktop viewport sizes.
+kind: boss
+boss:
+  instructions: Recreate the reference at both viewport sizes. Match the layout,
+    spacing, color, and type as closely as possible.
+  viewports:
+    - width: 390
+      height: 844
+    - width: 1280
+      height: 800
+  references:
+    - width: 390
+      height: 844
+      image: /game/examples/02-01-boss-profile/references/390x844.png
+    - width: 1280
+      height: 800
+      image: /game/examples/02-01-boss-profile/references/1280x800.png
+scoring:
+  parSeconds: 60
+  htmlBudget: 160
+  cssBudget: 210
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+restrictions:
+  forbiddenClasses: []
+  forbiddenTriggers: []
+  forbiddenProperties: []

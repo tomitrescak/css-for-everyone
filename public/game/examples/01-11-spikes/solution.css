@@ -1,0 +1,30 @@
+.switch {
+  background-color: #147c78;
+  color: #ffffff;
+  font: 700 10px/1 ui-monospace, monospace;
+  cursor: pointer;
+}
+
+.switch:focus {
+  outline: 3px solid #ffe27a;
+  outline-offset: 2px;
+}
+
+.switch:hover ~ .spikes:not(.automatic)::before,
+.switch:focus ~ .spikes:not(.automatic)::before,
+.switch:active ~ .spikes:not(.automatic)::before {
+  display: none;
+}
+
+/* Ground and spikes are whole multiples of the 40px spike sprite. */
+.xxl {
+  --block-width: 240px;
+}
+
+.wide {
+  --block-width: 80px;
+}
+
+.automatic::before {
+  animation-delay: -2.6s;
+}

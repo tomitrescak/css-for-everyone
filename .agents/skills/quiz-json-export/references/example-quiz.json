@@ -1,0 +1,73 @@
+{
+  "format": "course-quiz",
+  "version": "2.0",
+  "quiz": {
+    "id": "responsive-card-layouts",
+    "title": "Responsive Card Layouts",
+    "description": "Apply grid and intrinsic sizing to unfamiliar card-layout constraints.",
+    "passing_percentage": 75,
+    "shuffle_questions": true,
+    "questions": [
+      {
+        "id": "repair-overflow",
+        "objective_id": "build-resilient-grid",
+        "cognitive_level": "analyze",
+        "selection_mode": "single",
+        "points": 2,
+        "shuffle_options": true,
+        "prompt": "This grid overflows on a **320px viewport**:\n\n```css\n.cards {\n  display: grid;\n  grid-template-columns: repeat(3, 240px);\n  gap: 1rem;\n}\n```\n\nWhich replacement best preserves multiple columns when space permits without forcing overflow?",
+        "options": [
+          {
+            "id": "intrinsic-grid",
+            "answer": "```css\ngrid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));\n```",
+            "is_correct": true,
+            "feedback": "Correct. The tracks can wrap, and `min(100%, 15rem)` prevents their minimum from exceeding the available inline size."
+          },
+          {
+            "id": "hide-overflow",
+            "answer": "```css\noverflow: hidden;\n```",
+            "is_correct": false,
+            "feedback": "Clipping hides content but does **not** repair the inflexible track sizing."
+          },
+          {
+            "id": "smaller-fixed-tracks",
+            "answer": "```css\ngrid-template-columns: repeat(3, 100px);\n```",
+            "is_correct": false,
+            "feedback": "Another fixed width might fit this viewport, but it remains brittle at other widths and gaps."
+          }
+        ],
+        "explanation": "An intrinsic grid lets the browser choose the column count from available space instead of encoding one fixed viewport assumption."
+      },
+      {
+        "id": "evaluate-card-refinements",
+        "objective_id": "refine-responsive-component",
+        "cognitive_level": "evaluate",
+        "selection_mode": "multiple",
+        "points": 3,
+        "shuffle_options": true,
+        "prompt": "Select **every** change that makes this card more resilient while preserving its visual hierarchy:\n\n```html\n<article class=\"card\">\n  <h2>A long product name that may wrap</h2>\n  <p>Supporting copy.</p>\n  <button>View details</button>\n</article>\n```",
+        "options": [
+          {
+            "id": "logical-padding",
+            "answer": "Use logical padding properties so spacing adapts to writing direction.",
+            "is_correct": true,
+            "feedback": "Correct. Logical properties preserve the spacing intent across writing modes."
+          },
+          {
+            "id": "fixed-heading-height",
+            "answer": "Fix and clip the heading:\n\n```css\n.card h2 {\n  height: 2rem;\n  overflow: hidden;\n}\n```",
+            "is_correct": false,
+            "feedback": "A fixed height can clip wrapped or enlarged text and discard meaningful content."
+          },
+          {
+            "id": "flexible-content",
+            "answer": "Let the content absorb free space:\n\n```css\n.card {\n  display: flex;\n  flex-direction: column;\n}\n\n.card p {\n  flex-grow: 1;\n}\n```",
+            "is_correct": true,
+            "feedback": "Correct. The flexible content region aligns actions without assuming a fixed text height."
+          }
+        ],
+        "explanation": "Resilient components adapt to content, viewport, zoom, and writing direction instead of clipping variation or relying on fixed dimensions."
+      }
+    ]
+  }
+}

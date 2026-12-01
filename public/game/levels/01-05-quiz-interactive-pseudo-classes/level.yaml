@@ -1,0 +1,45 @@
+schemaVersion: 1
+levelId: 01-05-quiz-interactive-pseudo-classes
+learningObjectives:
+  - Use :hover and :focus to style an element by its current state.
+kind: quiz
+quiz:
+  instructions: "Choose one answer for each question, check your answer for feedback, then finish the quiz."
+  example:
+    title: "A button with states"
+    description: "Hover over the button, or press Tab to focus it, and watch the styles change."
+    html: |
+      <button class="go">Go</button>
+    css: |
+      .go { padding: 10px 18px; border: 2px solid #286b54; background: white; }
+      .go:hover { background: #d5f2e5; }
+      .go:focus { outline: 3px solid #8256e8; }
+  questions:
+    - prompt: "When does `.go:hover` apply?"
+      choices: ["While the pointer is over the element", "After the element is clicked once", "Always"]
+      answer: 0
+      explanation: "The :hover state lasts only while the pointer is over the element."
+    - prompt: "When does `.go:focus` apply?"
+      choices: ["While the pointer is over the element", "While the element has keyboard focus", "Only on page load"]
+      answer: 1
+      explanation: "An element is focused after a click or Tab, and :focus ends when focus moves elsewhere."
+    - prompt: "What happens to the hover style when the pointer leaves?"
+      choices: ["It stays forever", "The element returns to its normal style", "The element is hidden"]
+      answer: 1
+      explanation: "A state rule only applies while the state is active, so the original style returns."
+    - prompt: "Which selector styles a link only when hovered?"
+      choices: ["a:hover", "a.hover", "a hover"]
+      answer: 0
+      explanation: "A pseudo-class is attached to the selector with a colon and no space."
+scoring:
+  parSeconds: 60
+  htmlBudget: 100
+  cssBudget: 40
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+restrictions:
+  forbiddenClasses: []
+  forbiddenTriggers: []
+  forbiddenProperties: []

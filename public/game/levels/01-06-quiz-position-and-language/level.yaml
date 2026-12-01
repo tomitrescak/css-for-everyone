@@ -1,0 +1,51 @@
+schemaVersion: 1
+levelId: 01-06-quiz-position-and-language
+learningObjectives:
+  - Select children by position with :first-child, :last-child, and :nth-child().
+  - Match language with :lang().
+kind: quiz
+quiz:
+  instructions: "Choose one answer for each question, check your answer for feedback, then finish the quiz."
+  example:
+    title: "A list of greetings"
+    description: "Position selectors pick items by order, and :lang() picks them by language."
+    html: |
+      <ul>
+        <li lang="en">Hello</li>
+        <li lang="fr">Bonjour</li>
+        <li lang="en-GB">Cheers</li>
+        <li lang="de">Hallo</li>
+      </ul>
+    css: |
+      li:first-child { font-weight: bold; }
+      li:nth-child(even) { color: #286b54; }
+      li:lang(en) { text-decoration: underline; }
+  questions:
+    - prompt: "Which item does `li:last-child` match?"
+      choices: ["Hello", "Bonjour", "Hallo"]
+      answer: 2
+      explanation: "It matches the final li in its parent."
+    - prompt: "Which items does `li:nth-child(even)` match?"
+      choices: ["Hello and Cheers", "Bonjour and Hallo", "Only Bonjour"]
+      answer: 1
+      explanation: "Even positions are 2 and 4, which are Bonjour and Hallo."
+    - prompt: "What does `li:nth-child(3)` match?"
+      choices: ["The third li", "Every third li after the first", "The li with 3 classes"]
+      answer: 0
+      explanation: "A plain number matches exactly that position, counting all siblings from one."
+    - prompt: "Which items does `li:lang(en)` match?"
+      choices: ["Only Hello", "Hello and Cheers", "Hello, Bonjour and Cheers"]
+      answer: 1
+      explanation: ":lang(en) also matches regional variants such as en-GB."
+scoring:
+  parSeconds: 60
+  htmlBudget: 100
+  cssBudget: 40
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+restrictions:
+  forbiddenClasses: []
+  forbiddenTriggers: []
+  forbiddenProperties: []

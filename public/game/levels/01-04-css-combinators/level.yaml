@@ -1,0 +1,32 @@
+schemaVersion: 1
+levelId: 01-04-css-combinators
+learningObjectives:
+  - Distinguish descendant, child, next-sibling, and subsequent-sibling
+    combinators.
+  - Select launch grounds using child and sibling relationships.
+kind: runner
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 20
+  htmlBudget: 183
+  cssBudget: 8
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  forbiddenSelectors:
+    - id
+    - "*"
+    - attribute
+    - pseudo
+    - single element
+    - .spacer
+    - .xl
+  forbiddenProperties: []
+  readonlyHtml: true
+  readonlyCss: false

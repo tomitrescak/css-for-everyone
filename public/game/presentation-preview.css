@@ -1,0 +1,467 @@
+@font-face {
+  font-family: "Liberation Mono";
+  src: url("./fonts/liberation-mono-2.1.5/LiberationMono-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Liberation Mono";
+  src: url("./fonts/liberation-mono-2.1.5/LiberationMono-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Liberation Mono";
+  src: url("./fonts/liberation-mono-2.1.5/LiberationMono-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Liberation Mono";
+  src: url("./fonts/liberation-mono-2.1.5/LiberationMono-BoldItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --app-font-family: "Liberation Mono", monospace;
+}
+
+.presentationDeck,
+body>.reveal {
+  --r-main-font: "Liberation Mono", monospace;
+  --r-heading-font: var(--r-main-font);
+  --r-code-font: var(--r-main-font);
+  --r-background-color: #191919;
+  width: 100%;
+  height: 100%;
+  background: var(--r-background-color);
+  color: #edf4ff;
+  font-family: var(--r-main-font);
+  font-size: 18px;
+}
+
+.presentationDeck,
+.presentationDeck *,
+body>.reveal,
+body>.reveal * {
+  box-sizing: border-box;
+}
+
+.reveal-full-page {
+  background: var(--r-background-color);
+}
+
+.reveal-full-page body {
+  background: transparent;
+  color: #edf4ff;
+  font-family: var(--app-font-family);
+}
+
+.presentationDeck .slides,
+body>.reveal .slides {
+  text-align: left;
+}
+
+.presentationDeck .slides section,
+body>.reveal .slides section {
+  padding: 12px;
+  flex-direction: column;
+  top: 0 !important;
+  height: 100% !important;
+}
+
+.presentationDeck .slides section>.presentationSlideContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.presentationDeck .slides h1,
+body>.reveal .slides h1 {
+  margin: 0 0 0.5em;
+  color: #fff;
+  font-family: inherit;
+  font-size: 28px;
+  line-height: 1.12;
+  text-transform: none;
+}
+
+.presentationDeck .slides h2,
+body>.reveal .slides h2 {
+  margin: 0 0 0.5em;
+  color: #fff;
+  font-family: inherit;
+  font-size: 24px;
+  line-height: 1.15;
+  text-transform: none;
+}
+
+.presentationDeck .slides h3,
+body>.reveal .slides h3 {
+  margin: 0 0 0.45em;
+  color: #fff;
+  font-family: inherit;
+  font-size: 21px;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.presentationDeck .slides p,
+body>.reveal .slides p,
+.presentationDeck .slides li,
+body>.reveal .slides li {
+  color: #c0d1e7;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.presentationDeck .slides p,
+body>.reveal .slides p {
+  margin: 0.45em 0;
+}
+
+.presentationDeck .slides ul,
+body>.reveal .slides ul,
+.presentationDeck .slides ol,
+body>.reveal .slides ol {
+  margin: 0.5em 0;
+  padding-left: 1.25em;
+}
+
+.presentationDeck .slides code,
+body>.reveal .slides code {
+  color: #79ddff;
+  font-family: var(--r-code-font);
+  font-size: 1em;
+}
+
+.presentationDeck .slides pre,
+body>.reveal .slides pre {
+  width: 100%;
+  margin: 0.5em 0;
+  font-family: var(--r-code-font);
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.presentationDeck .slides pre code,
+body>.reveal .slides pre code {
+  font-size: 1em;
+  line-height: inherit;
+}
+
+.presentationDeck .controls button,
+body>.reveal .controls button {
+  color: #7fe0ff;
+}
+
+.presentationDeck .progress span,
+body>.reveal .progress span {
+  background: #5dd5ff;
+}
+
+.presentationDeck .slides blockquote,
+body>.reveal .slides blockquote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.presentationDeck .slides .red-wrap,
+body>.reveal .slides .red-wrap {
+  position: absolute;
+  border: 4px solid #ff4c4c;
+  border-radius: 6px;
+}
+
+.presentationDeck .slides blockquote>p,
+body>.reveal .slides blockquote>p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px;
+  text-align: center;
+}
+
+.presentationDeck .slides .swap-block {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  justify-content: center;
+}
+
+.presentationDeck .slides .swap-block>* {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.info-block img,
+.info-block svg {
+  margin-right: 8px;
+}
+
+.presentationDeck .slides .info-block,
+body>.reveal .slides .info-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 6px;
+  background: #ffffff0d;
+}
+
+.presentationDeck .slides .info-block img,
+body>.reveal .slides .info-block img,
+.presentationDeck .slides .info-block svg,
+body>.reveal .slides .info-block svg {
+  grid-column: 1;
+  grid-row: 1;
+  filter: invert(1);
+  width: auto;
+  height: auto;
+  max-width: 26px;
+  max-height: 26px;
+  object-fit: contain;
+}
+
+.presentationDeck .slides .info-block span,
+body>.reveal .slides .info-block span {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.presentationDeck .slides .info-block.green,
+body>.reveal .slides .info-block.green {
+  background: #519d5166;
+}
+
+.presentationDeck .slides .info-block,
+body>.reveal .slides .info-block,
+.presentationDeck .slides .info-block p,
+body>.reveal .slides .info-block p {
+  color: #c0d1e7;
+  font-size: 14px !important;
+}
+
+.presentationDeck .slides blockquote img,
+body>.reveal .slides blockquote img,
+.presentationDeck .slides blockquote svg,
+body>.reveal .slides blockquote svg {
+  width: auto;
+  height: auto;
+  max-width: 36px;
+  max-height: 36px;
+  object-fit: contain;
+}
+
+.presentationDeck .slides .icon,
+body>.reveal .slides .icon,
+.presentationDeck .slides blockquote img,
+body>.reveal .slides blockquote img,
+.presentationDeck .slides blockquote svg,
+body>.reveal .slides blockquote svg {
+  filter: invert(1);
+}
+
+.presentationDeck .presentationSlideContent>iframe,
+body>.reveal .slides section>iframe {
+  display: block;
+  margin: 16px auto 8px;
+  border: 1px solid #3b6286;
+  border-radius: 8px;
+  background: #101827;
+}
+
+.presentationDeck pre code.hljs,
+body>.reveal pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 0.5em;
+  background: #1e1e1e;
+  color: #d4d4d4;
+}
+
+/* Reveal injects this rule into document.head, outside the preview's shadow root. */
+.presentationDeck .hljs-ln-n::before,
+body>.reveal .hljs-ln-n::before {
+  content: attr(data-line-number);
+}
+
+.presentationDeck .hljs-tag,
+body>.reveal .hljs-tag {
+  color: #808080;
+}
+
+.presentationDeck .hljs-name,
+body>.reveal .hljs-name,
+.presentationDeck .hljs-selector-tag,
+body>.reveal .hljs-selector-tag,
+.presentationDeck .hljs-selector-class,
+body>.reveal .hljs-selector-class,
+.presentationDeck .hljs-selector-id,
+body>.reveal .hljs-selector-id,
+.presentationDeck .hljs-selector-pseudo,
+body>.reveal .hljs-selector-pseudo {
+  color: #569cd6;
+}
+
+.presentationDeck .hljs-attr,
+body>.reveal .hljs-attr,
+.presentationDeck .hljs-attribute,
+body>.reveal .hljs-attribute {
+  color: #9cdcfe;
+}
+
+.presentationDeck .hljs-string,
+body>.reveal .hljs-string,
+.presentationDeck .hljs-literal,
+body>.reveal .hljs-literal,
+.presentationDeck .hljs-keyword,
+body>.reveal .hljs-keyword,
+.presentationDeck .hljs-built_in,
+body>.reveal .hljs-built_in {
+  color: #ce9178;
+}
+
+.presentationDeck .hljs-number,
+body>.reveal .hljs-number {
+  color: #b5cea8;
+}
+
+.presentationDeck .hljs-comment,
+body>.reveal .hljs-comment,
+.presentationDeck .hljs-quote,
+body>.reveal .hljs-quote {
+  color: #6a9955;
+  font-style: italic;
+}
+
+.presentationDeck .hljs-punctuation,
+body>.reveal .hljs-punctuation,
+.presentationDeck .hljs-operator,
+body>.reveal .hljs-operator {
+  color: #dcdcdc;
+}
+
+code.small {
+  font-size: 14px !important;
+}
+
+code.smaller {
+  font-size: 12px !important;
+}
+
+code.tiny {
+  font-size: 10px !important;
+}
+
+.reveal .slide-number {
+  font-size: 10px;
+  color: #999;
+  background: transparent;
+  right: 8px;
+  top: 8px;
+  pointer-events: none;
+}
+
+.reveal pre .hljs-ln-numbers {
+  min-width: calc(2ch + .75em);
+}
+
+
+.mb-4 {
+  margin-bottom: 16px !important;
+}
+
+.mt-1 {
+  margin-top: 4px !important;
+}
+
+.mt-2 {
+  margin-top: 8px !important;
+}
+
+.mt-3 {
+  margin-top: 12px !important;
+}
+
+.mt-4 {
+  margin-top: 16px !important;
+}
+
+.mb-1 {
+  margin-bottom: 4px !important;
+}
+
+.mb-2 {
+  margin-bottom: 8px !important;
+}
+
+.mb-3 {
+  margin-bottom: 12px !important;
+}
+
+.mb-4 {
+  margin-bottom: 16px !important;
+}
+/* Question / answer blocks: the icon and label come from pseudo-elements, so both label columns share one width. */
+.presentationDeck .slides .qa,
+body>.reveal .slides .qa {
+  --qa-icon: url(/icons/question.svg);
+  --qa-label: "Question:";
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  align-items: start;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #ffffff0d;
+  color: #c0d1e7;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.presentationDeck .slides .qa.answer,
+body>.reveal .slides .qa.answer {
+  --qa-icon: url(/icons/brain.svg);
+  --qa-label: "Answer:";
+  background: #519d5133;
+}
+
+.presentationDeck .slides .qa::before,
+body>.reveal .slides .qa::before {
+  content: var(--qa-label);
+  padding-left: 32px;
+  color: #e9f4ff;
+  font-weight: 700;
+}
+
+.presentationDeck .slides .qa::after,
+body>.reveal .slides .qa::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 24px;
+  height: 24px;
+  background: #e9f4ff;
+  mask: var(--qa-icon) center / contain no-repeat;
+}
+
+.presentationDeck .slides .qa p,
+body>.reveal .slides .qa p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}

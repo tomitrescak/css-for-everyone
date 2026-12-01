@@ -1,0 +1,241 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "Gem Runner Gameplay Level",
+	"description": "Static gameplay settings, scoring budgets, restrictions, and standard solution source files for one level.",
+	"type": "object",
+	"additionalProperties": false,
+	"required": ["schemaVersion", "levelId", "learningObjectives", "scoring"],
+	"properties": {
+		"schemaVersion": {
+			"const": 1
+		},
+		"levelId": {
+			"type": "string",
+			"pattern": "^[0-9]{2}-[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$"
+		},
+		"learningObjectives": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"type": "string",
+				"minLength": 1
+			}
+		},
+		"kind": {
+			"enum": ["runner", "quiz", "boss"],
+			"default": "runner"
+		},
+		"boss": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["instructions", "viewports"],
+			"properties": {
+				"instructions": { "type": "string" },
+				"viewports": {
+					"type": "array",
+					"minItems": 1,
+					"maxItems": 8,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": ["width", "height"],
+						"properties": {
+							"width": { "type": "integer", "minimum": 200, "maximum": 2400 },
+							"height": { "type": "integer", "minimum": 200, "maximum": 1600 }
+						}
+					}
+				},
+				"references": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": ["width", "height", "image"],
+						"properties": {
+							"width": { "type": "integer", "minimum": 200, "maximum": 2400 },
+							"height": { "type": "integer", "minimum": 200, "maximum": 1600 },
+							"image": { "type": "string", "minLength": 1 }
+						}
+					}
+				}
+			}
+		},
+		"quiz": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["instructions", "questions"],
+			"properties": {
+				"instructions": { "type": "string" },
+				"css": { "type": "string" },
+				"example": {
+					"type": "object",
+					"additionalProperties": false,
+					"required": ["title", "html", "css"],
+					"properties": {
+						"title": { "type": "string", "minLength": 1 },
+						"description": { "type": "string" },
+						"html": { "type": "string" },
+						"css": { "type": "string" }
+					}
+				},
+				"questions": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": ["prompt", "choices", "explanation"],
+						"anyOf": [{ "required": ["answers"] }, { "required": ["answer"] }],
+						"properties": {
+							"prompt": { "type": "string", "minLength": 1 },
+							"choices": {
+								"type": "array",
+								"minItems": 1,
+								"items": { "type": "string" }
+							},
+							"answer": { "type": "integer", "minimum": 0 },
+							"answers": {
+								"type": "array",
+								"minItems": 1,
+								"uniqueItems": true,
+								"items": { "type": "integer", "minimum": 0 }
+							},
+							"explanation": { "type": "string" },
+							"questionExample": {
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"html": { "type": "string" },
+									"css": { "type": "string" },
+									"renderPreview": {
+										"enum": ["yes", "no", "answer"],
+										"default": "yes"
+									}
+								}
+							},
+							"explanationExample": {
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"html": { "type": "string" },
+									"css": { "type": "string" }
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"source": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["solutionHtml", "solutionCss"],
+			"properties": {
+				"solutionHtml": {
+					"type": "string",
+					"enum": ["index.html", "solution.html"]
+				},
+				"solutionCss": {
+					"type": "string",
+					"enum": ["index.css", "solution.css"]
+				},
+				"systemCss": {
+					"const": "system.css"
+				}
+			}
+		},
+		"scoring": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["parSeconds", "htmlBudget", "cssBudget"],
+			"properties": {
+				"parSeconds": {
+					"type": "number",
+					"exclusiveMinimum": 0
+				},
+				"htmlBudget": {
+					"type": "integer",
+					"minimum": 0
+				},
+				"cssBudget": {
+					"type": "integer",
+					"minimum": 0
+				}
+			}
+		},
+		"options": {
+			"type": "object",
+			"additionalProperties": false,
+			"default": {
+				"gravity": 980,
+				"runSpeed": 180,
+				"maxLives": 2,
+				"interactive": false
+			},
+			"properties": {
+				"gravity": {
+					"type": "number",
+					"minimum": 0,
+					"default": 980
+				},
+				"runSpeed": {
+					"type": "number",
+					"exclusiveMinimum": 0,
+					"default": 180
+				},
+				"maxLives": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 3,
+					"default": 2
+				},
+				"interactive": {
+					"type": "boolean",
+					"default": false
+				}
+			}
+		},
+		"restrictions": {
+			"type": "object",
+			"additionalProperties": false,
+			"default": {},
+			"properties": {
+				"forbiddenSelectors": {
+					"type": "array",
+					"default": [],
+					"items": {
+						"type": "string"
+					}
+				},
+				"forbiddenClasses": {
+					"type": "array",
+					"default": [],
+					"items": {
+						"type": "string"
+					}
+				},
+				"forbiddenTriggers": {
+					"type": "array",
+					"default": [],
+					"items": {
+						"type": "string"
+					}
+				},
+				"forbiddenProperties": {
+					"type": "array",
+					"default": [],
+					"items": {
+						"type": "string"
+					}
+				},
+				"readonlyHtml": {
+					"type": "boolean",
+					"default": false
+				},
+				"readonlyCss": {
+					"type": "boolean",
+					"default": false
+				}
+			}
+		}
+	}
+}

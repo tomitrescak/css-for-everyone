@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Legacy Prototype Trigger Registry",
+  "description": "Legacy style-signature registry for the older selector-switchyard prototype. The current campaign runtime does not load this registry; use gameobjects.yaml and class-based game object rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "triggers"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/trigger"
+      }
+    }
+  },
+  "$defs": {
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "computedStyle",
+        "behavior"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9.-]*$"
+        },
+        "computedStyle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "property",
+            "equals"
+          ],
+          "properties": {
+            "property": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "equals": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "behavior": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "value",
+                "duration"
+              ],
+              "properties": {
+                "type": {
+                  "const": "speedMultiplier"
+                },
+                "value": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "duration": {
+                  "enum": [
+                    "untilNextTrigger",
+                    "level"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "jump",
+                    "slash"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "powerUpId"
+              ],
+              "properties": {
+                "type": {
+                  "const": "powerUp"
+                },
+                "powerUpId": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "priority": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

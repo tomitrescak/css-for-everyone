@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reveal Lesson Slides"
+  short_description: "Turn lessons into narrated Reveal.js decks"
+  default_prompt: "Use $reveal-lesson-slides to convert this lesson into animated Reveal.js slides with two-speaker narration JSON."

@@ -1,0 +1,36 @@
+schemaVersion: 1
+levelId: 01-08-attribute-route
+learningObjectives:
+  - Predict which elements match an exact-value attribute selector.
+  - Correct an attribute selector to match both intended route blocks and exclude a different value.
+kind: runner
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 8
+  htmlBudget: 57
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  forbiddenSelectors:
+    - class
+    - id
+    - element
+    - "*"
+    - pseudo
+  forbiddenProperties:
+    - display
+    - order
+    - position
+    - width
+    - height
+    - visibility
+    - opacity
+  readonlyHtml: true
+  readonlyCss: false

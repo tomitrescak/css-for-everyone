@@ -1,0 +1,4 @@
+#turn { width: 20px; height: 50px; }
+
+#portal, #turn-landing { margin-bottom: 50px; }
+#portal, #turn-landing { border-left: 0 solid transparent; border-right: 0 solid transparent; border-bottom: 0 solid transparent; }

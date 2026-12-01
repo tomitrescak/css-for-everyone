@@ -1,0 +1,22 @@
+schemaVersion: 1
+levelId: 01-06-health-pickup
+learningObjectives:
+  - Explain how touching a health pickup changes the runner's health.
+  - Keep a health pickup on the route and collect it during an autonomous run.
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 158
+  cssBudget: 30
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+restrictions:
+  forbiddenClasses:
+    - noclip
+  forbiddenProperties:
+    - position
+  forbiddenTriggers: []

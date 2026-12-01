@@ -1,0 +1,24 @@
+schemaVersion: 1
+levelId: 01-05-interactive-pseudo-classes
+learningObjectives:
+  - Distinguish when :hover, :focus, and :active match an interactive control.
+  - Use :hover and :focus to retract hazards while preserving a visible focus indicator.
+  - Explain one privacy restriction on styling or inspecting :visited links.
+kind: runner
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 12
+  htmlBudget: 66
+  cssBudget: 28
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: true
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: true
+  readonlyCss: false

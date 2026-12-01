@@ -1,0 +1,33 @@
+/* The wrapper is a layout container, not a walkable surface. */
+main.level {
+  border-width: 0 !important;
+}
+
+/* Bridge appearance is world-fixed; the learner still supplies the style. */
+main.level > .block.xxl:not(.route-decoy) {
+  border-top-width: 3px !important;
+  border-top-color: #ffe27a !important;
+}
+
+/* Fixed visual decoys expose partial-token and case-insensitive matches. */
+.route-decoy {
+  position: absolute;
+  z-index: 2;
+  top: 125px;
+  width: 70px;
+  height: 70px;
+  border: 3px dashed #251d4b;
+  background: repeating-linear-gradient(
+    45deg,
+    #e7507166 0 6px,
+    transparent 6px 12px
+  );
+}
+
+.route-decoy[data-route="bridge-other bridge"] {
+  left: 190px;
+}
+
+.route-decoy[data-route="BRIDGE"] {
+  left: 485px;
+}

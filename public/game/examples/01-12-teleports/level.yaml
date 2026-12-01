@@ -1,0 +1,22 @@
+schemaVersion: 1
+levelId: 01-12-teleports
+learningObjectives:
+  - Pair a teleport start with the teleport end that has the same background color.
+  - Give every teleport start and end its own background color.
+kind: runner
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 20
+  htmlBudget: 200
+  cssBudget: 20
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: true
+  readonlyCss: false

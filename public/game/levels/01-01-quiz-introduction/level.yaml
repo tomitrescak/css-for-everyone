@@ -1,0 +1,127 @@
+schemaVersion: 1
+levelId: 01-01-quiz-introduction
+learningObjectives:
+  - Predict which elements a class selector styles after changes to their
+    classes.
+  - Predict and choose changes to CSS property values in a shared rule.
+kind: quiz
+quiz:
+  instructions: Choose one answer for each question, check your answer for
+    feedback, then finish the quiz.
+  example:
+    title: Buttons with a shared style
+    description: Both buttons use the same class. Consider each question
+      independently, starting from this example.
+    html: |
+      <button type="button" class="save-button">Save</button>
+      <button type="button" class="save-button">Save draft</button>
+    css: |
+      .save-button {
+        color: white;
+        border: 3px solid blue;
+        background: brown;
+      }
+  questions:
+    - prompt: What happens to the blue border if you remove `class="save-button"` from
+        Save, leaving Save draft unchanged?
+      choices:
+        - Only Save keeps the blue border.
+        - Only Save draft keeps the blue border.
+        - Both keep the blue border.
+      answer: 1
+      explanation: Only Save draft still matches `.save-button`. Save no longer gets
+        this rule's blue border, although the browser may give it a default
+        border.
+      explanationExample:
+        html: |
+          <button type="button">Save</button>
+          <button type="button" class="save-button">Save draft</button>
+        css: |+
+
+      questionExample:
+        html: |-
+          <button type="button">Save</button>
+          <button type="button" class="save-button">Save draft</button>
+        renderPreview: no
+    - prompt: What happens if you change the border value to `3px solid orange` in the
+        shared rule?
+      choices:
+        - Only Save gets an orange border.
+        - Both buttons get an orange border.
+        - Only Save draft gets an orange border.
+      answer: 1
+      explanation: Both buttons match `.save-button`, so changing the border value in
+        that rule changes both borders.
+      explanationExample:
+        html: ""
+        css: |
+          .save-button {
+            border: 3px solid orange;
+            background: #d5f2e5;
+          }
+      questionExample:
+        css: |-
+          .save-button {
+            border: 3px solid orange;
+            background: #d5f2e5;
+          }
+    - prompt: What happens if Save draft's class becomes `class="save-button
+        featured"`? There is no `.featured` rule.
+      choices:
+        - Save draft loses the blue border.
+        - Both buttons keep the blue border.
+        - Only Save draft gets the blue border.
+      answer: 1
+      explanation: Save draft still has the `save-button` class. Adding another class
+        does not remove it, so both buttons still match the rule.
+      explanationExample:
+        html: |
+          <button type="button" class="save-button">Save</button>
+          <button type="button" class="save-button featured">Save draft</button>
+        css: |+
+
+      questionExample:
+        html: |-
+          <button type="button" class="save-button featured">Save</button>
+          <button type="button" class="save-button">Save draft</button>
+    - prompt: How would you make both button backgrounds green while keeping their
+        blue borders?
+      choices:
+        - "Change the background declaration to `background: green;`."
+        - "Change the border declaration to `border: 3px solid green`."
+        - Change the selector to `.green`.
+      answer: 0
+      explanation: Changing the `background` value affects the background of both
+        matching buttons. The unchanged `border` declaration keeps their blue
+        borders.
+      explanationExample:
+        html: |
+          <button type="button" class="save-button">Save</button>
+          <button type="button" class="save-button">Save draft</button>
+        css: |
+          .save-button {
+            color: white;
+            border: 3px solid blue;
+            background: green;
+          }
+      questionExample:
+        css: ""
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 100
+  cssBudget: 40
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+  interactive: false
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: false
+  readonlyCss: false
+  forbiddenClasses: []
+  forbiddenTriggers: []

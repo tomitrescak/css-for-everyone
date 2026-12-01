@@ -1,0 +1,20 @@
+schemaVersion: 1
+levelId: 01-02-pilot
+learningObjectives:
+  - Use a class selector to style elements that share a class.
+  - Predict which targets receive a class-based CSS rule.
+scoring:
+  parSeconds: 30
+  htmlBudget: 100
+  cssBudget: 30
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+restrictions:
+  forbiddenClasses: []
+  forbiddenProperties: []
+  forbiddenTriggers: []

@@ -1,0 +1,7 @@
+b:first-child,
+i:last-child,
+u:nth-child(4),
+s:nth-child(odd),
+em:lang(fr) {
+  border: 3px solid #251d4b;
+}

@@ -1,0 +1,7 @@
+.playwright-mcp/
+.next
+out
+demo-storage/
+node_modules
+tsbuildinfo
+*.tsbuildinfo

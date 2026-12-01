@@ -1,0 +1,484 @@
+:root {
+  --block-background-color: #6652a5;
+  --ground-border-color: #251d4b;
+  --ground-border-width: 3px;
+  --start-art-width: 120px;
+  --portal-art-width: 120px;
+  --endpoint-art-height: 180px;
+}
+
+html,
+body {
+  width: 100%;
+  height: var(--world-height, 300px);
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  color: #eef5ff;
+  font: 14px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body:not(.runner-running) main.level,
+body:not(.runner-running) main.level *,
+body:not(.runner-running) main.level *::before {
+  animation-play-state: paused !important;
+}
+
+main.level {
+  position: relative;
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: flex-end;
+  width: max-content;
+  height: var(--world-height, 300px);
+  /* padding-bottom: 50px; */
+  overflow: visible;
+}
+
+.block {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.block,
+.tile {
+  /* Nested blocks and tiles need their own elevation, not their parent's. */
+  --level-rise: 0px;
+  margin-bottom: var(--level-rise);
+  border-color: var(--block-background-color);
+}
+
+.level-0 {
+  --level-rise: 0px;
+}
+
+.level-1 {
+  --level-rise: 20px;
+}
+
+.level-2 {
+  --level-rise: 40px;
+}
+
+.level-3 {
+  --level-rise: 60px;
+}
+
+.level-4 {
+  --level-rise: 80px;
+}
+
+.level-5 {
+  --level-rise: 100px;
+}
+
+.level-6 {
+  --level-rise: 120px;
+}
+
+.level-7 {
+  --level-rise: 140px;
+}
+
+.level-8 {
+  --level-rise: 160px;
+}
+
+.level-9 {
+  --level-rise: 180px;
+}
+
+.level-10 {
+  --level-rise: 200px;
+}
+
+.level-11 {
+  --level-rise: 220px;
+}
+
+.level-12 {
+  --level-rise: 240px;
+}
+
+.level-13 {
+  --level-rise: 260px;
+}
+
+.level-14 {
+  --level-rise: 280px;
+}
+
+.block,
+.platform,
+.spacer {
+  --block-width: 50px;
+  width: var(--block-width);
+}
+
+.block {
+  position: relative;
+  flex: none;
+  height: 20px;
+  background: var(--block-background-color);
+}
+
+.spacer {
+  height: 20px;
+}
+
+.ground {
+  border: var(--ground-border-width) solid var(--ground-border-color);
+}
+
+.block.brown {
+  background-color: #8b5a2b;
+}
+
+.block.red {
+  background-color: #df3945;
+}
+
+.block.teleport {
+  position: relative;
+  /* The teleport artwork is a ::before that sits above the block. */
+  overflow: visible;
+  border-color: #ffe27a;
+  /* Pairs are matched by background-color, so every endpoint must set its own. */
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.teleport.start::before,
+.teleport.end::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: calc(100% + var(--ground-border-width));
+  transform: translateX(-50%);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+}
+
+.teleport.start::before {
+  width: 64px;
+  aspect-ratio: 80 / 80;
+  background-image: var(--runner-teleport-art, url("/tiles/teleport.png"));
+}
+
+.teleport.end::before {
+  width: 72px;
+  aspect-ratio: 80 / 38;
+  background-image: var(--runner-pad-art, url("/tiles/pad.png"));
+}
+
+.xxs {
+  --block-width: 20px;
+}
+
+.xs {
+  --block-width: 30px;
+}
+
+.s {
+  --block-width: 40px;
+}
+
+.m {
+  --block-width: 50px;
+}
+
+.l {
+  --block-width: 75px;
+}
+
+.xl {
+  --block-width: 110px;
+}
+
+.xxl {
+  --block-width: 220px;
+}
+
+.spacer {
+  position: relative;
+  display: block;
+  flex: none;
+  height: 0;
+  border: 0;
+  background: transparent;
+}
+
+.path {
+  display: contents;
+}
+
+.path>.tile,
+.path>.block,
+.path>.spacer,
+.path>.spike {
+  position: relative;
+  flex: none;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.tile.h {
+  flex-direction: row;
+  align-items: flex-end;
+}
+
+.tile.between {
+  justify-content: space-between
+}
+
+/* Horizontal placement: the cross axis of a column tile, the main axis of a row (.h) tile. */
+.tile.left {
+  align-items: flex-start;
+}
+
+.tile.middle {
+  align-items: center;
+}
+
+.tile.right {
+  align-items: flex-end;
+}
+
+.tile.h.left {
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.tile.h.middle {
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.tile.h.right {
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+#start::before,
+#portal::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  transform: translateX(-50%);
+  height: var(--endpoint-art-height);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+}
+
+/* Endpoints default to their artwork width; a size class (xs, xl, …) overrides it. */
+#start.block:not(.xxs, .xs, .s, .m, .l, .xl, .xxl) {
+  --block-width: var(--start-art-width);
+}
+
+#portal.block:not(.xxs, .xs, .s, .m, .l, .xl, .xxl) {
+  --block-width: var(--portal-art-width);
+}
+
+#start::before {
+  /* Align the artwork's grass line with the top of the ground block. */
+  top: calc(var(--endpoint-art-height) * -350 / 503 - var(--ground-border-width));
+  aspect-ratio: 300 / 503;
+  background-image: var(--runner-start-art, url("/tiles/start.png"));
+}
+
+#portal::before {
+  top: calc(var(--endpoint-art-height) * -0.85 - var(--ground-border-width));
+  aspect-ratio: 498 / 512;
+  background-image: var(--runner-portal-art, url("/tiles/portal-shimmer.gif"));
+}
+
+#start,
+#portal {
+  position: relative;
+  flex: none;
+  /* The endpoint artwork is a ::before that extends beyond the block. */
+  overflow: visible;
+}
+
+.tile>.block {
+  position: relative;
+  flex: none;
+}
+
+.tile-label {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  color: #fff6dc;
+  font: 700 11px/1.1 ui-monospace, monospace;
+  text-align: center;
+  text-shadow: 0 1px 3px #160d2c;
+  pointer-events: none;
+}
+
+.tile.gem,
+.tile.heart,
+.tile.health,
+.tile.enemy {
+  align-items: stretch;
+}
+
+.tile.gem,
+.tile.heart,
+.tile.health {
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 60px;
+  align-items: center;
+}
+
+.tile.gem>.tile-art,
+.tile.heart>.tile-art,
+.tile.health>.tile-art,
+.pickup-art {
+  flex: none;
+}
+
+.pickup {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.heart-icon,
+.enemy-icon {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: #ff4e73;
+  font: bold 40px/1 sans-serif;
+}
+
+.enemy-icon {
+  color: #d7f45a;
+}
+
+.spike {
+  position: relative;
+  flex: none;
+  width: 120px;
+  height: 19px;
+  /* A zero layout height isn't a spike disarm. */
+  min-height: 19px;
+  background-color: transparent;
+  background-image: url("/tiles/spikes.png");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  /* A spike is always fully drawn, so its hit box is exactly what is visible. */
+  visibility: visible !important;
+  opacity: 1 !important;
+  clip-path: none !important;
+  overflow: visible;
+}
+
+.block:has(> .spike) {
+  overflow: visible;
+}
+
+/*
+ * <div class="block ground spikes"></div>
+ * The spikes are drawn by ::before on top of the block, matching its width.
+ * data-spikes="on" (default) keeps them raised, "off" keeps them lowered, and
+ * "animate" raises and lowers them. data-spikes-cycle sets the cycle time (e.g. "4s").
+ */
+.block.spikes {
+  overflow: visible;
+}
+
+/* :where() keeps these defaults at the lowest specificity so level CSS can override them. */
+:where(.block.spikes)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--ground-border-width) * -1);
+  bottom: calc(100% + var(--ground-border-width));
+  width: calc(100% + var(--ground-border-width) * 2);
+  height: 19px;
+  background-image: url("/tiles/spikes.png");
+  /* "round" rescales the tooth strip to a whole number of teeth, so any block width works. */
+  background-repeat: round no-repeat;
+  background-size: auto 100%;
+  pointer-events: none;
+}
+
+:where(.block.spikes[data-spikes="off"])::before {
+  transform: translateY(100%);
+  clip-path: inset(0 0 100% 0);
+}
+
+:where(.block.spikes[data-spikes="animate"])::before {
+  animation: spikes-cycle 3s ease-in-out infinite;
+}
+
+:where(.block.spikes[data-spikes="animate"][data-spikes-cycle="1s"])::before { animation-duration: 1s; }
+:where(.block.spikes[data-spikes="animate"][data-spikes-cycle="2s"])::before { animation-duration: 2s; }
+:where(.block.spikes[data-spikes="animate"][data-spikes-cycle="4s"])::before { animation-duration: 4s; }
+:where(.block.spikes[data-spikes="animate"][data-spikes-cycle="5s"])::before { animation-duration: 5s; }
+
+/* The lowered part is clipped so spikes sink into the block instead of overlapping it. */
+@keyframes spikes-cycle {
+  0%, 25%, 75%, 100% { transform: translateY(0); clip-path: inset(0 0 0 0); }
+  35%, 65% { transform: translateY(100%); clip-path: inset(0 0 100% 0); }
+}
+
+/* Injected by the game; the engine sizes its hit box from the ::before above. */
+.block.spikes > .spike-hitbox {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: none;
+  visibility: hidden !important;
+  pointer-events: none;
+}
+
+main.level>.kill-zone {
+  position: absolute;
+  top: calc(var(--world-height, 300px) + 10px);
+  left: 0;
+  width: 100%;
+  height: 1px;
+  flex: none;
+  visibility: hidden;
+  pointer-events: none;
+  border: 0 !important;
+}
+
+#ground {
+  display: none;
+  background-color: transparent !important;
+  border-color: transparent !important;
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gem Runner Localized Campaign Level Index",
+  "description": "The only campaign catalog data served for a locale: ordered worlds and their level IDs, localized names, and short descriptions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "worlds"
+  ],
+  "properties": {
+    "version": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "integer",
+          "minimum": 0
+        }
+      ]
+    },
+    "worlds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "levels"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hidden": {
+            "type": "boolean",
+            "default": false
+          },
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "name",
+                "shortDescription"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[0-9]{2}-[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "shortDescription": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": ["runner", "quiz", "boss"],
+                  "description": "Level type for campaign navigation; omitted for runner levels."
+                },
+                "hidden": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "version": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+schemaVersion: 1
+levelId: 01-08-quiz-selectors
+learningObjectives:
+  - Identify element, class, ID, descendant, and compound selectors from their syntax.
+  - Compare selector specificity and predict which elements a selector matches.
+kind: quiz
+quiz:
+  instructions: "Choose one answer for each question, check your answer for feedback, then finish the quiz."
+  example:
+    title: "Build a collectible card"
+    description: "The HTML gives each part a class. The CSS class selectors style those parts, and the preview shows the combined result."
+    html: |
+      <article class="trail-card">
+        <span class="gem" aria-hidden="true">✦</span>
+        <p class="eyebrow">GEM RUNNER · TRAIL NOTES</p>
+        <h2 class="title">Moonlit route</h2>
+        <p class="description">A quiet path winds beneath the old forest canopy.</p>
+        <a class="button" href="#">View trail</a>
+      </article>
+    css: |
+      .trail-card {
+        display: grid;
+        gap: 12px;
+        max-width: 360px;
+        padding: 24px;
+        border: 1px solid #bde7d4;
+        border-radius: 18px;
+        background: linear-gradient(145deg, #f2fff8, #d5f2e5);
+        color: #173c32;
+      }
+
+      .gem { color: #8256e8; font-size: 28px; }
+      .eyebrow { margin: 0; color: #52786b; font-size: 10px; letter-spacing: .14em; }
+      .title { margin: 0; font-size: 24px; }
+      .description { margin: 0; line-height: 1.5; }
+      .button { justify-self: start; padding: 9px 13px; border-radius: 7px; background: #286b54; color: white; text-decoration: none; }
+  questions:
+    - prompt: "Which selector targets every element with class=\"gem\"?"
+      choices: ["#gem",".gem","gem"]
+      answer: 1
+      explanation: "A class selector begins with a dot, so .gem matches any element carrying that class."
+    - prompt: "What does .card .title select?"
+      choices: ["A .title inside a .card","A .card inside a .title","Only an element with both classes"]
+      answer: 0
+      explanation: "The space is the descendant combinator. It matches .title elements anywhere inside .card."
+    - prompt: "Which selector has the highest specificity?"
+      choices: [".portal","main .portal","#portal"]
+      answer: 2
+      explanation: "An ID selector contributes more specificity than any class or type selector."
+    - prompt: "Which selector targets a <button> with class=\"start\"?"
+      choices: ["button.start",".button start","button #start"]
+      answer: 0
+      explanation: "Combining the type and class without a space selects a button that has the start class."
+scoring:
+  parSeconds: 60
+  htmlBudget: 100
+  cssBudget: 40
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+restrictions:
+  forbiddenClasses: []
+  forbiddenTriggers: []
+  forbiddenProperties: []

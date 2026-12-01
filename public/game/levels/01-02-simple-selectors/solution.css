@@ -1,0 +1,7 @@
+#steps span, .bottom {
+  border-style: solid;
+}
+
+#start, .top {
+  border: none;
+}

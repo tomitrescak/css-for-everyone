@@ -1,0 +1,296 @@
+schemaVersion: 1
+levelId: 01-04-quiz-css-combinators
+learningObjectives:
+  - Predict which event text matches descendant, child, adjacent-sibling, and
+    subsequent-sibling selectors.
+kind: quiz
+quiz:
+  instructions: Choose one answer for each question. Each question starts from the
+    original example unless it says otherwise. Check your answer for feedback,
+    then finish the quiz.
+  example:
+    title: The campus events schedule
+    description: Use the HTML relationships and CSS rules to predict which parts of
+      the schedule are styled. Each question starts from this example.
+    html: |
+      <main>
+        <section class="schedule" aria-label="Campus events">
+          <h1>Coming up</h1>
+          <p class="notice">Tickets are available at the welcome desk.</p>
+
+          <article class="event">
+            <h2>Live music</h2>
+            <p>Starts at 7 pm</p>
+            <div class="venue"><p>Venue: Studio A</p></div>
+            <p>Doors open at 6:30 pm</p>
+          </article>
+
+          <article class="event">
+            <h2>Film night</h2>
+            <p>Starts at 8 pm</p>
+            <div class="venue"><p>Venue: Black Box</p></div>
+            <p>Doors open at 7:30 pm</p>
+          </article>
+        </section>
+      </main>
+    css: |
+      body {
+        margin: 0;
+        padding: 1rem;
+        background: #f4f6f7;
+        font: 16px/1.5 Arial, sans-serif;
+        color: #24313a;
+      }
+      .schedule {
+        max-width: 34rem;
+        margin: 0 auto;
+        padding: 1rem;
+        background: white;
+      }
+      .schedule h1 {
+        margin-top: 0;
+      }
+      .schedule > .notice {
+        padding: 0.6rem;
+        border-left: 4px solid #287d8c;
+      }
+      .event {
+        margin-top: 1rem;
+        padding: 0.8rem;
+        border: 1px solid #bdc9ce;
+      }
+      .event h2 {
+        margin: 0;
+      }
+  questions:
+    - prompt: In the HTML for each event, which detail comes immediately after the
+        `<h2>` heading?
+      choices:
+        - The start-time paragraph.
+        - The venue paragraph.
+        - The door-opening paragraph.
+      answer: 0
+      explanation: The start-time paragraph is the next element after each event
+        heading. The venue div and door-opening paragraph come later.
+    - prompt: Which two paragraphs `<p>` are direct children of each `.event` article?
+      choices:
+        - The start times and door-opening times.
+        - The start times and venue names.
+        - The start times, venue names, and door-opening times.
+      answer: 0
+      explanation: The start-time and door-opening paragraphs are direct children of
+        each event. Each venue paragraph is inside a div, so it is not a direct
+        child of the event.
+    - prompt: "Apply this change to the original example: make the start-time and
+        door-opening details red, but leave venue names unchanged. Which rule
+        should you add?"
+      choices:
+        - "`.event h2 + p { color: #b1403a; }`"
+        - "`.event h2 ~ p { color: #b1403a; }`"
+        - "`.event p { color: #b1403a; }`"
+      answer: 1
+      explanation: Both the start-time and door-opening paragraphs are later siblings
+        of their event heading, so the subsequent-sibling selector colors them.
+        The adjacent-sibling selector reaches only the start time, while `.event
+        p` also colors the nested venue paragraph.
+      explanationExample:
+        html: |
+          <main>
+            <section class="schedule" aria-label="Campus events">
+              <h1>Coming up</h1>
+              <p class="notice">Tickets are available at the welcome desk.</p>
+
+              <article class="event">
+                <h2>Live music</h2>
+                <p>Starts at 7 pm</p>
+                <div class="venue"><p>Venue: Studio A</p></div>
+                <p>Doors open at 6:30 pm</p>
+              </article>
+
+              <article class="event">
+                <h2>Film night</h2>
+                <p>Starts at 8 pm</p>
+                <div class="venue"><p>Venue: Black Box</p></div>
+                <p>Doors open at 7:30 pm</p>
+              </article>
+            </section>
+          </main>
+        css: |
+          body {
+            margin: 0;
+            padding: 1rem;
+            background: #f4f6f7;
+            font: 16px/1.5 Arial, sans-serif;
+            color: #24313a;
+          }
+          .schedule {
+            max-width: 34rem;
+            margin: 0 auto;
+            padding: 1rem;
+            background: white;
+          }
+          .schedule h1 {
+            margin-top: 0;
+          }
+          .schedule > .notice {
+            padding: 0.6rem;
+            border-left: 4px solid #287d8c;
+          }
+          .event {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border: 1px solid #bdc9ce;
+          }
+          .event h2 {
+            margin: 0;
+          }
+          .event h2 ~ p {
+            color: #b1403a;
+          }
+    - prompt: "Apply this change to the original example: add a rule that gives every
+        paragraph inside `.schedule`, including nested venue details, a pale
+        green background. Which rule does that?"
+      choices:
+        - "`.schedule > p { background: #e5f5ee; }`"
+        - "`.schedule p { background: #e5f5ee; }`"
+        - "`.event > p { background: #e5f5ee; }`"
+      answer: 1
+      explanation: The space in `.schedule p` matches paragraphs anywhere inside the
+        schedule, including those nested inside a venue div. The child selectors
+        in the other choices only match direct children.
+      explanationExample:
+        html: |
+          <main>
+            <section class="schedule" aria-label="Campus events">
+              <h1>Coming up</h1>
+              <p class="notice">Tickets are available at the welcome desk.</p>
+
+              <article class="event">
+                <h2>Live music</h2>
+                <p>Starts at 7 pm</p>
+                <div class="venue"><p>Venue: Studio A</p></div>
+                <p>Doors open at 6:30 pm</p>
+              </article>
+
+              <article class="event">
+                <h2>Film night</h2>
+                <p>Starts at 8 pm</p>
+                <div class="venue"><p>Venue: Black Box</p></div>
+                <p>Doors open at 7:30 pm</p>
+              </article>
+            </section>
+          </main>
+        css: |
+          body {
+            margin: 0;
+            padding: 1rem;
+            background: #f4f6f7;
+            font: 16px/1.5 Arial, sans-serif;
+            color: #24313a;
+          }
+          .schedule {
+            max-width: 34rem;
+            margin: 0 auto;
+            padding: 1rem;
+            background: white;
+          }
+          .schedule h1 {
+            margin-top: 0;
+          }
+          .schedule p {
+            background: #e5f5ee;
+          }
+          .schedule > .notice {
+            padding: 0.6rem;
+            border-left: 4px solid #287d8c;
+          }
+          .event {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border: 1px solid #bdc9ce;
+          }
+          .event h2 {
+            margin: 0;
+          }
+    - prompt: "Apply this change to the original example: make each venue name teal,
+        but leave event times and door-opening details unchanged. Which rule
+        should you add?"
+      choices:
+        - "`.event p { color: #287d8c; }`"
+        - "`.event > p { color: #287d8c; }`"
+        - "`.venue > p { color: #287d8c; }`"
+      answer: 2
+      explanation: Each venue paragraph is a direct child of an element with the
+        `venue` class, so `.venue > p` colors the venue names alone. The other
+        selectors also match event-time or door-opening paragraphs.
+      explanationExample:
+        html: |
+          <main>
+            <section class="schedule" aria-label="Campus events">
+              <h1>Coming up</h1>
+              <p class="notice">Tickets are available at the welcome desk.</p>
+
+              <article class="event">
+                <h2>Live music</h2>
+                <p>Starts at 7 pm</p>
+                <div class="venue"><p>Venue: Studio A</p></div>
+                <p>Doors open at 6:30 pm</p>
+              </article>
+
+              <article class="event">
+                <h2>Film night</h2>
+                <p>Starts at 8 pm</p>
+                <div class="venue"><p>Venue: Black Box</p></div>
+                <p>Doors open at 7:30 pm</p>
+              </article>
+            </section>
+          </main>
+        css: |
+          body {
+            margin: 0;
+            padding: 1rem;
+            background: #f4f6f7;
+            font: 16px/1.5 Arial, sans-serif;
+            color: #24313a;
+          }
+          .schedule {
+            max-width: 34rem;
+            margin: 0 auto;
+            padding: 1rem;
+            background: white;
+          }
+          .schedule h1 {
+            margin-top: 0;
+          }
+          .schedule > .notice {
+            padding: 0.6rem;
+            border-left: 4px solid #287d8c;
+          }
+          .event {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border: 1px solid #bdc9ce;
+          }
+          .event h2 {
+            margin: 0;
+          }
+          .venue > p {
+            color: #287d8c;
+          }
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 100
+  cssBudget: 40
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+  interactive: false
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: false
+  readonlyCss: false

@@ -1,0 +1,105 @@
+gameobjects:
+  level:
+    parameters:
+      gravity:
+        default: 980
+        dataAttribute: data-gravity
+      runSpeed:
+        default: 180
+        dataAttribute: data-run-speed
+
+  ground:
+    parameters:
+      dottedMultiplier:
+        default: 0.55
+        dataAttribute: data-dotted-multiplier
+      dashedMultiplier:
+        default: 1.6
+        dataAttribute: data-dashed-multiplier
+      stopOnRed:
+        default: true
+        dataAttribute: data-stop-on-red
+
+  platform: {}
+  block:
+    parameters:
+      jump:
+        default: 1
+        dataAttribute: data-jump
+  tile: {}
+  spacer: {}
+  xxs: {}
+  xs: {}
+  s: {}
+  m: {}
+  l: {}
+  xl: {}
+  xxl: {}
+  brown: {}
+  wall: {}
+  turn: {}
+  kill-zone: {}
+  trigger: {}
+
+  gem:
+    parameters:
+      value:
+        default: 1
+        dataAttribute: data-value
+
+  pickable:
+    parameters:
+      value:
+        default: 1
+        dataAttribute: data-value
+
+  health:
+    parameters:
+      amount:
+        default: 1
+        dataAttribute: data-amount
+
+  enemy:
+    parameters:
+      damage:
+        default: 1
+        dataAttribute: data-damage
+      knockbackHeight:
+        default: 30
+        dataAttribute: data-knockback-height
+
+  spike:
+    parameters:
+      damage:
+        default: 1
+        dataAttribute: data-damage
+      knockbackHeight:
+        default: 30
+        dataAttribute: data-knockback-height
+
+  hazard:
+    parameters:
+      damage:
+        default: 1
+        dataAttribute: data-damage
+      knockbackHeight:
+        default: 30
+        dataAttribute: data-knockback-height
+
+  portal:
+    parameters:
+      winDuration:
+        default: 1800
+        dataAttribute: data-win-duration
+
+  teleport:
+    parameters:
+      color:
+        default: ""
+        dataAttribute: data-color
+
+  exit:
+    parameters:
+      winDuration:
+        default: 1800
+        dataAttribute: data-win-duration

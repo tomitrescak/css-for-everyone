@@ -1,0 +1,23 @@
+schemaVersion: 1
+levelId: 01-11-spikes
+learningObjectives:
+  - Use an interaction pseudo-class to retract manual spike hazards.
+  - Use a CSS animation to raise and lower an automatic spike hazard.
+kind: runner
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 30
+  htmlBudget: 120
+  cssBudget: 60
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: true
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: true
+  readonlyCss: false

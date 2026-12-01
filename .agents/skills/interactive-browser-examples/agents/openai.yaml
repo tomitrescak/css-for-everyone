@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interactive Browser Examples"
+  short_description: "Create runnable three-file teaching demos"
+  default_prompt: "Use $interactive-browser-examples to build a self-contained HTML, CSS, and JavaScript example."

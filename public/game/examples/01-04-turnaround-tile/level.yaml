@@ -1,0 +1,22 @@
+schemaVersion: 1
+levelId: 01-04-turnaround-tile
+learningObjectives:
+  - Identify the in-game tile that launches a jump and changes the runner's direction.
+  - Build a route that turns and climbs using supported platforms.
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 122
+  cssBudget: 49
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+restrictions:
+  forbiddenClasses:
+    - noclip
+  forbiddenProperties:
+    - position
+  forbiddenTriggers: []

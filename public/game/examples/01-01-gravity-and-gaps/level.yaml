@@ -1,0 +1,22 @@
+schemaVersion: 1
+levelId: 01-01-gravity-and-gaps
+learningObjectives:
+  - Explain how gravity makes the runner fall when no platform supports it.
+  - Use a shared class to create a bridge across a gap.
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 119
+  cssBudget: 36
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+restrictions:
+  forbiddenClasses:
+    - noclip
+  forbiddenProperties:
+    - transform
+  forbiddenTriggers: []

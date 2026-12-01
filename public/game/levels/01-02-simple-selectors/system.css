@@ -1,0 +1,7 @@
+.block, span {
+  border-width: 3px;
+  border-color: black;
+  display: block;
+  box-shadow: #00000040 2px 2px 6px;
+}
+

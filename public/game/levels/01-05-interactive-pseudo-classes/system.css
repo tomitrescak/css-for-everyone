@@ -1,0 +1,62 @@
+/* Fixed geometry and timing; the learner only decides which state changes which colour. */
+.gate {
+  position: relative;
+  overflow: visible;
+  color: #ffffff;
+  font: 700 11px/1 ui-monospace, monospace;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* An invisible taller hit area keeps the pointer on the gate while the runner walks off it. */
+.gate::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.tele-high {
+  cursor: pointer;
+}
+
+.tele-high::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -10px;
+  bottom: 0;
+  left: -10px;
+}
+
+.tele-high:focus {
+  outline: none;
+}
+
+.spike {
+  width: 80px;
+}
+
+.spike-base {
+  --block-width: 80px;
+}
+
+.spike-slot {
+  overflow: hidden;
+}
+
+.trap .spike {
+  animation: spike-cycle 4s ease-in-out infinite;
+  animation-delay: -2.9s;
+}
+
+.trap ~ .trap .spike {
+  animation-delay: -0.4s;
+}
+
+@keyframes spike-cycle {
+  0%, 20%, 80%, 100% { transform: translateY(0); }
+  30%, 70% { transform: translateY(100%); }
+}

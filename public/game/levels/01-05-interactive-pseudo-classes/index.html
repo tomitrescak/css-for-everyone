@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Pseudo-Classes</title>
+  <link rel="stylesheet" href="../../system.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+<main class="level">
+  <div id="start" class="block ground l"></div>
+  <button class="block ground switch" type="button" aria-label="Hover over or focus this control to retract the spikes">
+    HOVER OR FOCUS TO LOWER SPIKES
+  </button>
+  <div class="tile trap">
+    <div class="block spike xs" data-damage="2"></div>
+    <div class="block ground xs"></div>
+  </div>
+  <div class="tile trap">
+    <div class="block spike xs" data-damage="2"></div>
+    <div class="block ground xs"></div>
+  </div>
+  <div id="portal" class="block ground l"></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+.level {
+  padding: 12px;
+}
+
+.card {
+  width: 320px;
+  height: 100px;
+  margin-bottom: 12px;
+  padding: 16px;
+}
+
+.card-sun {
+  background: gold;
+  border: 3px solid black;
+}
+
+.card-mint {
+  background-color: #d5f2e5;
+  border-width: 4px;
+  border-style: dashed;
+  border-color: #3157a4;
+}
+
+.card-sky {
+  background: lightblue;
+  border-bottom: 6px solid navy;
+}

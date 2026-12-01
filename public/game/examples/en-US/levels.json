@@ -1,0 +1,72 @@
+{
+  "version": "1",
+  "worlds": [
+    {
+      "id": "selectors",
+      "name": "Selectors",
+      "levels": [
+        {
+          "id": "01-01-gravity-and-gaps",
+          "name": "Gravity and Gaps",
+          "shortDescription": "Gravity pulls the runner down; only solid borders support him."
+        },
+        {
+          "id": "01-02-solid-borders",
+          "name": "Solid Borders",
+          "shortDescription": "A solid border supports the runner when CSS gives it a solid border."
+        },
+        {
+          "id": "01-03-jumping-stairs",
+          "name": "Jumping Stairs",
+          "shortDescription": "Block width and border style determine the jump reach at normal, boosted, and slowed speeds."
+        },
+        {
+          "id": "01-04-turnaround-tile",
+          "name": "Turnaround Tile",
+          "shortDescription": "A brown tile changes direction when the runner hits its side."
+        },
+        {
+          "id": "01-05-spike-hazard",
+          "name": "Spike Hazard",
+          "shortDescription": "Trigger boxes on spikes deal damage when the runner overlaps them."
+        },
+        {
+          "id": "01-06-health-pickup",
+          "name": "Health Pickup",
+          "shortDescription": "A .trigger.health collision restores one lost heart."
+        },
+        {
+          "id": "01-07-portal-victory",
+          "name": "Portal Victory",
+          "shortDescription": "Entering the portal completes the level, plays jump.gif, then returns to idle."
+        },
+        {
+          "id": "01-08-quiz-selectors",
+          "name": "Selector Check",
+          "shortDescription": "Test how element, class, and ID selectors choose elements."
+        },
+        {
+          "id": "01-09-quiz-flexbox",
+          "name": "Flexbox Check",
+          "shortDescription": "Check your understanding of flex containers, axes, and alignment."
+        },
+        {
+          "id": "01-10-boss-newsletter",
+          "name": "Boss: Newsletter Card",
+          "shortDescription": "Rebuild a responsive newsletter sign-up card at two viewport sizes."
+        }
+      ]
+    },
+    {
+      "id": "bosses",
+      "name": "Boss Challenges",
+      "levels": [
+        {
+          "id": "02-01-boss-profile",
+          "name": "Boss: Trail Guide Profile",
+          "shortDescription": "Recreate a responsive profile panel with CSS Grid and a stacked mobile layout."
+        }
+      ]
+    }
+  ]
+}

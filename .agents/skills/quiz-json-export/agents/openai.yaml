@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quiz JSON Export"
+  short_description: "Generate import-ready higher-order quizzes"
+  default_prompt: "Use $quiz-json-export to generate an import-ready JSON quiz from this lesson."

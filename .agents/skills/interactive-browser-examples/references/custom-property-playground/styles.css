@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  background: #f4f4f7;
+  color: #20202a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  min-block-size: 100vh;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 3rem);
+  place-items: center;
+}
+
+main {
+  display: grid;
+  inline-size: min(100%, 46rem);
+  gap: 1.5rem;
+}
+
+h1,
+p {
+  margin-block: 0;
+}
+
+.playground {
+  display: grid;
+  grid-template-columns: minmax(13rem, 1fr) minmax(15rem, 1.4fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.controls,
+.card {
+  border: 1px solid #d4d4dc;
+  border-radius: 1rem;
+  box-shadow: 0 0.7rem 2rem rgb(30 30 45 / 10%);
+}
+
+.controls {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.25rem;
+  background: white;
+}
+
+.control {
+  display: grid;
+  gap: 0.4rem;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+input[type="range"] {
+  inline-size: 100%;
+}
+
+button {
+  min-block-size: 2.75rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #252536;
+  color: white;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 0.2rem solid #146ef5;
+  outline-offset: 0.2rem;
+}
+
+.card {
+  --accent: #6d4aff;
+  --radius: 18px;
+
+  min-block-size: 18rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: white;
+  transition: border-radius 160ms ease, background-color 160ms ease;
+}
+
+.value {
+  font-family: ui-monospace, monospace;
+}
+
+@media (max-width: 38rem) {
+  .playground {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

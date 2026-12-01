@@ -1,0 +1,40 @@
+schemaVersion: 1
+levelId: 01-06-position-and-language
+learningObjectives:
+  - Select first and last children with :first-child and :last-child.
+  - Count all element siblings from one to a target position with
+    :nth-child(number).
+  - Select alternating children with :nth-child(odd) or :nth-child(even).
+  - Match elements by their own or inherited language with :lang(), including
+    regional variants.
+kind: runner
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+  systemCss: system.css
+scoring:
+  parSeconds: 16
+  htmlBudget: 375
+  cssBudget: 11
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  forbiddenSelectors:
+    - class
+    - id
+    - attribute
+    - "*"
+    - single element
+    - :not()
+    - :has()
+    - :first-of-type
+    - :last-of-type
+    - :nth-of-type()
+    - :nth-last-of-type()
+    - :only-of-type
+  forbiddenProperties: []
+  readonlyHtml: true
+  readonlyCss: false

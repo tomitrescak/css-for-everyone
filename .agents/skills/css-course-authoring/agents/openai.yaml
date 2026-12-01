@@ -1,0 +1,4 @@
+interface:
+  display_name: "CSS Course Authoring"
+  short_description: "Build clear, runnable, accessible CSS lessons"
+  default_prompt: "Use $css-course-authoring to create or improve a CSS lesson in this project."

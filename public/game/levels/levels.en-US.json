@@ -1,0 +1,177 @@
+{
+  "version": "3",
+  "worlds": [
+    {
+      "id": "selectors",
+      "name": "Selectors",
+      "levels": [
+        {
+          "id": "01-01-introduction",
+          "name": "Introduction",
+          "shortDescription": "Learn the rules of the game and some basic CSS syntax"
+        },
+        {
+          "id": "01-01-quiz-introduction",
+          "name": "Introduction Quiz",
+          "shortDescription": "Predict how changes to classes and CSS values affect web buttons",
+          "kind": "quiz",
+          "version": "4"
+        },
+        {
+          "id": "01-01-builder-backgrounds-borders",
+          "name": "Color and Border Builder",
+          "shortDescription": "Recreate three blocks using background colors and borders.",
+          "kind": "boss",
+          "version": "4"
+        },
+        {
+          "id": "01-02-class-selector",
+          "name": "Class Selector",
+          "shortDescription": "Add a shared class to make both platforms safe for the runner."
+        },
+        {
+          "id": "01-02-simple-selectors",
+          "name": "Simple Selectors",
+          "shortDescription": "Collect the gem and reach the portal by using the simple selectors."
+        },
+        {
+          "id": "01-02-quiz-simple-selectors",
+          "name": "Simple Selectors Quiz",
+          "shortDescription": "Check element, ID and class selectors",
+          "kind": "quiz"
+        },
+        {
+          "id": "01-04-css-combinators",
+          "name": "CSS Combinators",
+          "shortDescription": "Use child and sibling relationships to cross three gaps and collect gems."
+        },
+        {
+          "id": "01-04-quiz-css-combinators",
+          "name": "Combinators Quiz",
+          "shortDescription": "Check the four combinators",
+          "kind": "quiz",
+          "version": "4"
+        },
+        {
+          "id": "01-05-interactive-pseudo-classes",
+          "name": "Interactive Pseudo-Classes",
+          "shortDescription": "Use hover or focus to retract the spikes, then run safely to the portal."
+        },
+        {
+          "id": "01-05-quiz-interactive-pseudo-classes",
+          "name": "Interactive Pseudo-Classes Quiz",
+          "shortDescription": "Check :hover and :focus",
+          "kind": "quiz"
+        },
+        {
+          "id": "01-06-position-and-language",
+          "name": "Position & Language Selectors",
+          "shortDescription": "Make every gap in five rows safe with child-position and language selectors",
+          "version": "4"
+        },
+        {
+          "id": "01-06-quiz-position-and-language",
+          "name": "Position & Language Quiz",
+          "shortDescription": "Check child-position and language selectors",
+          "kind": "quiz"
+        },
+        {
+          "id": "01-07-before-spikes",
+          "name": "Before the Spikes",
+          "shortDescription": "Target generated spikes with a pseudo-element and clear the route"
+        },
+        {
+          "id": "01-08-attribute-route",
+          "name": "Attribute Route",
+          "shortDescription": "Use an exact-value attribute selector to support both bridges and exclude scenery and decoys"
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "name": "Examples",
+      "levels": [
+        {
+          "id": "00-01-demo-completion",
+          "name": "Demo Completion",
+          "shortDescription": "Shows how to complete a level",
+          "hidden": true
+        },
+        {
+          "id": "01-01-gravity-and-gaps",
+          "name": "Gravity and Gaps",
+          "shortDescription": "Gravity pulls the runner down; only solid borders support him."
+        },
+        {
+          "id": "01-02-pilot",
+          "name": "Pilot",
+          "shortDescription": "Pilot example level."
+        },
+        {
+          "id": "01-02-solid-borders",
+          "name": "Solid Borders",
+          "shortDescription": "A solid border supports the runner when CSS gives it a solid border."
+        },
+        {
+          "id": "01-03-jumping-stairs",
+          "name": "Jumping Stairs",
+          "shortDescription": "Block width and border style determine the jump reach at normal, boosted, and slowed speeds."
+        },
+        {
+          "id": "01-04-turnaround-tile",
+          "name": "Turnaround Tile",
+          "shortDescription": "A brown tile changes direction when the runner hits its side."
+        },
+        {
+          "id": "01-05-spike-hazard",
+          "name": "Spike Hazard",
+          "shortDescription": "Trigger boxes on spikes deal damage when the runner overlaps them."
+        },
+        {
+          "id": "01-06-health-pickup",
+          "name": "Health Pickup",
+          "shortDescription": "A .trigger.health collision restores one lost heart."
+        },
+        {
+          "id": "01-07-portal-victory",
+          "name": "Portal Victory",
+          "shortDescription": "Entering the portal completes the level, plays jump.gif, then returns to idle."
+        },
+        {
+          "id": "01-08-quiz-selectors",
+          "name": "Selector Check",
+          "shortDescription": "Test how element, class, and ID selectors choose elements.",
+          "kind": "quiz"
+        },
+        {
+          "id": "01-09-quiz-flexbox",
+          "name": "Flexbox Check",
+          "shortDescription": "Check your understanding of flex containers, axes, and alignment.",
+          "kind": "quiz"
+        },
+        {
+          "id": "01-10-boss-newsletter",
+          "name": "Boss: Newsletter Card",
+          "shortDescription": "Rebuild a responsive newsletter sign-up card at two viewport sizes.",
+          "kind": "boss"
+        },
+        {
+          "id": "01-11-spikes",
+          "name": "01-11-spikes",
+          "shortDescription": "Retract manual spikes with a pseudo-class and time an automatic spike with a CSS animation."
+        },
+        {
+          "id": "01-12-teleports",
+          "name": "Teleports",
+          "shortDescription": "Pair teleport starts and ends by matching background colours."
+        },
+        {
+          "id": "02-01-boss-profile",
+          "name": "Boss: Trail Guide Profile",
+          "shortDescription": "Recreate a responsive profile panel with CSS Grid and a stacked mobile layout.",
+          "kind": "boss"
+        }
+      ]
+    }
+  ]
+}

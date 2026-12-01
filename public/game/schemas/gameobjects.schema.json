@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gem Runner Game Object Configuration",
+  "description": "Class-name game objects and their configurable parameters. Matching data-* attributes on HTML elements override configured defaults.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["gameobjects"],
+  "properties": {
+    "gameobjects": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z][a-z0-9-]*$": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "parameters": {
+              "type": "object",
+              "patternProperties": {
+                "^[a-z][a-zA-Z0-9]*$": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "default": { "type": ["number", "string", "boolean"] },
+                    "dataAttribute": { "type": "string", "pattern": "^data-[a-z0-9]+(?:-[a-z0-9]+)*$" },
+                    "presets": {
+                      "type": "object",
+                      "patternProperties": { "^[a-z][a-z0-9-]*$": { "type": ["number", "string", "boolean"] } },
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

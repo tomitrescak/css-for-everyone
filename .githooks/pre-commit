@@ -1,0 +1,10 @@
+#!/bin/sh
+node_path=$(git config --local --get gemrunner.nodePath)
+if [ -n "$node_path" ] && [ -x "$node_path" ]; then
+  exec "$node_path" scripts/bump-level-versions.mjs
+fi
+if command -v node >/dev/null 2>&1; then
+  exec node scripts/bump-level-versions.mjs
+fi
+echo "Node.js not found. Run 'node scripts/install-git-hooks.mjs' in a terminal to configure the hook." >&2
+exit 1

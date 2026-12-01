@@ -1,0 +1,4 @@
+interface:
+  display_name: "Activity-First Lesson Format"
+  short_description: "Structure lessons around practice and feedback"
+  default_prompt: "Use $activity-first-lesson-format to create a concise, hands-on course lesson with examples, quizzes, and a project milestone."

@@ -1,0 +1,21 @@
+schemaVersion: 1
+levelId: 00-01-demo-completion
+learningObjectives:
+  - Observe an autonomous runner complete a level without changing its code.
+kind: runner
+source:
+  solutionHtml: index.html
+  solutionCss: index.css
+scoring:
+  parSeconds: 20
+  htmlBudget: 60
+  cssBudget: 8
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: false
+  readonlyCss: false

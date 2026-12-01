@@ -1,0 +1,22 @@
+schemaVersion: 1
+levelId: 01-07-portal-victory
+learningObjectives:
+  - Explain how overlapping the portal ends a successful run.
+  - Build a continuous route that lets the runner reach the portal.
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 138
+  cssBudget: 30
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+restrictions:
+  forbiddenClasses:
+    - noclip
+  forbiddenProperties:
+    - position
+  forbiddenTriggers: []

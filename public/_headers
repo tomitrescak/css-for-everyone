@@ -1,0 +1,8 @@
+/game/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/game/system.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/game/levels/levels.*.json
+  Cache-Control: public, max-age=0, must-revalidate

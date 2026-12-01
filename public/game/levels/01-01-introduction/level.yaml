@@ -1,0 +1,23 @@
+schemaVersion: 1
+levelId: 01-01-introduction
+learningObjectives:
+  - Explain how a CSS rule uses a selector and declarations to style HTML.
+  - Use a class selector to give a platform a solid border so the runner can
+    cross it.
+kind: runner
+source:
+  solutionHtml: solution.html
+  solutionCss: index.css
+scoring:
+  parSeconds: 5
+  htmlBudget: 30
+  cssBudget: 8
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: false
+  readonlyCss: false

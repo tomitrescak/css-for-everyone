@@ -1,0 +1,14 @@
+.level {
+  padding: 12px;
+}
+
+.card {
+  width: 320px;
+  height: 100px;
+  margin-bottom: 12px;
+  padding: 16px;
+}
+
+.card-sun {}
+.card-mint {}
+.card-sky {}

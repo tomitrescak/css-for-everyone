@@ -1,0 +1,37 @@
+schemaVersion: 1
+levelId: 01-09-quiz-flexbox
+learningObjectives:
+  - Identify the declaration that creates a flex container.
+  - Apply flex direction and axis rules to predict alignment in a flex container.
+kind: quiz
+quiz:
+  instructions: "Choose one answer for each question, check your answer for feedback, then finish the quiz."
+  questions:
+    - prompt: "Which declaration turns an element into a flex container?"
+      choices: ["display: flex;","position: flex;","flex: display;"]
+      answer: 0
+      explanation: "display: flex creates a flex formatting context for the element’s direct children."
+    - prompt: "With flex-direction: row, which axis is the main axis?"
+      choices: ["Vertical","Horizontal","It has no main axis"]
+      answer: 1
+      explanation: "The main axis follows flex-direction. A row direction runs horizontally in the usual writing mode."
+    - prompt: "Which property aligns flex items along the main axis?"
+      choices: ["align-items","justify-content","align-content"]
+      answer: 1
+      explanation: "justify-content distributes and aligns items along the main axis."
+    - prompt: "What does align-items: flex-end do in a row container?"
+      choices: ["Moves items to the bottom of the cross axis","Pushes items to the right","Adds space between items"]
+      answer: 0
+      explanation: "For a row, the cross axis is vertical, so flex-end aligns items to the bottom edge."
+scoring:
+  parSeconds: 60
+  htmlBudget: 100
+  cssBudget: 40
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+restrictions:
+  forbiddenClasses: []
+  forbiddenTriggers: []
+  forbiddenProperties: []

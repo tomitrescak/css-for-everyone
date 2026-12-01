@@ -1,0 +1,37 @@
+schemaVersion: 1
+levelId: 01-07-before-spikes
+learningObjectives:
+  - Distinguish an element from its generated ::before pseudo-element.
+  - Target a class's ::before pseudo-element with a CSS selector.
+kind: runner
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 8
+  htmlBudget: 38
+  cssBudget: 3
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  forbiddenSelectors:
+    - element
+    - "*"
+    - :nth-child()
+    - :not()
+    - :has()
+    - '"::before"'
+    - '":before"'
+  forbiddenProperties:
+    - display
+    - position
+    - transform
+    - width
+    - height
+    - --block-width
+    - order
+  readonlyHtml: true
+  readonlyCss: false

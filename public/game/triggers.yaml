@@ -1,0 +1,32 @@
+# Legacy registry for the retired selector-switchyard prototype.
+# The current campaign runtime loads class parameters from gameobjects.yaml instead.
+schemaVersion: 1
+triggers:
+  - id: runner.slow
+    computedStyle:
+      property: background-color
+      equals: "rgb(0, 0, 255)"
+    behavior:
+      type: speedMultiplier
+      value: 0.5
+      duration: untilNextTrigger
+  - id: runner.boost
+    computedStyle:
+      property: background-color
+      equals: "rgb(255, 0, 0)"
+    behavior:
+      type: speedMultiplier
+      value: 1.5
+      duration: untilNextTrigger
+  - id: runner.jump
+    computedStyle:
+      property: background-color
+      equals: "rgb(139, 90, 43)"
+    behavior:
+      type: jump
+  - id: runner.slash
+    computedStyle:
+      property: border-style
+      equals: dashed
+    behavior:
+      type: slash

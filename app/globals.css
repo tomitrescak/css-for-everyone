@@ -1,0 +1,122 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #070b18;
+  color: #eef4ff;
+  font-family: var(--app-font-family);
+}
+
+body .action-widget {
+  width: max-content;
+  min-width: min(280px, calc(100vw - 24px));
+  max-width: min(420px, calc(100vw - 24px));
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+::selection {
+  background: #48c8ff;
+  color: #07101f;
+}
+
+.appLoading {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 24px;
+  color: #dcedff;
+  background: #080d18;
+  font: 13px var(--app-font-family);
+}
+
+.appEmptyState {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  text-align: center;
+}
+
+.appEmptyState a {
+  color: #79dcff;
+  text-underline-offset: 3px;
+}
+
+.driver-popover.runner-tour-popover {
+  max-width: min(360px, calc(100vw - 28px));
+  border: 1px solid #5c79a1;
+  border-radius: 12px;
+  background: linear-gradient(150deg, #192c49, #0d1728 82%);
+  box-shadow: 0 18px 55px #000a, inset 0 1px #ffffff16;
+  color: #eaf3ff;
+  font-family: var(--app-font-family);
+}
+
+/* Draw the spotlight outside the target so overflow clipping cannot cut it off. */
+.runner-tour-spotlight-ring {
+	position: fixed;
+	z-index: 10001;
+	box-sizing: border-box;
+	border: 3px solid #ff666b;
+	border-radius: 10px;
+	background: rgb(255 76 82 / 8%);
+	box-shadow:
+		0 0 0 3px rgb(255 76 82 / 24%),
+		0 0 24px rgb(255 76 82 / 62%);
+	pointer-events: none;
+	transition:
+		left 120ms ease,
+		top 120ms ease,
+		width 120ms ease,
+		height 120ms ease;
+}
+
+.runner-tour-popover .driver-popover-title {
+  color: #f3f8ff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.runner-tour-popover .driver-popover-description {
+  color: #bdcce1;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.runner-tour-popover .driver-popover-progress-text {
+  color: #8fa8c8;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.runner-tour-popover .driver-popover-navigation-btns button {
+  border: 1px solid #42628a;
+  border-radius: 6px;
+  background: #132541;
+  color: #dceaff;
+  font-family: inherit;
+  text-shadow: none;
+}
+
+.runner-tour-popover .driver-popover-navigation-btns button:hover {
+  border-color: #59caff;
+  background: #174b78;
+  color: #fff;
+}

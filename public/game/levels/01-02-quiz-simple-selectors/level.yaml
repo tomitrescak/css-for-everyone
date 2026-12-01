@@ -1,0 +1,136 @@
+schemaVersion: 1
+levelId: 01-02-quiz-simple-selectors
+learningObjectives:
+  - Compare element, ID, and class selectors by the elements they match.
+kind: quiz
+quiz:
+  instructions: Choose one answer for each question, check your answer for
+    feedback, then finish the quiz.
+  example:
+    title: Three kinds of selector
+    description: Each rule uses a different simple selector. For each question,
+      start from this example.
+    html: |
+      <section>
+        <p id="intro">Welcome</p>
+        <p class="note">First note</p>
+        <p class="note">Second note</p>
+      </section>
+    css: |
+      p { margin: 0 0 8px; }
+      #intro { font-weight: bold; }
+      .note { color: green; }
+  questions:
+    - prompt: Which selector matches every `<p>` element?
+      choices:
+        - p
+        - .p
+        - "#p"
+      answer: 0
+      explanation: An element (type) selector is just the tag name.
+    - prompt: Which selector matches only the element with `id="intro"`?
+      choices:
+        - .intro
+        - "#intro"
+        - intro
+      answer: 1
+      explanation: An ID selector starts with a hash.
+    - prompt: How many elements does `.note` match in the example?
+      choices:
+        - "1"
+        - "2"
+        - "3"
+      answer: 1
+      explanation: Both paragraphs with class="note" match, and the intro paragraph
+        does not.
+    - prompt: What happens if you add `<div class="note">Third note</div>` after the
+        two notes?
+      choices:
+        - Only the two original notes are green.
+        - All three notes are green; Welcome is not.
+        - Welcome and all three notes are green.
+      answer: 1
+      explanation: The `.note` selector matches all three elements with that class,
+        even though Third note is a `div`. Welcome does not have the class.
+      explanationExample:
+        html: |-
+          <section>
+            <p id="intro">Welcome</p>
+            <p class="note">First note</p>
+            <p class="note">Second note</p>
+            <div class="note">Third note</div>
+          </section>
+        css: |+
+          
+      questionExample:
+        html: |-
+          <section>
+            <p id="intro">Welcome</p>
+            <p class="note">First note</p>
+            <p class="note">Second note</p>
+            <div class="note">Third note</div>
+          </section>
+    - prompt: "What happens if you change `.note { color: green; }` to `p { color:
+        green; }`?"
+      choices:
+        - Only Welcome becomes green.
+        - Only the two notes are green.
+        - All three paragraphs are green.
+      answer: 2
+      explanation: The `p` selector matches every paragraph in this example, including
+        Welcome. The `#intro` rule still makes Welcome bold.
+      explanationExample:
+        html: |
+          <section>
+            <p id="intro">Welcome</p>
+            <p class="note">First note</p>
+            <p class="note">Second note</p>
+          </section>
+        css: |
+          p { margin: 0 0 8px; }
+          #intro { font-weight: bold; }
+          p { color: green; }
+    - prompt: What happens if you add `class="note"` to the Welcome paragraph, keeping
+        its ID?
+      choices:
+        - Welcome becomes green and stays bold; the notes stay green.
+        - Welcome becomes green but is no longer bold; the notes stay green.
+        - Only Welcome becomes green; the notes lose their color.
+      answer: 0
+      explanation: Welcome matches both `#intro` and `.note`, so it is bold and green.
+        Both notes still have the `note` class and remain green.
+      explanationExample:
+        html: |
+          <section>
+            <p id="intro" class="note">Welcome</p>
+            <p class="note">First note</p>
+            <p class="note">Second note</p>
+          </section>
+        css: |+
+          
+      questionExample:
+        html: |-
+          <section>
+            <p id="intro" class="note">Welcome</p>
+            <p class="note">First note</p>
+            <p class="note">Second note</p>
+          </section>
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 100
+  cssBudget: 40
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+  interactive: false
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: false
+  readonlyCss: false
+  forbiddenClasses: []
+  forbiddenTriggers: []

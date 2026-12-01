@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSS Custom Property Playground</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>CSS custom property playground</h1>
+      <p>Change the controls and watch the same custom properties update the card and the displayed CSS values.</p>
+
+      <div class="playground">
+        <form class="controls" id="controls">
+          <div class="control">
+            <label for="accent">Accent color</label>
+            <input id="accent" name="accent" type="color" value="#6d4aff">
+          </div>
+
+          <div class="control">
+            <label for="radius">Corner radius: <output id="radius-output" for="radius">18px</output></label>
+            <input id="radius" name="radius" type="range" min="0" max="48" value="18">
+          </div>
+
+          <button type="reset">Reset example</button>
+        </form>
+
+        <article class="card" id="preview">
+          <h2>Live preview</h2>
+          <p>The controls update custom properties on this element.</p>
+          <p class="value">--accent: <output id="accent-output">#6d4aff</output></p>
+          <p class="value">--radius: <output id="css-radius-output">18px</output></p>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

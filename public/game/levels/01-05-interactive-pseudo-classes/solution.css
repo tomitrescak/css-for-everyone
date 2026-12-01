@@ -1,0 +1,27 @@
+.switch {
+  --block-width: 350px;
+  background-color: #147c78;
+  color: #ffffff;
+  font: 700 11px/1 ui-monospace, monospace;
+  cursor: pointer;
+}
+
+.spike {
+  background-color: #df3945;
+  border: 3px solid #41151c;
+}
+
+.switch:hover,
+.switch:focus {
+  background-color: #075f5c;
+}
+
+.switch:focus {
+  outline: 3px solid #ffe27a;
+  outline-offset: 2px;
+}
+
+.switch:hover~.trap .spike,
+.switch:focus~.trap .spike {
+  display: none;
+}

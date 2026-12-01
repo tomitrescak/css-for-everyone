@@ -1,0 +1,22 @@
+schemaVersion: 1
+levelId: 01-05-spike-hazard
+learningObjectives:
+  - Identify spike trigger boxes and explain how contact ends the run.
+  - Cross the hazard field without entering any spike's lethal hitbox.
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 113
+  cssBudget: 30
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+restrictions:
+  forbiddenClasses:
+    - noclip
+  forbiddenProperties:
+    - position
+  forbiddenTriggers: []

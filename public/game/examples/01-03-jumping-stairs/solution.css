@@ -1,0 +1,5 @@
+#m-target { margin-bottom: 50px; }
+#l-source { margin-bottom: 50px; border-style: dashed; }
+#l-target, #s-source, #s-target { margin-bottom: 100px; }
+#s-source { border-style: dotted; }
+#m-source, #m-target, #l-source, #l-target, #s-source, #s-target { border-left: 0 solid transparent; border-right: 0 solid transparent; border-bottom: 0 solid transparent; }

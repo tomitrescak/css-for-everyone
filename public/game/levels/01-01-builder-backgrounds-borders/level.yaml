@@ -1,0 +1,35 @@
+schemaVersion: 1
+levelId: 01-01-builder-backgrounds-borders
+learningObjectives:
+  - Set backgrounds using named and hexadecimal colors.
+  - Create borders using width, style, and color in shorthand and separate declarations.
+  - Compare a rendered design with a reference and revise CSS to match it.
+kind: boss
+boss:
+  instructions: Recreate the three labeled blocks in the reference by editing CSS.
+    Match their fills and borders, then select Check design to compare your work.
+    The HTML and block sizes are provided.
+  viewports:
+    - width: 360
+      height: 400
+  references:
+    - width: 360
+      height: 400
+      image: /game/levels/01-01-builder-backgrounds-borders/references/360x400.png
+scoring:
+  parSeconds: 300
+  htmlBudget: 24
+  cssBudget: 28
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 2
+  interactive: false
+restrictions:
+  forbiddenSelectors: []
+  forbiddenProperties: []
+  readonlyHtml: true
+  readonlyCss: false
+source:
+  solutionHtml: index.html
+  solutionCss: solution.css

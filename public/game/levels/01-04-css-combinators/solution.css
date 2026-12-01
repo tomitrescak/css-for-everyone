@@ -1,0 +1,10 @@
+.first > .block,
+.second + .block {
+  background-color: brown;
+}
+
+.third ~ .block {
+  border: solid 3px black;
+}
+
+

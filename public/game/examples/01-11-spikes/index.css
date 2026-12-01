@@ -1,0 +1,15 @@
+.switch {
+  background-color: #147c78;
+  color: #ffffff;
+  font: 700 10px/1 ui-monospace, monospace;
+  cursor: pointer;
+}
+
+/* Ground and spikes are whole multiples of the 40px spike sprite. */
+.xxl {
+  --block-width: 240px;
+}
+
+.wide {
+  --block-width: 80px;
+}

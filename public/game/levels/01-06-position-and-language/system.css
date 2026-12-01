@@ -1,0 +1,113 @@
+header,
+footer,
+section,
+aside,
+nav {
+  display: flex;
+  flex: none;
+  flex-flow: row nowrap;
+  align-items: flex-end;
+  height: 300px;
+}
+
+header,
+section,
+aside {
+  position: relative;
+}
+
+footer {
+  width: 300px;
+}
+
+nav {
+  width: 500px;
+}
+
+header {
+  width: 400px;
+}
+
+header > b:first-child {
+  --block-width: 250px;
+}
+
+section {
+  width: 250px;
+}
+
+aside {
+  width: 750px;
+}
+
+/* Required gap panels are 150px wide, too wide to clear without a solid border. */
+footer > i.block:not(.ground),
+section > u.block:not(.ground),
+aside > s.block:not(.ground),
+nav > em.block:not(.ground) {
+  --block-width: 150px;
+}
+
+.block:has(> .gem) {
+  overflow: visible;
+}
+
+.block > .gem {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin: 0 0 6px -20px;
+}
+
+.wall {
+  box-sizing: border-box;
+  display: block;
+  flex: none;
+  width: 50px;
+  height: 90px;
+  margin-bottom: 20px;
+  border-width: 3px;
+  border-color: #251d4b;
+  background: repeating-linear-gradient(45deg, #e7507166 0 6px, transparent 6px 12px);
+}
+
+:where(.wall) {
+  border-style: dashed;
+}
+
+.route-decoy {
+  position: absolute;
+  z-index: 2;
+  margin-bottom: 0;
+  bottom: 20px;
+}
+
+header > b.route-decoy,
+header > i.route-decoy,
+header > u.route-decoy {
+  left: 350px;
+}
+
+section > u.route-decoy:nth-child(5) {
+  left: 0;
+}
+
+section > b.route-decoy {
+  left: 50px;
+}
+
+section > u.route-decoy:nth-child(6) {
+  left: 200px;
+}
+
+aside > b.route-decoy {
+  left: 300px;
+}
+
+header > .route-decoy-tail {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+}

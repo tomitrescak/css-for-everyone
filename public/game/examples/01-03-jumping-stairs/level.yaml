@@ -1,0 +1,22 @@
+schemaVersion: 1
+levelId: 01-03-jumping-stairs
+learningObjectives:
+  - Relate jump reach to the runner's speed and the width of a tile.
+  - Arrange supported platforms as stairs the runner can traverse.
+source:
+  solutionHtml: solution.html
+  solutionCss: solution.css
+scoring:
+  parSeconds: 60
+  htmlBudget: 178
+  cssBudget: 62
+options:
+  gravity: 980
+  runSpeed: 180
+  maxLives: 3
+restrictions:
+  forbiddenClasses:
+    - noclip
+  forbiddenProperties:
+    - position
+  forbiddenTriggers: []
