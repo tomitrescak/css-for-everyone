@@ -28,7 +28,7 @@ What appears before the text? Does it add an HTML node?
 
 </div>
 
-<div class="fragment" data-fragment-index="0">
+<div class="fragment rendered-result" data-fragment-index="0">
 <style>
 .festival-label::before { content: "★ "; }
 </style>
@@ -89,7 +89,7 @@ The HTML editor is read-only, and keyboard edits are blocked. Do not edit the HT
 
 The spikes sit above a solid ground block. Watch where the autonomous runner stops.
 
-<iframe src="/gem-runner/en-US/selectors/01-07-before-spikes/embed/?speed=1&amp;delay=2500&amp;version=initial" title="Starter route: runner encounters raised spikes" width="520" height="250" loading="lazy"></iframe>
+<iframe src="/gem-runner/en-US/advanced-selectors/01-07-before-spikes/embed/?speed=1&amp;delay=2500&amp;version=initial" title="Starter route: runner encounters raised spikes" width="520" height="250" loading="lazy"></iframe>
 
 ---
 

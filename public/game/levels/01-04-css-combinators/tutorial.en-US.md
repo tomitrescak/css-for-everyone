@@ -74,8 +74,10 @@ The link must be a **direct child** of `nav`.
 .combinator-demo nav { margin-bottom: 0.6em; }
 </style>
 
-<div class="combinator-demo descendant"><strong>nav a:</strong> <nav><a>Home</a> · <span><a>Docs</a></span></nav></div>
-<div class="combinator-demo child"><strong>nav &gt; a:</strong> <nav><a>Home</a> · <span><a>Docs</a></span></nav></div>
+<div class="rendered-result">
+  <div class="combinator-demo descendant"><strong>nav a:</strong> <nav><a>Home</a> · <span><a>Docs</a></span></nav></div>
+  <div class="combinator-demo child"><strong>nav &gt; a:</strong> <nav><a>Home</a> · <span><a>Docs</a></span></nav></div>
+</div>
 
 Both links are descendants; only `Home` is a direct child.
 

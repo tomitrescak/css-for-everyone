@@ -1,4 +1,4 @@
 schemaVersion: 1
 levelId: 01-05-interactive-pseudo-classes
 title: Interactive Pseudo-Classes
-objective: Use hover or focus to retract the spikes, then run safely to the portal.
+objective: Open the gates with :hover when the spikes are down, and use :focus to send the runner to the gem and back.

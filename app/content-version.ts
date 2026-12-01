@@ -7,6 +7,13 @@ export function withContentVersion(url: string, version?: ContentVersion) {
   return `${pathname}${pathname.includes("?") ? "&" : "?"}v=${encodeURIComponent(String(version))}${hash ? `#${hash}` : ""}`;
 }
 
+export function withBuilderAssetVersion(url: string, version?: ContentVersion) {
+  if (version === undefined || version === "" || !url.startsWith("/game/")) return url;
+  const parsed = new URL(url, "http://localhost");
+  parsed.searchParams.set("v", String(version));
+  return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+}
+
 export function versionCssContent(css: string, version?: ContentVersion) {
   if (version === undefined || version === "") return css;
   return css

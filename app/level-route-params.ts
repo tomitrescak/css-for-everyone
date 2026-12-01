@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { DEFAULT_WORLD_ID, isLegacyLevelWorld } from "./level-routes";
 type LevelSummary = { id: string };
 type WorldSummary = { id: string; levels: LevelSummary[] };
 
@@ -17,6 +18,9 @@ export function getLevelRouteParams() {
         const yamlPath = path.join(world.id === "examples" ? examplesRoot : levelsRoot, entry.id, "level.yaml");
         if (!fs.existsSync(yamlPath)) continue;
         params.push({ locale, world: world.id, level: entry.id });
+        if (isLegacyLevelWorld(DEFAULT_WORLD_ID, world.id)) {
+          params.push({ locale, world: DEFAULT_WORLD_ID, level: entry.id });
+        }
       }
     }
   }

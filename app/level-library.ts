@@ -1,5 +1,5 @@
 import { DEFAULT_CSS_BUDGET, DEFAULT_HTML_BUDGET, measureBudget } from "./game-rules";
-import { LEGACY_LEVEL_STORAGE_KEY, LEVEL_STORAGE_KEY, normalizeLevelOptions, normalizeLevelRestrictions, type CampaignLevel } from "./level-types";
+import { LEGACY_LEVEL_STORAGE_KEY, LEVEL_STORAGE_KEY, normalizeLevelKind, normalizeLevelOptions, normalizeLevelRestrictions, type BuilderLevelSettings, type CampaignLevel, type LegacyLevelKind } from "./level-types";
 
 const RENAMED_LEVEL_IDS: Record<string, string> = {
   "gravity-and-gaps": "01-01-gravity-and-gaps",
@@ -13,7 +13,7 @@ const RENAMED_LEVEL_IDS: Record<string, string> = {
 
 function migrateRenamedLevels(levels: CampaignLevel[]) {
   return levels.map((level) => {
-    const cleanLevel = { ...level } as CampaignLevel & { worldId?: string };
+    const { boss, kind, ...cleanLevel } = level as Omit<CampaignLevel, "kind"> & { kind?: LegacyLevelKind; boss?: BuilderLevelSettings };
     const legacyOptions = (level as CampaignLevel & { options?: CampaignLevel["options"] & { htmlBudget?: number; cssBudget?: number; spawnX?: number; spawnY?: number; worldWidth?: number } }).options ?? {};
     const options = { ...normalizeLevelOptions(legacyOptions), ...legacyOptions };
     const htmlBudget = options.htmlBudget;
@@ -25,6 +25,8 @@ function migrateRenamedLevels(levels: CampaignLevel[]) {
     delete options.worldWidth;
     return {
       ...cleanLevel,
+      kind: normalizeLevelKind(kind),
+      builder: cleanLevel.builder ?? boss,
       levelId: RENAMED_LEVEL_IDS[level.levelId] ?? level.levelId,
       learningObjectives: level.learningObjectives ?? [],
       options,
@@ -87,7 +89,7 @@ export function createBlankLevel(levelNumber = 1): CampaignLevel {
     levelId,
     worldId: "selectors",
     kind: "runner",
-    boss: { instructions: "Recreate the responsive blueprint using HTML and CSS within the budgets.", viewports: [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1280, height: 800 }], references: [] },
+    builder: { instructions: "Recreate the responsive blueprint using HTML and CSS within the budgets.", viewports: [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1280, height: 800 }], references: [] },
     title: "New CSS Challenge",
     shortDescription: "Describe the CSS concept this level teaches.",
     learningObjectives: ["Describe the observable skill this level teaches."],

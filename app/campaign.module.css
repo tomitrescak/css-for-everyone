@@ -21,6 +21,14 @@
   box-shadow: 0 8px 24px #02071199;
 }
 
+.campaignProgressModalOpen {
+  z-index: 210;
+}
+
+.campaignProgress + .gamePage {
+  padding-top: 0;
+}
+
 .progressSummary {
   display: flex;
   width: 100%;
@@ -63,11 +71,17 @@
 .progressWorlds {
   display: flex;
   min-width: 0;
-  flex: 1;
+  flex: 1 1 0;
   align-items: center;
   gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: thin;
+}
+
+.progressLevelPicker {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 8px;
 }
 
 .progressLevelNavigation {
@@ -85,8 +99,8 @@
   flex: 0 0 28px;
   place-items: center;
   padding: 0;
-  border: 1px solid #385777;
-  border-radius: 6px;
+  border: 1px solid #3b5f8d;
+  border-radius: 99px;
   background: #11243a;
   color: #c5e8ff;
   font-family: inherit;
@@ -140,69 +154,98 @@
 }
 
 .progressWorld {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
+  position: relative;
+  min-width: 0;
+  flex: 0 1 150px;
+}
+
+.progressWorld select {
+  width: 100%;
+  min-width: 0;
+  appearance: none;
+  padding: 7px 26px 7px 9px;
   border: 1px solid #3b5f8d;
   border-radius: 99px;
-}
-
-.progressWorldActive {
-  min-width: 180px;
-  flex: 0 1 auto;
   background: #1b3050;
-  border-color: #6388b4;
-}
-
-.progressWorldButton {
-  flex: 0 0 auto;
-  padding: 2px 0;
-  border: 0;
-  background: transparent;
   color: #eaf3ff;
-  font: inherit;
-  font-size: 10px;
-  white-space: nowrap;
+  font: 10px var(--app-font-family);
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 
-.progressWorldButton span {
-  color: #a7bdd9;
+.progressWorld select:focus-visible {
+  outline: 2px solid #8de0ff;
+  outline-offset: 2px;
 }
+
+.progressWorldSelectChevron {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #eaf3ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.progressWorldButton {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #294a6b;
+  color: #eaf3ff;
+  cursor: pointer;
+}
+
+.progressWorldButton:hover { background: #35577a; }
 
 .progressWorldButton:focus-visible {
   outline: 2px solid #8de0ff;
-  outline-offset: 3px;
-  border-radius: 2px;
+  outline-offset: 2px;
 }
 
-.progressBadges {
+.progressPreview {
   display: flex;
   min-width: 0;
+  flex: 0 1 auto;
   align-items: center;
   gap: 4px;
   margin: 0;
   padding: 0;
+  overflow: hidden;
   list-style: none;
-  overflow-x: auto;
-  scrollbar-width: thin;
 }
 
-.progressBadgeItem {
-  display: flex;
-  width: 18px;
-  flex: 0 0 18px;
-  transition: transform .24s cubic-bezier(.2,.8,.2,1);
+.progressPreview li { display: flex; flex: 0 0 22px; }
+
+.progressWorldChevron {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-@media (prefers-reduced-motion: reduce) { .progressBadgeItem { transition: none; } }
+
+.progressWorldButton[aria-expanded="true"] .progressWorldChevron { transform: rotate(180deg); }
 
 .progressBadge {
   position: relative;
   display: grid;
-  width: 100%;
-  height: 14px;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
   place-items: center;
   padding: 0;
   border: 1.5px solid #3b5f8d;
@@ -220,39 +263,43 @@
   box-shadow: 0 0 9px #43caff77;
 }
 
-.progressBadgeCheck { width: 11px; height: 11px; }
+.progressBadgeCompleted {
+  border-color: #53d78a;
+  background: #174f38;
+  color: #8ff5b8;
+}
+
+.progressBadgeCompleted.progressBadgeCurrent {
+  border-color: #a4ffca;
+  background: #258653;
+  color: #fff;
+  box-shadow: 0 0 9px #53d78a99;
+}
+
+.progressBadge svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .progressBadge:hover,
 .progressBadge:focus-visible {
   border-color: #8de0ff;
   outline: none;
-  transform: translateY(-1px);
-}
-
-.progressBadgeCurrent:hover,
-.progressBadgeCurrent:focus-visible {
-  border-color: #8de0ff;
-}
-
-.progressWorldDropTarget {
-  border-color: #69e7ff;
-  background: #204563;
-  box-shadow: 0 0 12px #43caff55;
-}
-
-.progressBadge[draggable="true"] { cursor: grab; }
-.progressBadge[draggable="true"]:active { cursor: grabbing; }
-.progressBadgeDragging .progressBadge {
-  border: 2px dashed #7ee8ff;
-  background: #48cfff44;
-  box-shadow: 0 0 12px #48cfff99;
-  transform: scale(1.15);
+  box-shadow: inset 0 0 0 1px #8de0ff;
 }
 
 .levelTooltip {
   position: fixed;
   z-index: 1000;
-  width: min(250px, calc(100vw - 16px));
+  display: flex;
+  width: min(380px, calc(100vw - 16px));
+  align-items: center;
+  gap: 12px;
   padding: 12px 14px;
   border: 1px solid #4d719a;
   border-radius: 9px;
@@ -262,12 +309,13 @@
   font: 11px/1.5 var(--app-font-family);
   pointer-events: none;
 }
-.levelTooltip strong { display: block; margin-bottom: 8px; color: #fff; font-size: 13px; overflow-wrap: anywhere; }
-.levelTooltip dl { display: grid; gap: 4px; margin: 0; }
-.levelTooltip dl div { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; }
-.levelTooltip dt { color: #86cdea; font-weight: 700; }
-.levelTooltip dd { margin: 0; overflow-wrap: anywhere; }
-.levelTooltip small { display: block; margin-top: 9px; color: #a7bdd9; }
+.levelTooltipCopy { display: grid; min-width: 0; flex: 1; gap: 4px; overflow-wrap: anywhere; }
+.levelTooltipCopy strong { color: #fff; font-size: 13px; }
+.levelTooltipCopy span { color: #c4d4e9; }
+.levelTooltipCopy small { color: #91accb; }
+.levelTooltipScore { display: grid; flex: none; gap: 2px; color: #8ff5b8; text-align: center; }
+.levelTooltipScore strong { font-size: 20px; line-height: 1; }
+.levelTooltipScore small { font-size: 9px; }
 
 .gameFrame {
   position: relative;
@@ -284,28 +332,27 @@
   box-shadow: 0 24px 70px #0008, inset 0 1px #ffffff14;
 }
 
-.hud {
-  display: grid;
-  min-height: 64px;
-  grid-template-columns: 155px 100px 90px 100px 112px;
-  align-items: center;
-  border-bottom: 1px solid #405885;
-  background: linear-gradient(#1c2b50, #111b33 82%, #0c1528);
-}
-
 .brand {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 7px;
-  padding: 0 11px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: #fff;
   font-family: Impact, "Arial Narrow", sans-serif;
   font-size: 17px;
   font-style: italic;
   font-weight: 900;
-  text-decoration: none;
   white-space: nowrap;
   text-shadow: 2px 2px #773f2b;
+  cursor: pointer;
+}
+
+.brand:focus-visible {
+  outline: 2px solid #8de0ff;
+  outline-offset: 3px;
 }
 
 .brand img {
@@ -314,21 +361,38 @@
   image-rendering: pixelated;
 }
 
-.hudStat {
+.worldHud {
+  position: absolute;
+  z-index: 20;
+  top: 10px;
+  right: 12px;
+  left: 12px;
   display: flex;
-  min-width: 0;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.worldHudGroup {
+  display: flex;
   gap: 6px;
-  height: 36px;
-  border-right: 1px solid #34496b;
+}
+
+.worldHudStat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #0a1423bb;
   color: #f3f7ff;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.hudStat img {
+.worldHudStat img {
   width: 19px;
   height: 19px;
   image-rendering: pixelated;
@@ -359,19 +423,12 @@
   color: #7bdfff;
 }
 
-.hudActions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  padding-right: 10px;
-}
-
 .progressHelpButton {
   display: grid;
   width: 30px;
   height: 30px;
   flex: 0 0 30px;
+  margin-left: auto;
   place-items: center;
   border: 1px solid #6281a8;
   border-radius: 50%;
@@ -393,6 +450,7 @@
 }
 
 .gameStageSection {
+  position: relative;
   border-bottom: 1px solid #3a527b;
   background: #101b31;
 }
@@ -625,23 +683,41 @@
 }
 
 .stageToolbar {
-  position: relative;
   display: grid;
-  min-height: 43px;
-  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  min-width: 0;
+  min-height: 28px;
+  flex: 1 1 0;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
   align-items: center;
-  gap: 9px;
-  padding: 4px 12px;
-  background: linear-gradient(#172747, #0f1a30);
+  gap: 6px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: #0a1423aa;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+
+.gameStageSection:hover .stageToolbar,
+.stageToolbar:focus-within {
+  opacity: .8;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .stageToolbar {
+    opacity: .8;
+    pointer-events: auto;
+  }
 }
 
 .scrollArrow {
-  height: 34px;
+  height: 24px;
   border: 1px solid #3e557d;
   border-radius: 6px;
   background: #111f38;
   color: #e9f5ff;
-  font-size: 22px;
+  font-size: 18px;
   cursor: pointer;
 }
 
@@ -653,7 +729,7 @@
 .scrollTrack {
   position: relative;
   width: 100%;
-  height: 14px;
+  height: 8px;
   overflow: visible;
   border: 1px solid #3c567a;
   border-radius: 999px;
@@ -666,7 +742,7 @@
 .scrollThumb {
   position: absolute;
   top: -1px;
-  height: 14px;
+  height: 8px;
   min-width: 18%;
   border: 1px solid #83dcff;
   border-radius: 999px;
@@ -763,8 +839,9 @@
   display: flex;
   min-height: 0;
   flex: none;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 5 / 4;
   overflow: hidden;
+  background: var(--r-background-color);
 }
 
 .presentationContent[hidden] {
@@ -833,7 +910,7 @@
   height: auto;
   min-height: 0;
   flex: none;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 5 / 4;
   overflow: hidden;
 }
 
@@ -1470,7 +1547,8 @@
 
 .gameMessage {
   display: flex;
-  min-height: 35px;
+  height: 20px;
+  flex: 0 0 20px;
   align-items: center;
   gap: 8px;
   padding: 0 11px;
@@ -1478,6 +1556,13 @@
   color: #c2d2e8;
   font-size: 9px;
   line-height: 1.4;
+}
+
+.gameMessageText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .readyDot,
@@ -1670,20 +1755,20 @@
 
 .modalHeader span {
   color: #69d6ff;
-  font-size: 13px;
+  font-size: 11px;
   letter-spacing: .16em;
 }
 
 .modalHeader h2 {
   margin: 5px 0 0;
-  font-size: 27px;
+  font-size: 20px;
 }
 
 .modalHeader small {
   display: block;
   margin-top: 6px;
   color: #9eb3d0;
-  font-size: 14px;
+  font-size: 12px;
 }
 
 .modalHeader button {
@@ -1702,7 +1787,52 @@
   gap: 8px;
   padding: 16px 20px;
   color: #b8c8de;
-  font-size: 16px;
+  font-size: 13px;
+}
+
+.modalWorldSelector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px 0;
+  color: #b8c8de;
+  font-size: 13px;
+}
+
+.modalWorldSelector select {
+  min-width: 0;
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid #40587e;
+  border-radius: 8px;
+  background: #080f1c;
+  color: #f0f6ff;
+  font: inherit;
+}
+
+.modalWorldSelector select:focus-visible {
+  outline: 2px solid #54ccff;
+  outline-offset: 2px;
+}
+
+.modalWorldDropTargets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 20px 10px;
+  color: #b8c8de;
+  font-size: 11px;
+}
+
+.modalWorldDropTargets > div {
+  padding: 7px 10px;
+  border: 1px dashed #4d719a;
+  border-radius: 6px;
+}
+
+.modalWorldDropTargets > .modalWorldDropTarget {
+  border-color: #69e7ff;
+  background: #204563;
 }
 
 .modalSearch input {
@@ -1714,7 +1844,7 @@
   background: #080f1c;
   color: #f0f6ff;
   font: inherit;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .modalSearch input:focus {
@@ -1756,76 +1886,6 @@
   background: linear-gradient(180deg, #a1ecff, #5595d4);
 }
 
-.levelWorldGroup {
-  flex: none;
-  overflow: hidden;
-  border: 1px solid #263a58;
-  border-radius: 10px;
-  background: rgba(10, 20, 35, .58);
-}
-
-.levelWorldHeader {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  width: 100%;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 16px;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  background: linear-gradient(110deg, #172a44, #101c30);
-  color: #eaf3ff;
-  text-align: left;
-  cursor: pointer;
-}
-
-.levelWorldHeader:hover {
-  background: linear-gradient(110deg, #1b3658, #142641);
-}
-
-.levelWorldHeader[aria-expanded="true"] {
-  border-bottom-color: #263a58;
-}
-
-.levelWorldHeader strong {
-  flex: 1;
-  font-size: 18px;
-  letter-spacing: .04em;
-}
-
-.levelWorldHeader small {
-  color: #9bb1ce;
-  font-size: 14px;
-}
-
-.worldChevron {
-  display: grid;
-  width: 28px;
-  height: 28px;
-  flex: none;
-  place-items: center;
-  color: #fff;
-}
-
-.worldChevron svg {
-  display: block;
-  width: 26px;
-  height: 26px;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 1px 3px #0008);
-  transition: transform .18s ease;
-}
-
-.worldChevronExpanded svg {
-  transform: rotate(180deg);
-}
-
 .worldLevelList {
   display: grid;
   gap: 6px;
@@ -1858,6 +1918,23 @@
   box-shadow: inset 3px 0 #65d6ff;
 }
 
+.modalLevel[draggable="true"] { cursor: grab; }
+.modalLevel[draggable="true"]:active { cursor: grabbing; }
+.modalLevelDragging { border: 2px dashed #7ee8ff; opacity: .6; }
+.modalLevelHasScore { padding-right: 80px; }
+.modalLevelScore {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  display: grid;
+  gap: 4px;
+  color: #8ff5b8;
+  text-align: center;
+  transform: translateY(-50%);
+}
+.modalLevelScore strong { font-size: 20px; line-height: 1; }
+.modalLevelScore small { color: #8bdcff; font-size: 10px; }
+
 .levelTypeIcon {
   display: grid;
   width: 54px;
@@ -1880,18 +1957,6 @@
   stroke-linejoin: round;
 }
 
-.levelType_quiz {
-  border-color: #9a7e43;
-  background: linear-gradient(145deg, #42361d, #1e1a12);
-  color: #ffdb7d;
-}
-
-.levelType_boss {
-  border-color: #a34d60;
-  background: linear-gradient(145deg, #482333, #1e1422);
-  color: #ff91a4;
-}
-
 .levelTypeCompleted {
   border-color: #53d78a;
   background: linear-gradient(145deg, #167b4b, #0c4b34);
@@ -1907,13 +1972,13 @@
 
 .modalLevelCopy>small {
   color: #7cd7ff;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: .1em;
 }
 
 .modalLevelCopy strong {
   overflow: hidden;
-  font-size: 18px;
+  font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1921,14 +1986,14 @@
 .modalLevelCopy>span {
   overflow: hidden;
   color: #bac9dd;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.45;
   text-overflow: ellipsis;
 }
 
 .modalLevelCopy em {
   color: #84d8a8;
-  font-size: 12px;
+  font-size: 11px;
   font-style: normal;
 }
 
@@ -2424,14 +2489,14 @@
 .noMatches {
   padding: 16px;
   color: #b4c4d8;
-  font-size: 16px;
+  font-size: 13px;
 }
 
 .modalFooter {
   padding: 13px 20px;
   border-top: 1px solid #2e4361;
   color: #9fb3ce;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 @media (max-width: 800px) {
@@ -2453,6 +2518,10 @@
   }
 
   .progressLevelNavigation {
+    gap: 5px;
+  }
+
+  .progressLevelPicker {
     gap: 5px;
   }
 
@@ -2516,11 +2585,11 @@
   }
 
   .modalHeader h2 {
-    font-size: 23px;
+    font-size: 19px;
   }
 
   .modalHeader small {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .modalHeader button {
@@ -2532,30 +2601,17 @@
   .modalSearch {
     gap: 7px;
     padding: 12px 13px;
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .modalSearch input {
     height: 44px;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .modalLevels {
     gap: 7px;
     padding: 2px 9px 10px;
-  }
-
-  .levelWorldHeader {
-    gap: 8px;
-    padding: 12px 10px;
-  }
-
-  .levelWorldHeader strong {
-    font-size: 15px;
-  }
-
-  .levelWorldHeader small {
-    font-size: 11px;
   }
 
   .worldLevelList {
@@ -2568,6 +2624,11 @@
     gap: 9px;
     padding: 9px 42px 9px 9px;
   }
+
+  .modalLevelHasScore { padding-right: 65px; }
+  .modalLevelScore { right: 9px; }
+  .modalLevelScore strong { font-size: 18px; }
+  .modalLevelScore small { font-size: 9px; }
 
   .levelTypeIcon {
     width: 44px;
@@ -2585,7 +2646,7 @@
   }
 
   .modalLevelCopy strong {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .modalLevelCopy>span {
@@ -2620,14 +2681,8 @@
     border-radius: 0;
   }
 
-  .hud {
-    min-height: 58px;
-    grid-template-columns: 112px 60px 54px 64px 40px;
-  }
-
   .brand {
     gap: 5px;
-    padding: 0 7px;
     font-size: 13px;
   }
 
@@ -2636,12 +2691,12 @@
     height: 20px;
   }
 
-  .hudStat {
+  .worldHudStat {
     gap: 3px;
     font-size: 9px;
   }
 
-  .hudStat img {
+  .worldHudStat img {
     width: 15px;
     height: 15px;
   }
@@ -2653,10 +2708,6 @@
 
   .adminLink {
     display: none;
-  }
-
-  .hudActions {
-    padding-right: 5px;
   }
 
   .workbench {
@@ -2708,9 +2759,10 @@
     flex-wrap: wrap;
   }
 
-  .progressWorlds {
+  .progressLevelPicker {
     order: 1;
     flex: 0 0 100%;
+    gap: 4px;
   }
 
   .progressLevelName {
@@ -2862,6 +2914,58 @@
   overflow: auto;
   border: 0;
   border-radius: 0;
+}
+
+@media (min-width: 801px) {
+  .campaignProgress:has(+ .gamePage) {
+    border-radius: 0;
+  }
+
+  .campaignProgress + .gamePage {
+    height: max(650px, calc(100dvh - var(--campaign-header-height, 47px)));
+    min-height: 0;
+    padding: 0;
+  }
+
+  .campaignProgress + .gamePage .gameFrame:not(.gameFrameMaximized) {
+    height: 100%;
+    min-height: 0;
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .campaignProgress + .gamePage .stageViewport {
+    height: clamp(240px, calc(100dvh - 500px), 270px);
+  }
+
+  .campaignProgress + .gamePage .workbenchSplit {
+    min-height: 0;
+    padding: 6px;
+  }
+
+  .campaignProgress + .gamePage .learningPanel {
+    min-height: 0;
+  }
+
+  .campaignProgress + .gamePage .optionsPanel,
+  .campaignProgress + .gamePage .computedInspector {
+    min-height: 0;
+    flex: 1;
+    overflow: auto;
+  }
+
+  .campaignProgress + .gamePage .presentationContent {
+    container-type: size;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: auto;
+  }
+
+  .campaignProgress + .gamePage .presentationContent > :global(.presentationPreview) {
+    width: min(100cqw, 125cqh);
+    height: min(100cqh, 80cqw);
+  }
 }
 
 .maximizeButton {

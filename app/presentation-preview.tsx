@@ -7,6 +7,10 @@ import { createPortal } from "react-dom";
 import type { RevealApi } from "reveal.js";
 import RevealHighlight from "reveal.js/plugin/highlight";
 import { type ContentVersion, versionMarkupContent } from "./content-version";
+import {
+	MarkdownAttributes,
+	prepareMarkdownCodeAttributes,
+} from "./markdown-attributes";
 import styles from "./presentation-preview.module.css";
 
 function safeSlideMarkup(source: string, contentVersion?: ContentVersion) {
@@ -79,6 +83,7 @@ export default function PresentationPreview({
 	format = "html",
 	delay = 500,
 	contentVersion,
+	wide = false,
 	rememberCurrentSlide = false,
 	activeSlideIndex,
 	onActiveSlideChange,
@@ -88,6 +93,7 @@ export default function PresentationPreview({
 	format?: "html" | "markdown";
 	delay?: number;
 	contentVersion?: ContentVersion;
+	wide?: boolean;
 	rememberCurrentSlide?: boolean;
 	activeSlideIndex?: number;
 	onActiveSlideChange?: (index: number) => void;
@@ -152,6 +158,7 @@ export default function PresentationPreview({
 	const markdownOptions = useMemo(
 		() => ({
 			gfm: true,
+			walkTokens: prepareMarkdownCodeAttributes,
 			hooks: {
 				postprocess: (html: string) =>
 					safeSlideMarkup(html, contentVersion).join("\n"),
@@ -200,7 +207,7 @@ export default function PresentationPreview({
 						/>
 						<link
 							rel="stylesheet"
-							href="/game/presentation-preview.css"
+							href="/game/presentation-preview.css?v=3"
 							onLoad={() => setThemeStylesLoaded(true)}
 							onError={() =>
 								setStyleError(
@@ -211,11 +218,15 @@ export default function PresentationPreview({
 						{revealStylesLoaded && themeStylesLoaded && (
 							<Deck
 								key={JSON.stringify([format, settledSource])}
-								className="presentationDeck"
-								plugins={[RevealHighlight]}
+								className={`presentationDeck${wide ? " presentationDeckWide" : ""}`}
+								plugins={
+									format === "markdown"
+										? [MarkdownAttributes, RevealHighlight]
+										: [RevealHighlight]
+								}
 								config={{
 									embedded: true,
-									width: 640,
+									width: wide ? 800 : 640,
 									height: 640,
 									margin: 0.01,
 									controls: true,

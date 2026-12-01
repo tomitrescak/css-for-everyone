@@ -31,7 +31,7 @@ Click on the HTML tab on the right and explore the HTML source of this level. Yo
 </main>
 ```
 
-> ![controller](/icons/info.svg) Try moving the mouse over a  tile in the game view to see its HTML source 
+> ![controller](/icons/info.svg) Try moving the mouse over a purple block tile in the game view to see its HTML source 
 <!-- .element class="fragment fade-down" -->
 ---
 <!-- .slide: data-auto-animate -->
@@ -154,7 +154,7 @@ So, let's remove the border from the `.panel` class
 
 And in the HTML add the `.ground` class to the panel.
 
-```html[1-6]
+```html[1-6] {data-id="code1"}
 <main class="level">
   <div id="start" class="block ground"></div>
   <div class="panel"></div>
@@ -162,7 +162,6 @@ And in the HTML add the `.ground` class to the panel.
   <div id="portal" class="block ground"></div>
 </main>
 ```
-<!-- .element data-id="code1" -->
 ---
 <!-- .slide: data-auto-animate -->
 
@@ -170,7 +169,7 @@ And in the HTML add the `.ground` class to the panel.
 
 And in the HTML add the `.ground` class to the panel.
 
-```html[1-6]
+```html[1-6] {data-id="code1"}
 <main class="level">
   <div id="start" class="block ground"></div>
   <div class="panel ground"></div> <!-- CHANGED -->
@@ -178,4 +177,12 @@ And in the HTML add the `.ground` class to the panel.
   <div id="portal" class="block ground"></div>
 </main>
 ```
-<!-- .element data-id="code1" -->
+
+
+---
+# Success!
+
+If you did everything as instructed, your score should be 100% and player makes it to the portal!
+
+
+<iframe src="/gem-runner/en-US/selectors/01-01-introduction/embed/?speed=1&amp;delay=200&amp;version=solution" title="Reference run: Learn the rules of the game and some basic CSS syntax" width="450" height="300" loading="lazy"></iframe>

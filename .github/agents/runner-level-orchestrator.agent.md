@@ -10,6 +10,8 @@ You coordinate three subagents to turn one learning objective into a finished, v
 
 Every authored level must persist its concise, observable learner outcomes in the required `learningObjectives` list in `level.yaml`. Keep this author metadata distinct from the player-facing mission, and verify in the final file check that each outcome has teaching and observable completion evidence.
 
+When reviewing or coordinating Markdown decks, recognize trailing attributes such as `{.fragment .fade-up data-fragment-index="0"}` and fence attributes such as `` ```css [1|2|3] {data-id="code1" code:data-fragment-index="2"} ``. Unqualified fence attributes target `<pre>`; `code:` targets its `<code>` descendants. Braces inside code remain literal. Existing Reveal element comments remain supported. See [Gem Runner specification](../../games/gem-runner.md).
+
 ## Input
 
 The user gives a learning objective, for example "practise the four CSS combinators". Optional: locale (default `en-US`), world, level ID, and the maximum number of rounds per loop (default 5).

@@ -1,5 +1,7 @@
 import { parse } from "yaml";
-import { assertLearningObjectives, normalizeLevelOptions, normalizeLevelRestrictions, type CampaignLevel, type CampaignLevelSummary, type LevelCodeVersion } from "./level-types";
+import { LEVEL_INDEX_VERSION } from "./level-index-version";
+import { isLegacyLevelWorld } from "./level-routes";
+import { assertLearningObjectives, normalizeBuilderObjective, normalizeLevelKind, normalizeLevelOptions, normalizeLevelRestrictions, type CampaignLevel, type CampaignLevelSummary, type LegacyLevelKind, type LevelCodeVersion } from "./level-types";
 import { normalizeSelfClosingTileShorthand } from "./expand-level-tiles";
 import type { GameObjectsConfig } from "./game-engine";
 
@@ -9,7 +11,7 @@ const EXAMPLES_BASE = "/game/examples";
 const EXAMPLES_WORLD_ID = "examples";
 
 type ContentVersion = string | number;
-type LevelIndexEntry = { id: string; name: string; shortDescription: string; kind?: CampaignLevel["kind"]; hidden?: boolean; version?: ContentVersion };
+type LevelIndexEntry = { id: string; name: string; shortDescription: string; kind?: LegacyLevelKind; hidden?: boolean; version?: ContentVersion };
 type LevelIndexWorld = { id: string; name: string; hidden?: boolean; levels: LevelIndexEntry[] };
 type LevelIndex = { version?: ContentVersion; worlds: LevelIndexWorld[] };
 type JsonRecord = Record<string, unknown>;
@@ -50,7 +52,7 @@ function assertLevelIndex(value: unknown, path: string): asserts value is LevelI
       if (typeof level.name !== "string" || level.name.length < 1) throw new Error(`${levelPath}.name must be a non-empty string.`);
       if (typeof level.shortDescription !== "string" || level.shortDescription.length < 1) throw new Error(`${levelPath}.shortDescription must be a non-empty string.`);
       if (level.hidden !== undefined && typeof level.hidden !== "boolean") throw new Error(`${levelPath}.hidden must be a boolean.`);
-      if (level.kind !== undefined && !["runner", "quiz", "boss"].includes(String(level.kind))) throw new Error(`${levelPath}.kind must be runner, quiz, or boss.`);
+      if (level.kind !== undefined && !["runner", "quiz", "builder", "boss"].includes(String(level.kind))) throw new Error(`${levelPath}.kind must be runner, quiz, or builder.`);
       if (level.version !== undefined) assertVersion(level.version, `${levelPath}.version`);
     });
   });
@@ -59,8 +61,9 @@ function assertLevelIndex(value: unknown, path: string): asserts value is LevelI
 type LevelDefinitionYaml = {
   levelId: string;
   learningObjectives: string[];
-  kind?: CampaignLevel["kind"];
-  boss?: CampaignLevel["boss"];
+  kind?: LegacyLevelKind;
+  builder?: CampaignLevel["builder"];
+  boss?: CampaignLevel["builder"];
   quiz?: CampaignLevel["quiz"];
   options?: Partial<CampaignLevel["options"]>;
   scoring: CampaignLevel["scoring"];
@@ -89,7 +92,7 @@ export type LoadedCampaign = { levels: CampaignLevelSummary[]; gameObjectsConfig
 
 export async function loadCampaign(locale = DEFAULT_LOCALE, options: { includeHidden?: boolean; directLevelId?: string; directWorldId?: string } = {}): Promise<LoadedCampaign> {
   const indexPath = `${LEVELS_BASE}/levels.${encodeURIComponent(locale)}.json`;
-  const index: unknown = JSON.parse(await readText(indexPath));
+  const index: unknown = JSON.parse(await readText(indexPath, LEVEL_INDEX_VERSION));
   try {
     assertLevelIndex(index, indexPath);
   } catch (error) {
@@ -101,8 +104,8 @@ export async function loadCampaign(locale = DEFAULT_LOCALE, options: { includeHi
   const levels = index.worlds.flatMap((world) => world.levels
     .filter((level) => options.includeHidden
       || (!world.hidden && !level.hidden)
-      || (level.id === options.directLevelId && (!options.directWorldId || world.id === options.directWorldId)))
-    .map((level): CampaignLevelSummary => ({ levelId: level.id, title: level.name, shortDescription: level.shortDescription, kind: level.kind, contentVersion: level.version ?? index.version, worldId: world.id, worldName: world.name, hidden: !!world.hidden || !!level.hidden })));
+      || (level.id === options.directLevelId && (!options.directWorldId || world.id === options.directWorldId || isLegacyLevelWorld(options.directWorldId, world.id))))
+    .map((level): CampaignLevelSummary => ({ levelId: level.id, title: level.name, shortDescription: level.shortDescription, kind: normalizeLevelKind(level.kind), contentVersion: level.version ?? index.version, worldId: world.id, worldName: world.name, hidden: !!world.hidden || !!level.hidden })));
   const gameObjectsConfigText = await gameObjectsConfigPromise;
   const gameObjectsConfig = parse(gameObjectsConfigText) as GameObjectsConfig;
   return { levels, gameObjectsConfig, worlds };
@@ -146,7 +149,7 @@ export async function loadLevel(entry: CampaignLevelSummary, locale = DEFAULT_LO
     definition.source?.solutionCss === "index.css" ? initialCssPromise : readSource(sourceFile(definition.source?.solutionCss ?? "solution.css", "css")),
     definition.source?.systemCss ? readText(sourceFile(definition.source.systemCss, "css"), version) : Promise.resolve(""),
   ]);
-  const kind = definition.kind ?? "runner";
+  const kind = normalizeLevelKind(definition.kind) ?? "runner";
   const initial: LevelCodeVersion = {
     html: kind === "runner" ? sourceHtml(initialPage, `${base}/index.html`) : initialPage,
     css: initialCss,
@@ -163,12 +166,12 @@ export async function loadLevel(entry: CampaignLevelSummary, locale = DEFAULT_LO
     worldName: entry.worldName,
     hidden: entry.hidden,
     kind,
-    boss: definition.boss,
+    builder: definition.builder ?? definition.boss,
     quiz: definition.quiz,
     title: entry.title,
     shortDescription: entry.shortDescription,
     slideFormat: "markdown",
-    objectiveHtml: objectiveMarkdown,
+    objectiveHtml: normalizeBuilderObjective(objectiveMarkdown, definition.kind),
     tutorialHtml: tutorialMarkdown,
     source: {
       solutionHtml: definition.source?.solutionHtml ?? "solution.html",

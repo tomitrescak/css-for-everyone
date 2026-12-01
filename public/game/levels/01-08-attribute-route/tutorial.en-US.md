@@ -80,7 +80,7 @@ Neither. The value must match as a whole and, for this `data-*` attribute, capit
 
 The starter's selector matches no route block. In the preview, watch the runner fall at the first unsupported bridge. This is how Gem Runner represents a missing solid top border.
 
-<iframe src="/gem-runner/en-US/selectors/01-08-attribute-route/embed/?speed=1&amp;delay=2500&amp;version=initial" title="Starter route: runner falls at an unsupported bridge" width="520" height="250" loading="lazy"></iframe>
+<iframe src="/gem-runner/en-US/advanced-selectors/01-08-attribute-route/embed/?speed=1&amp;delay=2500&amp;version=initial" title="Starter route: runner falls at an unsupported bridge" width="520" height="250" loading="lazy"></iframe>
 
 ---
 
@@ -88,7 +88,7 @@ The starter's selector matches no route block. In the preview, watch the runner 
 
 The solution preview shows the two bridges with gold solid tops. The scenery stays dark, and the striped panels above the route do not change.
 
-<iframe src="/gem-runner/en-US/selectors/01-08-attribute-route/embed/?speed=1&amp;delay=2500&amp;version=solution" title="Solution route: gold bridges and unchanged striped decoys" width="520" height="250" loading="lazy"></iframe>
+<iframe src="/gem-runner/en-US/advanced-selectors/01-08-attribute-route/embed/?speed=1&amp;delay=2500&amp;version=solution" title="Solution route: gold bridges and unchanged striped decoys" width="520" height="250" loading="lazy"></iframe>
 
 ---
 

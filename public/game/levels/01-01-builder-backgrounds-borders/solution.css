@@ -1,27 +1,16 @@
-.level {
-  padding: 12px;
-}
-
-.card {
-  width: 320px;
-  height: 100px;
-  margin-bottom: 12px;
-  padding: 16px;
-}
-
 .card-sun {
-  background: gold;
-  border: 3px solid black;
+  background: darkorange;
+  border: 12px solid black;
 }
 
 .card-mint {
-  background-color: #d5f2e5;
-  border-width: 4px;
+  background-color: #52b273;
+  border-width: 16px;
   border-style: dashed;
-  border-color: #3157a4;
+  border-color: #173d78;
 }
 
 .card-sky {
-  background: lightblue;
-  border-bottom: 6px solid navy;
+  background: cornflowerblue;
+  border-bottom: 20px solid navy;
 }

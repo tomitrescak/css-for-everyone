@@ -648,7 +648,7 @@ Six `li` elements are odd: two per list. Three are last children, one per list.
 
 This live preview loads the actual starter. The runner moves from the start toward the first gap; no CSS has made that gap solid yet.
 
-<iframe src="/gem-runner/en-US/selectors/01-06-position-and-language/embed/?speed=1&amp;delay=1000&amp;version=initial" title="Unfinished starter: observe the runner fall at the first gap before reaching the gems" width="520" height="200" loading="lazy"></iframe>
+<iframe src="/gem-runner/en-US/advanced-selectors/01-06-position-and-language/embed/?speed=1&amp;delay=1000&amp;version=initial" title="Unfinished starter: observe the runner fall at the first gap before reaching the gems" width="520" height="200" loading="lazy"></iframe>
 
 <div class="qa question">
 

@@ -64,6 +64,10 @@ public/game/levels/<levelId>/
 ## Reveal.js Markdown and live previews
 
 - Use native Reveal.js Markdown through the installed `@revealjs/react` integration, not a custom Markdown parser. Use headings, lists, fenced code, inline code, and `---` on a separate line between horizontal slides. Keep one teaching job per slide.
+- The app's Markdown attributes plugin supports trailing attributes on headings, paragraphs and list items, for example `- First point {.fragment .fade-up data-fragment-index="0"}`. Unqualified attributes apply to the element itself; a tag prefix such as `code:data-id="example"` targets matching descendants. On a fence, use e.g. `` ```css [1|2|3] {data-id="code1" code:data-fragment-index="2"} ``: `<pre>` receives the ID and `<code>` the highlight index. Braces in code remain literal. Existing `<!-- .element ... -->` syntax is also supported. See [Gem Runner specification](../../games/gem-runner.md) for details.
+- Fence attributes can also go on their own line after the closing fence, e.g. `{.fragment code:data-fragment-index="0"}`. Both positions work together; later values override earlier ones while classes accumulate.
+- Use `wrap:` for a surrounding span with its own fragment attributes, e.g. `Text {.fragment data-fragment-index="0" wrap:.fragment .fade-out data-fragment-index="1"}`. Unqualified attributes before `wrap:` apply to the element; those after it apply to the wrapper. Explicit descendant prefixes still target the original element's descendants.
+- Consecutive attribute lines can target the same element, including after a code fence. Each `{...}` group starts with the original element as its target; repeat `wrap:` to target its wrapper. Later values override earlier ones, and classes accumulate.
 - Useful references: [Reveal Markdown](https://revealjs.com/markdown/), [fragments](https://revealjs.com/fragments/), and [code highlighting](https://revealjs.com/code/). Inspect the installed `node_modules/@revealjs/react/dist/index.mjs` as well as `app/presentation-preview.tsx`; documented syntax is not proof that this app enables the corresponding plugin.
 - The current deck is embedded at a logical 640 by 360 pixels, with `center: false`, fade transitions, and keyboard navigation only while focused. Keep slides short. Global iframe styling uses a 250px-high preview, so place substantial code or explanation on a separate slide and verify that preview slides fit.
 - Be knowledgeable about fragments and their ordering, slide/element attributes, vertical stacks, notes, transitions, auto-animation, code highlighting and line steps, media, embedded decks, controls, keyboard focus, and accessibility. Verify features against current Reveal.js documentation and the installed renderer before using them. Plugin features are not automatically enabled. Do not promise notes, highlighting, vertical navigation, or fragment synchronization without verifying runtime support.
@@ -84,8 +88,7 @@ Which change creates a safe landing?
 ```
 
 - Replace locale, world, and level ID with the registered values. The embed route currently defaults to `speed=1`, `delay=2500` milliseconds, and `version=initial`; speed is bounded to 0.1-5 and delay to 0-60000. Use `&amp;` between query parameters in raw HTML. Only same-origin `/gem-runner/<locale>/<world>/<level>/embed/` frames survive the slide sanitizer; it adds sandbox, lazy-loading, and referrer-policy attributes and removes scripts, styles, event handlers, and `srcdoc`.
-- The current `PresentationPreview` does not register the Reveal highlight plugin, and the installed React Deck defaults to no plugins. Use ordinary language-tagged fences and core fragments unless that changes. Do not add a renderer feature just to support a lesson without approval.
-- When the highlight plugin is actually registered, use fenced code with a language and bracketed line ranges for step-through examples. Pipe-separated ranges define successive highlight steps; commas select separate lines in one step. For example, this Reveal Markdown walks through an import, state setup, rendering, and finally the full example:
+- `PresentationPreview` registers the Reveal highlight plugin. Use fenced code with a language and bracketed line ranges for step-through examples. Pipe-separated ranges define successive highlight steps; commas select separate lines in one step. Do not add a renderer feature just to support a lesson without approval. For example, this Reveal Markdown walks through an import, state setup, rendering, and finally the full example:
 
 ````md
 # React: Managing State
@@ -127,23 +130,19 @@ function Counter() {
 - Line numbers refer to the displayed code, starting at one. Verify each range exists and teaches a meaningful step. The Reveal highlight plugin must be registered for interactive line highlighting; the Markdown renderer recognizing this syntax alone does not enable that plugin.
 - The iframe is a runtime world preview, not automatically a CSS editor or fragment-synchronized player. Inspect current support before proposing an editable embedded preview. Do not use legacy `<player>` or `data-control="player"` markup unless the current renderer actually implements it.
 - Include at least one meaningful preview and learner prediction/check in the tutorial. Ensure a live iframe has a valid registered route; sample-only routes are not active until registered. Supply a textual description of what to observe.
-- Write every prediction, check or question as a **question/answer block**, styled by `.qa` in `public/game/presentation-preview.css`. The icon and the bold "Question:" / "Answer:" label come from `::before`/`::after`, so write only the text, as Markdown, with blank lines around it. The answer is a fragment, so it appears on the next step; give it the same `data-fragment-index` as any demo it explains:
+- Write every prediction, check or question as a **question/answer block**, styled by `.qa` in `public/game/presentation-preview.css`. The icon and the bold "Question:" / "Answer:" label come from `::before`/`::after`, so write only the text. Place blockquote attributes on the next line, with a blank line between blocks. The answer is a fragment, so it appears on the next step; give it the same `data-fragment-index` as any demo it explains:
 
 ```md
-<div class="qa question">
+> Which button matches `.save-button`?
+{ .qa question }
 
-Which button matches `.save-button`?
-
-</div>
-
-<div class="qa answer fragment fade-down">
-
-**Both.** A class selector matches every element whose class list contains that name.
-
-</div>
+> **Both.** A class selector matches every element whose class list contains that name.
+{ .qa .answer .fragment .fade-down }
 ```
 
 Do not hand-build icons, labels or `info-block` callouts for questions, and do not use inline "**Predict:**" lines.
+
+- For informational notes or cautions, use a Markdown blockquote followed by `{.info}` or `{.warning}`; the theme supplies the icon and the warning label. Keep questions and answers in `.qa` blocks.
 
 ## Verification and handover
 

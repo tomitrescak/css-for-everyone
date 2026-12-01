@@ -67,7 +67,7 @@
                   "minLength": 1
                 },
                 "kind": {
-                  "enum": ["runner", "quiz", "boss"],
+                  "enum": ["runner", "quiz", "builder", "boss"],
                   "description": "Level type for campaign navigation; omitted for runner levels."
                 },
                 "hidden": {

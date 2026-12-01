@@ -42,6 +42,42 @@ export function boxesOverlap(a: Rect, b: Rect) {
 	);
 }
 
+const SPIKE_EDGE_INSET = 5;
+// Nearly lowered spikes are only a sliver and no longer hurt.
+const SPIKE_MIN_VISIBLE_HEIGHT = 6;
+
+export function spikeBoxesOverlap(player: Rect, spike: Rect) {
+	const hitbox = {
+		...spike,
+		left: spike.left + SPIKE_EDGE_INSET,
+		right: spike.right - SPIKE_EDGE_INSET,
+	};
+	return hitbox.right > hitbox.left && boxesOverlap(player, hitbox);
+}
+
+export function remainingLivesAfterHazard(
+	lives: number,
+	damage: number,
+	lethal: boolean,
+) {
+	return Math.max(0, lives - (lethal ? Math.max(lives, damage) : damage));
+}
+
+export function pickupBoxesOverlap(player: Rect, object: GameObject) {
+	const art = object.element.querySelector<HTMLElement>(
+		":scope > .tile-art .pickup",
+	);
+	if (!art) return boxesOverlap(player, object);
+	const elementRect = object.element.getBoundingClientRect();
+	const artRect = art.getBoundingClientRect();
+	return boxesOverlap(player, {
+		left: object.left + artRect.left - elementRect.left,
+		top: object.top + artRect.top - elementRect.top,
+		right: object.left + artRect.right - elementRect.left,
+		bottom: object.top + artRect.bottom - elementRect.top,
+	});
+}
+
 export function playerReachedTileMidpoint(
 	object: GameObject,
 	playerLeft: number,
@@ -127,14 +163,17 @@ export type TeleportPhysics = {
 	stairHop?: { startOffset: number; elapsed: number };
 };
 
+export function canTeleportTo(destination: GameObject) {
+	return destination.tags.has("ground") && isSolidBorder(destination, "top");
+}
+
 export function teleportPlayerTo(
 	physics: TeleportPhysics,
 	destination: GameObject,
 	playerWidth: number,
 	playerHeight: number,
 ) {
-	if (!destination.tags.has("ground") || !isSolidBorder(destination, "top"))
-		return false;
+	if (!canTeleportTo(destination)) return false;
 	const destinationWidth = destination.right - destination.left;
 	physics.x =
 		destination.left + Math.max(0, (destinationWidth - playerWidth) / 2);
@@ -360,6 +399,46 @@ function parseParameter(
 	return value;
 }
 
+// Admin preview marks blocks with admin* classes; they are not part of the learner's markup.
+function gameObjectLabel(element: HTMLElement) {
+	if (element.id) return `#${element.id}`;
+	const classes = Array.from(element.classList).filter(
+		(className) => !/^admin[A-Z]/.test(className),
+	);
+	return [element.tagName.toLowerCase(), ...classes].join(".");
+}
+
+// Visible part of the host's ::before spikes, in viewport coordinates. Null when
+// the spikes are fully lowered or absent.
+function spikePseudoRect(host: HTMLElement, hostRect: DOMRect): Rect | null {
+	const view = host.ownerDocument.defaultView;
+	const pseudo = view?.getComputedStyle(host, "::before");
+	const hostStyle = view?.getComputedStyle(host);
+	if (
+		!view ||
+		!pseudo ||
+		!hostStyle ||
+		pseudo.content === "none" ||
+		pseudo.display === "none" ||
+		pseudo.visibility === "hidden"
+	)
+		return null;
+	const px = (value: string) => Number.parseFloat(value) || 0;
+	const width = px(pseudo.width);
+	const height = px(pseudo.height);
+	const left = hostRect.left + px(hostStyle.borderLeftWidth) + px(pseudo.left);
+	const baseTop = hostRect.top + px(hostStyle.borderTopWidth) + px(pseudo.top);
+	const offset =
+		pseudo.transform === "none"
+			? 0
+			: new view.DOMMatrixReadOnly(pseudo.transform).m42;
+	const top = baseTop + offset;
+	// Lowered spikes sink into the block, so only the part above its base counts.
+	const bottom = Math.min(baseTop + height + offset, baseTop + height);
+	if (width <= 0 || bottom - top < SPIKE_MIN_VISIBLE_HEIGHT) return null;
+	return { left, top, right: left + width, bottom };
+}
+
 export function readGameObjects(
 	root: HTMLElement,
 	config?: GameObjectsConfig,
@@ -374,11 +453,21 @@ export function readGameObjects(
 		const isPortalGround = element.matches(PORTAL_GROUND_SELECTOR);
 		const tags = new Set(element.classList);
 		if (isPortalGround) tags.add("portal");
-		const rect = element.getBoundingClientRect();
-		if (rect.width <= 0 || rect.height <= 0) return [];
+		const elementRect = element.getBoundingClientRect();
+		if (elementRect.width <= 0 || elementRect.height <= 0) return [];
+		const spikeHost =
+			element.matches(".spike-hitbox") && element.parentElement?.matches(".spikes")
+				? element.parentElement
+				: null;
+		let rect: Rect = elementRect;
+		if (spikeHost) {
+			const spikeRect = spikePseudoRect(spikeHost, spikeHost.getBoundingClientRect());
+			if (!spikeRect) return [];
+			rect = spikeRect;
+		}
 		const computed = view?.getComputedStyle(element);
 		if (!computed) return [];
-		const [p1, p2, p3, p4] = elementQuad(element, rect, computed).map(
+		const [p1, p2, p3, p4] = elementQuad(element, rect as DOMRect, computed).map(
 			(point) => ({ x: point.x - rootRect.left, y: point.y - rootRect.top }),
 		);
 		const parameters: Record<string, GameObjectParameter> = {};
@@ -388,7 +477,7 @@ export function readGameObjects(
 				classDefinition?.parameters ?? {},
 			)) {
 				const attribute = definition.dataAttribute ?? toDataAttribute(name);
-				const attributeValue = element.getAttribute(attribute);
+				const attributeValue = (spikeHost ?? element).getAttribute(attribute);
 				const preset = Object.entries(definition.presets ?? {}).find(
 					([presetClass]) => element.classList.contains(presetClass),
 				);
@@ -403,9 +492,7 @@ export function readGameObjects(
 			{
 				element,
 				id: element.id || `gameobject-${index}`,
-				label: element.id
-					? `#${element.id}`
-					: `${element.tagName.toLowerCase()}.${Array.from(element.classList).join(".")}`,
+				label: gameObjectLabel(spikeHost ?? element),
 				tags,
 				left: rect.left - rootRect.left,
 				top: rect.top - rootRect.top,

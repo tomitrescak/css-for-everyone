@@ -53,3 +53,9 @@ test("self-closing endpoint blocks do not swallow neighboring ground", () => {
     '<div class="tile h"><div id="start" class="block ground"></div></div>'
     + '<div class="tile"><div class="block ground" id="portal"></div><div class="block ground"></div></div>');
 });
+
+test("self-closing gem elements do not swallow their neighbors", () => {
+  const source = '<div class="gem" /><div class="gem block ground xl" /><div class="block"></div>';
+  assert.equal(normalizeSelfClosingTileShorthand(source),
+    '<div class="gem"></div><div class="gem block ground xl"></div><div class="block"></div>');
+});

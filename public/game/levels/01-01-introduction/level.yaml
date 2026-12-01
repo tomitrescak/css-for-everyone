@@ -16,6 +16,7 @@ options:
   gravity: 980
   runSpeed: 180
   maxLives: 2
+  interactive: false
 restrictions:
   forbiddenSelectors: []
   forbiddenProperties: []

@@ -92,6 +92,7 @@ If the only remaining fix needs engine work, such as stuck detection, a conditio
 
 - Update `objective.*.md` (or the hint slides) when a decoy or rule is added, without leaking the solution.
 - Update `tutorial.*.md` only if a statement became false.
+- For Markdown decks, unqualified trailing attributes such as `{.fragment .fade-up data-fragment-index="0"}` control the element itself; tag-prefixed attributes target matching descendants. In `` ```css [1|2|3] {data-id="code1" code:data-fragment-index="2"} ``, the ID applies to `<pre>` and the index to `<code>`. Braces inside code are literal. Existing Reveal element comments also work. Verify changed fragment and highlighting order in the preview; see [Gem Runner specification](../../games/gem-runner.md).
 - Keep `info.*.yaml`, the campaign index entry and budgets consistent.
 - If the level has a `*.test.ts`, make sure it fails on the starter and passes on the solution.
 

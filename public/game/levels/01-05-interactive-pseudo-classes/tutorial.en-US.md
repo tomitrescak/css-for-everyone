@@ -1,135 +1,172 @@
-# Interactive pseudo-classes
+# Interactive states select elements at the right moment
 
-A pseudo-class adds a temporary state to a selector. The element stays the same; the browser updates which CSS rule matches as the user interacts. This lesson focuses on `:hover`, `:focus`, and `:active`. Sources: [MDN: Pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) and [W3Schools: CSS Pseudo-classes](https://www.w3schools.com/css/css_pseudo_classes.asp).
+A pseudo-class adds a temporary state to a selector. The element stays the same; the rule matches while the state is true. This lesson uses `:hover`, `:focus`, and `:active`; the route uses `:hover` and `:focus`.
+
+Reference: [MDN: Pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes).
 
 ---
 
-## Hover: pointer is over the element
+## Hover a container to affect its child
 
-`:hover` matches while the pointer is over an element. It stops matching after the pointer leaves. Touch interfaces do not always provide a dependable hover state.
+`:hover` matches while the pointer is over an element. A space then reaches a descendant, so hovering a card can change something inside it:
+
+```html
+<article class="card">
+  <h2>Field notes</h2>
+  <p class="summary">A short preview of the article.</p>
+</article>
+```
 
 ```css [1|1-3]
-button:hover {
-  background-color: #087c78;
-  color: white;
+.card:hover .summary {
+  display: none;
 }
 ```
 
-<div class="demo-hover"><style>.demo-hover button{background:#d7eee9;color:#163d3b;border:2px solid #087c78;padding:8px 14px}.demo-hover button:hover{background:#087c78;color:white}</style><button type="button">Move the pointer here</button></div>
+---
+
+## Try hovering the card
+
+<style>.demo-card .card{width:230px;padding:12px;background:#d7eee9;border:3px solid #087c78;color:#163d3b}.demo-card .card h2,.demo-card .card .summary{color:#163d3b}.demo-card .summary{margin-bottom:0}.demo-card .card:hover .summary{display:none}</style>
+<div class="demo-card rendered-result"><article class="card"><h2>Field notes</h2><p class="summary">Hover the card to tuck this preview away.</p></article></div>
+
+`display: none` removes the box from layout. By contrast, `visibility: hidden` keeps its layout space, and `opacity: 0` makes it transparent while it still occupies layout space (and may still receive pointer input). These are different web-rendering effects.
 
 <div class="qa question">
 
-What happens to the preview button when the pointer leaves it?
+For `<div class="tile"><span class="caption">Details</span></div>`, what selector hides the caption while the pointer is anywhere over the tile?
 
 </div>
 
 <div class="qa answer fragment fade-down">
 
-The hover rule stops matching, so the button returns to its normal appearance.
+`.tile:hover .caption` — put the hover state on the container, then use a space to select its descendant.
 
 </div>
 
 ---
 
-## Focus: this element is selected for input
+## Focus an input to style a later sibling
 
-`:focus` matches the element that currently receives keyboard or pointer input. Buttons can receive keyboard focus, and focus commonly remains after a click. Keep a visible focus indicator.
+`:focus` matches the element currently receiving keyboard or pointer input. Focus can remain after a click; clicking another control moves focus away. The general sibling combinator `~` reaches a later sibling, and a space can then reach a descendant:
 
-```css [1|1-4]
-button:focus {
-  outline: 3px solid #c33b4b;
-  outline-offset: 2px;
-}
+```html
+<input class="email" type="email">
+<div class="field-note"><span class="hint">Use your work address.</span></div>
 ```
-
-<div class="demo-focus"><style>.demo-focus button{background:#fff;color:#173c55;border:2px solid #176a8a;padding:8px 14px}.demo-focus button:focus{outline:3px solid #c33b4b;outline-offset:2px}</style><button type="button">Click or Tab to focus</button></div>
-
-<div class="qa question">
-
-Does the focus outline disappear just because the mouse button is released?
-
-</div>
-
-<div class="qa answer fragment fade-down">
-
-No. Focus can remain after the press ends. It moves when another element receives focus or focus leaves the document.
-
-</div>
-
----
-
-## Active: the element is being activated
-
-`:active` matches during an activation, commonly while a mouse or touch press is held. It is brief; do not use it as a persistent toggle.
 
 ```css [1|1-3]
-button:active {
-  transform: translateY(2px);
-  background-color: #a7d4ee;
+.email:focus ~ .field-note .hint {
+  color: #087c78;
 }
 ```
 
-<div class="demo-active"><style>.demo-active button{background:#e4f2f8;color:#173c55;border:2px solid #176a8a;padding:8px 14px}.demo-active button:active{transform:translateY(2px);background:#a7d4ee}</style><button type="button">Press and hold</button></div>
+---
+
+## Try focusing the input
+
+<style>.demo-focus input{padding:8px;border:2px solid #176a8a}.demo-focus .field-note{display:inline-block;margin-left:8px;padding:8px;background:#eef5f7}.demo-focus .hint{color:#53636b}.demo-focus .email:focus ~ .field-note .hint{color:#087c78;font-weight:bold}</style>
+<div class="demo-focus rendered-result"><input class="email" type="email" aria-label="Email address" placeholder="Email address"><div class="field-note"><span class="hint">Use your work address.</span></div></div>
 
 <div class="qa question">
 
-Which state can remain after release: `:active` or `:focus`?
+Given `<input class="search">` followed by `<span class="search-note">Ready</span>` in the same parent, write a selector that changes the note only while the input has focus.
 
 </div>
 
 <div class="qa answer fragment fade-down">
 
-`:focus` can remain. `:active` describes the short activation period.
+`.search:focus ~ .search-note` — focus the input, then use `~` to reach its later sibling.
 
 </div>
 
 ---
 
-## Link states and privacy
+## Active lasts only while a control is pressed
 
-`:link` matches an unvisited link with an `href`; `:visited` matches a link in browser history. The common cascade order for these link states is **LVHA**: `:link`, `:visited`, `:hover`, `:active`.
+`:active` matches during activation, commonly while a mouse or touch press is held. It is not a toggle: the state ends when the press ends. A later sibling can respond to the active state of its button:
+
+```html
+<button class="expand">Hold to expand</button>
+<p class="status">More details are available.</p>
+```
+
+```css [1|1-3]
+.expand:active ~ .status {
+  color: #087c78;
+}
+```
+
+---
+
+## Try pressing the button
+
+<style>.demo-active button{padding:8px 14px;background:#e4f2f8;color:#173c55;border:2px solid #176a8a}.demo-active .status{display:inline-block;margin-left:10px;color:#53636b}.demo-active .expand:active ~ .status{color:#087c78;font-weight:bold}</style>
+<div class="demo-active rendered-result"><button class="expand" type="button">Press and hold</button><span class="status">Status changes while pressed</span></div>
+
+<div class="qa question">
+
+For `<button class="save">Save</button><span class="feedback">Saving…</span>`, what selector styles the feedback only during the press?
+
+</div>
+
+<div class="qa answer fragment fade-down">
+
+`.save:active ~ .feedback` — `:active` tracks the press, and `~` reaches the later sibling.
+
+</div>
+
+---
+
+## Link states, briefly
+
+`:link` matches an unvisited link with an `href`; `:visited` matches a link in browser history. The conventional order is LVHA: `:link`, `:visited`, `:hover`, `:active`.
 
 ```css
 a:link { color: #087c78; }
 a:visited { color: #8a4d75; }
-a:hover { background-color: #e7f3b2; }
+a:hover { background: #e7f3b2; }
 a:active { color: #c33b4b; }
 ```
 
-<div class="demo-links"><style>.demo-links a:link{color:#087c78}.demo-links a:visited{color:#8a4d75}.demo-links a:hover{background:#e7f3b2}.demo-links a:active{color:#c33b4b}</style><a href="#link-one">First resource</a> · <a href="#link-two">Second resource</a></div>
-
-Browsers limit which properties `:visited` can affect and restrict exposing that state to script. This protects browsing history. Do not rely on `getComputedStyle()` to determine whether a visitor has followed a link.
+Browsers restrict `:visited` styling to color-related properties and protect the computed values, so a page cannot inspect browsing history.
 
 <div class="qa question">
 
-Does `:link` match an anchor that has no `href`?
+An anchor has no `href` and has not been used as a link. Does `:link` match it?
 
 </div>
 
 <div class="qa answer fragment fade-down">
 
-No. An anchor needs an `href` to be a link, and `:link` matches only an unvisited link.
+No. `:link` matches an unvisited link with an `href`.
 
 </div>
 
 ---
 
-## Apply the states to the runner
+## Apply the patterns to the route
 
-The fixed route places a focusable switch before two trap tiles. The switch and traps are siblings; each spike is inside its trap. Use the already learned sibling and descendant relationships to target the hazards, then choose an interaction state that can stay active long enough for the runner to cross.
-
-<iframe src="/gem-runner/en-US/selectors/01-05-interactive-pseudo-classes/embed/?speed=1&amp;delay=1800&amp;version=solution" title="Solution preview: compare the focused switch and the retracted spikes" width="520" height="250" loading="lazy"></iframe>
-
-The live preview runs the solved route. Observe the switch and spike tiles, then edit the level CSS yourself and replay the initial version to check your rule.
+Two gates and a teleport react to state. A gate is red, so it stops the runner; give it a different colour **only while it is hovered**. The teleport is paired with a pad of the same colour; give it the colour of another pad **only while it has focus**. When the state ends, the original colour returns by itself, because a state rule is only a temporary override.
 
 <div class="qa question">
 
-Which interaction state can remain active while the runner crosses after the pointer moves away?
+Which state keeps matching after you click an element, until you click something else?
 
 </div>
 
 <div class="qa answer fragment fade-down">
 
-`:focus` can remain on the button. `:hover` works while the pointer stays over it, and `:active` is only temporary.
+`:focus`. Hover ends when the pointer leaves; focus lasts until focus moves elsewhere.
 
 </div>
+
+---
+
+## Watch the solution route
+
+This is the actual route with solution CSS loaded. The preview does not automate pointer or keyboard actions; use the mouse as described in the objective. Watch how the state rules open the gates and switch the teleport pair.
+
+<iframe src="/gem-runner/en-US/advanced-selectors/01-05-interactive-pseudo-classes/embed/?speed=1&amp;delay=1800&amp;version=solution" title="Interactive solution route: state rules open gates and switch the teleport" width="520" height="250" loading="lazy"></iframe>
+
+After exploring the solution, replay the initial version and apply the patterns yourself.

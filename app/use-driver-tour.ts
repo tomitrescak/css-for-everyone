@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import type { DriveStep, Driver } from "driver.js";
 
-export type GameTourType = "run" | "quiz" | "boss" | "quiz-source-switch";
+export type GameTourType = "run" | "quiz" | "builder" | "quiz-source-switch";
 
 type FollowUpTour = {
   type: GameTourType;
@@ -17,7 +17,8 @@ const TOUR_STORAGE_PREFIX = "gem-runner-tour-launched:";
 function hasLaunchedTour(type: GameTourType) {
   try {
     return (
-      window.localStorage.getItem(`${TOUR_STORAGE_PREFIX}${type}`) === "true"
+      window.localStorage.getItem(`${TOUR_STORAGE_PREFIX}${type}`) === "true" ||
+      (type === "builder" && window.localStorage.getItem(`${TOUR_STORAGE_PREFIX}boss`) === "true")
     );
   } catch {
     return true;
@@ -37,6 +38,7 @@ export default function useDriverTour(
   steps: DriveStep[],
   enabled = true,
   followUp?: FollowUpTour,
+  lifecycle?: { onStart?: () => void; onEnd?: () => void },
 ) {
   const driverRef = useRef<Driver | null>(null);
   const spotlightRef = useRef<HTMLDivElement | null>(null);
@@ -46,6 +48,8 @@ export default function useDriverTour(
   enabledRef.current = enabled;
   const followUpRef = useRef(followUp);
   followUpRef.current = followUp;
+  const lifecycleRef = useRef(lifecycle);
+  lifecycleRef.current = lifecycle;
   const launchingRef = useRef(false);
   const initialTourPendingRef = useRef(false);
   const mountedRef = useRef(true);
@@ -136,6 +140,7 @@ export default function useDriverTour(
     }
     driverRef.current?.destroy();
     clearSpotlight();
+    if (tourType === type) lifecycleRef.current?.onStart?.();
     recordTourLaunch(tourType);
 
     const spotlight = document.createElement("div");
@@ -155,7 +160,7 @@ export default function useDriverTour(
       duration: 350,
       smoothScroll: true,
       overlayColor: "#050b16",
-      overlayOpacity: 0.72,
+      overlayOpacity: tourType === "builder" ? 0.25 : 0.72,
       stagePadding: 8,
       stageRadius: 9,
       popoverClass: "runner-tour-popover",
@@ -182,6 +187,7 @@ export default function useDriverTour(
       onDestroyed: () => {
         clearSpotlight();
         driverRef.current = null;
+        if (tourType === type) lifecycleRef.current?.onEnd?.();
         window.setTimeout(() => tryFollowUpRef.current(), 0);
       },
     });

@@ -340,14 +340,14 @@ main.level {
   pointer-events: none;
 }
 
-.tile.gem,
+.tile.gem:not([data-runner-gem-overlay]),
 .tile.heart,
 .tile.health,
 .tile.enemy {
   align-items: stretch;
 }
 
-.tile.gem,
+.tile.gem:not([data-runner-gem-overlay]),
 .tile.heart,
 .tile.health {
   position: relative;
@@ -355,9 +355,10 @@ main.level {
   width: 50px;
   height: 60px;
   align-items: center;
+  justify-content: flex-end;
 }
 
-.tile.gem>.tile-art,
+.tile.gem:not([data-runner-gem-overlay])>.tile-art,
 .tile.heart>.tile-art,
 .tile.health>.tile-art,
 .pickup-art {
@@ -369,6 +370,61 @@ main.level {
   height: 40px;
   object-fit: contain;
   image-rendering: pixelated;
+}
+
+:where(.gem:not(.tile, img)) {
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 20px;
+  overflow: visible;
+}
+
+.block.gem {
+  overflow: visible;
+}
+
+.gem[data-runner-gem-overlay] > .tile-art {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  /* Mirror an inherited transparent top border to offset the parent's border. */
+  border-top: inherit;
+  border-top-color: transparent;
+  transform: translateX(-50%) scaleY(-1);
+  pointer-events: none;
+}
+
+.gem.left[data-runner-gem-overlay] > .tile-art {
+  left: 0;
+  transform: scaleY(-1);
+}
+
+.gem.right[data-runner-gem-overlay] > .tile-art {
+  left: auto;
+  right: 0;
+  transform: scaleY(-1);
+}
+
+.tile.gem.left:not([data-runner-gem-overlay]) > .tile-art {
+  align-self: flex-start;
+}
+
+.tile.gem.right:not([data-runner-gem-overlay]) > .tile-art {
+  align-self: flex-end;
+}
+
+.gem[data-runner-gem-overlay] > .tile-art .pickup {
+  display: block;
+  width: 30px;
+  height: 30px;
+  transform: scaleY(-1);
+}
+
+.tile.gem:not([data-runner-gem-overlay])>.tile-art .pickup {
+  display: block;
+  width: 30px;
+  height: 30px;
 }
 
 .heart-icon,

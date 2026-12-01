@@ -1,41 +1,31 @@
-## Your mission
+# Your mission: style the cards
 
-Recreate the three labeled blocks in the reference.
+Welcome to the workshop! Please go through **Tutorial** this time—it introduces the builder and shows you where its tools are.
 
-- Edit **CSS**; the HTML and block sizes are provided.
-- Watch the live preview as you change the CSS.
-- Select **Check design** to compare your work.
+The three blocks are already in the HTML. Use CSS to make each one match the **Reference**. Your HTML is read-only, so all your design choices belong in the CSS rules.
 
 ---
 
-## Match the blocks
+## Match the reference
 
-- **Sun:** gold fill; 3px solid black border.
-- **Mint:** `#d5f2e5` fill; 4px dashed `#3157a4` border.
-- **Sky:** lightblue fill; 6px solid navy bottom border only.
-
-Sun and Mint have borders on all four sides.
+- **Sun:** `darkorange` background; `12px solid black` border on all sides.
+- **Mint:** `#52b273` background; `16px dashed #173d78` border on all sides.
+- **Sky:** `cornflowerblue` background; `20px solid navy` border on the bottom only.
 
 ---
 
-## A helpful hint
+## Compare and improve
 
-<div class="qa question">
+Use the **Reference** to study the target and **Live preview** to see your design. **Split Compare** reveals the two designs together; **Diff Compare** marks differing pixels in red only inside the scored area.
 
-How can a border have a width and color but still be invisible?
-
-</div>
-
-<div class="qa answer fragment fade-down">
-
-Its style may be `none`. Give it a style such as `solid` or `dashed`.
-
-</div>
+When you are ready, choose **Check design** above the code editor. If something differs, use it as a clue: adjust your CSS and try again. Equivalent CSS can create the same appearance.
 
 ---
 
-## Compare and revise
+## Your CSS budget
 
-After checking, use **Highlight Differences** to find mismatches. Equivalent CSS is welcome: `gold` and `#ffd700` describe the same color.
+The whole stylesheet has a budget of **28**.
 
-The CSS budget is **28**. The provided CSS uses **15**; your whole stylesheet counts.
+- Each selector costs **2**; each declaration costs **1**.
+- The three empty starter rules cost **6/28**: three selectors and no declarations.
+- HTML is read-only and has no learner budget here.

@@ -3,12 +3,13 @@
   "worlds": [
     {
       "id": "selectors",
-      "name": "Selectors",
+      "name": "Basic Selectors",
       "levels": [
         {
           "id": "01-01-introduction",
           "name": "Introduction",
-          "shortDescription": "Learn the rules of the game and some basic CSS syntax"
+          "shortDescription": "Learn the rules of the game and some basic CSS syntax",
+          "version": "8"
         },
         {
           "id": "01-01-quiz-introduction",
@@ -21,29 +22,27 @@
           "id": "01-01-builder-backgrounds-borders",
           "name": "Color and Border Builder",
           "shortDescription": "Recreate three blocks using background colors and borders.",
-          "kind": "boss",
-          "version": "4"
-        },
-        {
-          "id": "01-02-class-selector",
-          "name": "Class Selector",
-          "shortDescription": "Add a shared class to make both platforms safe for the runner."
+          "kind": "builder",
+          "version": "9"
         },
         {
           "id": "01-02-simple-selectors",
           "name": "Simple Selectors",
-          "shortDescription": "Collect the gem and reach the portal by using the simple selectors."
+          "shortDescription": "Collect the gem and reach the portal by using the simple selectors.",
+          "version": "5"
         },
         {
           "id": "01-02-quiz-simple-selectors",
           "name": "Simple Selectors Quiz",
           "shortDescription": "Check element, ID and class selectors",
-          "kind": "quiz"
+          "kind": "quiz",
+          "version": "5"
         },
         {
           "id": "01-04-css-combinators",
           "name": "CSS Combinators",
-          "shortDescription": "Use child and sibling relationships to cross three gaps and collect gems."
+          "shortDescription": "Use child and sibling relationships to cross three gaps and collect gems.",
+          "version": "4"
         },
         {
           "id": "01-04-quiz-css-combinators",
@@ -51,11 +50,18 @@
           "shortDescription": "Check the four combinators",
           "kind": "quiz",
           "version": "4"
-        },
+        }
+      ]
+    },
+    {
+      "id": "advanced-selectors",
+      "name": "Advanced Selectors",
+      "levels": [
         {
           "id": "01-05-interactive-pseudo-classes",
           "name": "Interactive Pseudo-Classes",
-          "shortDescription": "Use hover or focus to retract the spikes, then run safely to the portal."
+          "shortDescription": "Open timed gates with :hover and redirect a teleport with :focus",
+          "version": "6"
         },
         {
           "id": "01-05-quiz-interactive-pseudo-classes",
@@ -67,7 +73,7 @@
           "id": "01-06-position-and-language",
           "name": "Position & Language Selectors",
           "shortDescription": "Make every gap in five rows safe with child-position and language selectors",
-          "version": "4"
+          "version": "6"
         },
         {
           "id": "01-06-quiz-position-and-language",
@@ -78,12 +84,14 @@
         {
           "id": "01-07-before-spikes",
           "name": "Before the Spikes",
-          "shortDescription": "Target generated spikes with a pseudo-element and clear the route"
+          "shortDescription": "Target generated spikes with a pseudo-element and clear the route",
+          "version": "5"
         },
         {
           "id": "01-08-attribute-route",
           "name": "Attribute Route",
-          "shortDescription": "Use an exact-value attribute selector to support both bridges and exclude scenery and decoys"
+          "shortDescription": "Use an exact-value attribute selector to support both bridges and exclude scenery and decoys",
+          "version": "5"
         }
       ]
     },

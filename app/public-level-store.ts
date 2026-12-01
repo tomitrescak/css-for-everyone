@@ -1,7 +1,8 @@
 import { access, mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { parse, stringify } from "yaml";
-import { assertLearningObjectives, normalizeLevelOptions, normalizeLevelRestrictions, type CampaignLevel } from "./level-types";
+import { assertLearningObjectives, normalizeBuilderObjective, normalizeLevelKind, normalizeLevelOptions, normalizeLevelRestrictions, type CampaignLevel, type LegacyLevelKind } from "./level-types";
 
 const LEVELS_ROOT = path.join(process.cwd(), "public", "game", "levels");
 const EXAMPLES_ROOT = path.join(process.cwd(), "public", "game", "examples");
@@ -10,7 +11,7 @@ export type PublicLevelIndexEntry = {
   id: string;
   name: string;
   shortDescription: string;
-  kind?: CampaignLevel["kind"];
+  kind?: LegacyLevelKind;
   hidden?: boolean;
   version?: string | number;
 };
@@ -31,8 +32,9 @@ type LevelDefinition = {
   schemaVersion: 1;
   levelId: string;
   learningObjectives: string[];
-  kind?: CampaignLevel["kind"];
-  boss?: CampaignLevel["boss"];
+  kind?: LegacyLevelKind;
+  builder?: CampaignLevel["builder"];
+  boss?: CampaignLevel["builder"];
   quiz?: CampaignLevel["quiz"];
   source: NonNullable<CampaignLevel["source"]>;
   scoring: CampaignLevel["scoring"];
@@ -116,13 +118,13 @@ async function loadIndexedLevel(
     worldId: world.id,
     worldName: world.name,
     hidden: !!world.hidden || !!entry.hidden,
-    kind: definition.kind ?? "runner",
-    boss: definition.boss,
+    kind: normalizeLevelKind(definition.kind) ?? "runner",
+    builder: definition.builder ?? definition.boss,
     quiz: definition.quiz,
     title: entry.name,
     shortDescription: entry.shortDescription,
     slideFormat: "markdown",
-    objectiveHtml,
+    objectiveHtml: normalizeBuilderObjective(objectiveHtml, definition.kind),
     tutorialHtml,
     source,
     ...(systemCss ? { systemCss } : {}),
@@ -148,11 +150,65 @@ export async function readPublicLevels(locale: string): Promise<CampaignLevel[]>
   ));
 }
 
-async function atomicWrite(destination: string, contents: string) {
+async function atomicWrite(destination: string, contents: string | Buffer) {
   await mkdir(path.dirname(destination), { recursive: true });
-  const temporary = `${destination}.${process.pid}.${Date.now()}.tmp`;
+  const temporary = `${destination}.${process.pid}.${randomUUID()}.tmp`;
   await writeFile(temporary, contents, "utf8");
   await rename(temporary, destination);
+}
+
+async function persistBuilderReferences(level: CampaignLevel, directory: string) {
+  if (!level.builder) return level;
+  const assetRoot = level.worldId === "examples" ? "examples" : "levels";
+  const pending = new Map<string, Buffer>();
+  const asset = (value: string, width: number, height: number, kind: "reference" | "mask") => {
+    if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width <= 0 || height <= 0)
+      throw new Error("Builder reference dimensions must be positive integers.");
+    if (typeof value !== "string") throw new Error(`The builder ${kind} must be a PNG capture or a public /game/ asset.`);
+    if (value.startsWith("/game/") && !value.includes("\\") && new URL(value, "http://localhost").pathname.startsWith("/game/")) return value;
+    const match = /^data:image\/png;base64,([A-Za-z0-9+/]+={0,2})$/.exec(value);
+    if (!match) throw new Error(`The builder ${kind} must be a PNG capture or a public /game/ asset.`);
+    const data = Buffer.from(match[1], "base64");
+    if (data.toString("base64") !== match[1] || data.length < 24
+      || !data.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
+      || data.toString("ascii", 12, 16) !== "IHDR"
+      || data.readUInt32BE(16) !== width || data.readUInt32BE(20) !== height) {
+      throw new Error(`The builder ${kind} must be a valid PNG matching ${width} × ${height}.`);
+    }
+    const filename = `${width}x${height}-${kind}.png`;
+    pending.set(path.join(directory, "references", filename), data);
+    return `/game/${assetRoot}/${level.levelId}/references/${filename}`;
+  };
+  const sizes = new Set<string>();
+  const references = level.builder.references.map((reference) => {
+    const size = `${reference.width}x${reference.height}`;
+    if (sizes.has(size)) throw new Error(`Duplicate builder reference viewport ${reference.width} × ${reference.height}.`);
+    sizes.add(size);
+    return {
+      ...reference,
+      image: asset(reference.image, reference.width, reference.height, "reference"),
+      ...(reference.mask !== undefined ? { mask: asset(reference.mask, reference.width, reference.height, "mask") } : {}),
+    };
+  });
+  await Promise.all(Array.from(pending, ([destination, data]) => atomicWrite(destination, data)));
+  return { ...level, builder: { ...level.builder, references } };
+}
+
+function nextContentVersion(version: string | number | undefined) {
+  if (version === undefined) return 1;
+  if (typeof version === "number" || /^\d+$/.test(version)) {
+    const number = Number(version);
+    if (!Number.isSafeInteger(number) || number < 0 || number === Number.MAX_SAFE_INTEGER)
+      throw new Error(`Cannot increment level version ${version}.`);
+    return typeof version === "string" ? String(number + 1) : number + 1;
+  }
+  if (!version) throw new Error("Cannot increment an empty level version.");
+  const match = /^(.*)-(\d+)$/.exec(version);
+  if (!match) return `${version}-1`;
+  const number = Number(match[2]);
+  if (!Number.isSafeInteger(number) || number === Number.MAX_SAFE_INTEGER)
+    throw new Error(`Cannot increment level version ${version}.`);
+  return `${match[1]}-${number + 1}`;
 }
 
 function definitionFor(level: CampaignLevel): LevelDefinition {
@@ -163,7 +219,7 @@ function definitionFor(level: CampaignLevel): LevelDefinition {
     levelId: level.levelId,
     learningObjectives,
     ...(level.kind ? { kind: level.kind } : {}),
-    ...(level.boss ? { boss: level.boss } : {}),
+    ...(level.builder ? { builder: level.builder } : {}),
     ...(level.quiz ? { quiz: level.quiz } : {}),
     source: {
       solutionHtml: level.source?.solutionHtml ?? "solution.html",
@@ -180,8 +236,10 @@ async function writeLevelFiles(locale: string, level: CampaignLevel) {
   const worldId = level.worldId ?? "";
   const directory = levelDirectory(level.levelId, worldId);
   const source = level.source ?? { solutionHtml: "solution.html", solutionCss: "solution.css" };
+  definitionFor(level);
+  const persistedLevel = await persistBuilderReferences(level, directory);
   await Promise.all([
-    atomicWrite(path.join(directory, "level.yaml"), stringify(definitionFor(level))),
+    atomicWrite(path.join(directory, "level.yaml"), stringify(definitionFor(persistedLevel))),
     atomicWrite(path.join(directory, "index.html"), level.initial.html),
     atomicWrite(path.join(directory, "index.css"), level.initial.css),
     atomicWrite(markdownPath(directory, worldId, locale, "objective"), level.objectiveHtml),
@@ -204,6 +262,27 @@ export async function writePublicLevel(locale: string, worldId: string, level: C
   const entry = world?.levels.find((item) => item.id === level.levelId);
   if (!world || !entry) throw new Error(`Level ${level.levelId} is not registered in world ${worldId}.`);
 
+  const otherIndexes: { locale: string; index: PublicLevelIndex; entry: PublicLevelIndexEntry }[] = [];
+  if (level.kind === "builder") {
+    for (const otherLocale of await localesWithIndex()) {
+      if (otherLocale === locale) continue;
+      const otherIndex = await readPublicIndex(otherLocale);
+      const otherEntry = otherIndex.worlds.find((item) => item.id === worldId)?.levels.find((item) => item.id === level.levelId);
+      if (!otherEntry) continue;
+      otherIndexes.push({ locale: otherLocale, index: otherIndex, entry: otherEntry });
+    }
+    const versions = [entry.version ?? index.version, ...otherIndexes.map(({ index: otherIndex, entry: otherEntry }) => otherEntry.version ?? otherIndex.version)];
+    const numericVersions = versions.filter((version): version is string | number =>
+      typeof version === "number" || (typeof version === "string" && /^\d+$/.test(version)));
+    const currentVersion = entry.version ?? index.version;
+    const baseVersion = numericVersions.length && (currentVersion === undefined || typeof currentVersion === "number" || /^\d+$/.test(currentVersion))
+      ? numericVersions.reduce((highest, version) => Number(version) > Number(highest) ? version : highest)
+      : currentVersion;
+    let version = nextContentVersion(baseVersion);
+    while (versions.some((old) => old !== undefined && String(old) === String(version))) version = nextContentVersion(version);
+    entry.version = version;
+    for (const other of otherIndexes) other.entry.version = version;
+  }
   const source = level.source ?? { solutionHtml: "solution.html", solutionCss: "solution.css" };
   const savedLevel = { ...level, source, worldId, worldName: world.name };
   await writeLevelFiles(locale, savedLevel);
@@ -216,6 +295,7 @@ export async function writePublicLevel(locale: string, worldId: string, level: C
     else delete entry.hidden;
   }
   await writePublicIndex(locale, index);
+  await Promise.all(otherIndexes.map(({ locale: otherLocale, index: otherIndex }) => writePublicIndex(otherLocale, otherIndex)));
 }
 
 export async function createPublicLevel(locale: string, worldId: string, level: CampaignLevel) {
@@ -310,7 +390,22 @@ export async function renamePublicLevel(locale: string, worldId: string, oldId: 
       }
       await writePublicIndex(name, index);
     }
-    await writePublicLevel(locale, worldId, level);
+    const assetRoot = worldId === "examples" ? "examples" : "levels";
+    const oldPrefix = `/game/${assetRoot}/${oldId}/`;
+    const newPrefix = `/game/${assetRoot}/${newId}/`;
+    const retarget = (url: string) => url.startsWith(oldPrefix) ? newPrefix + url.slice(oldPrefix.length) : url;
+    const renamedLevel = level.builder ? {
+      ...level,
+      builder: {
+        ...level.builder,
+        references: level.builder.references.map((reference) => ({
+          ...reference,
+          image: retarget(reference.image),
+          ...(reference.mask !== undefined ? { mask: retarget(reference.mask) } : {}),
+        })),
+      },
+    } : level;
+    await writePublicLevel(locale, worldId, renamedLevel);
   } catch (error) {
     await rename(target, source).catch(() => undefined);
     for (const [name, index] of indexes) {

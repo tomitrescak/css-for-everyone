@@ -1,5 +1,5 @@
 import type { CampaignLevel, LevelCodeVersion } from "./level-types";
-import { compileSelectorRule, describeSelectorRule } from "./selector-rules";
+import { compileSelectorRule, describeSelectorRule } from "./selector-rules.ts";
 
 export const BUDGET_COSTS = { htmlElement: 5, htmlParameter: 1, cssSelector: 2, cssParameter: 1 } as const;
 export const DEFAULT_HTML_BUDGET = 30;

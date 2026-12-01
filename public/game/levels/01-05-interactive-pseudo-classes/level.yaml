@@ -1,24 +1,49 @@
 schemaVersion: 1
 levelId: 01-05-interactive-pseudo-classes
 learningObjectives:
-  - Distinguish when :hover, :focus, and :active match an interactive control.
-  - Use :hover and :focus to retract hazards while preserving a visible focus indicator.
-  - Explain one privacy restriction on styling or inspecting :visited links.
+  - Use :hover to change an element only while the pointer is over it.
+  - Use :focus to change an element until focus moves somewhere else.
+  - Explain why a state-driven rule must go back to the original style when the state ends.
 kind: runner
 source:
   solutionHtml: index.html
   solutionCss: solution.css
+  systemCss: system.css
 scoring:
-  parSeconds: 12
-  htmlBudget: 66
-  cssBudget: 28
+  parSeconds: 30
+  htmlBudget: 200
+  cssBudget: 22
 options:
   gravity: 980
   runSpeed: 180
   maxLives: 2
   interactive: true
 restrictions:
-  forbiddenSelectors: []
-  forbiddenProperties: []
+  forbiddenSelectors:
+    - ".spike"
+    - "*"
+    - element
+    - attribute
+    - ":not()"
+  forbiddenProperties:
+    - display
+    - visibility
+    - opacity
+    - animation
+    - animation-delay
+    - animation-duration
+    - animation-name
+    - animation-play-state
+    - transform
+    - translate
+    - scale
+    - rotate
+    - clip-path
+    - position
+    - width
+    - height
+    - margin
+    - overflow
+    - pointer-events
   readonlyHtml: true
   readonlyCss: false

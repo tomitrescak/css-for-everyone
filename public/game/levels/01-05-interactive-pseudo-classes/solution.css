@@ -1,27 +1,25 @@
-.switch {
-  --block-width: 350px;
-  background-color: #147c78;
-  color: #ffffff;
-  font: 700 11px/1 ui-monospace, monospace;
-  cursor: pointer;
-}
-
-.spike {
+.gate {
   background-color: #df3945;
-  border: 3px solid #41151c;
 }
 
-.switch:hover,
-.switch:focus {
-  background-color: #075f5c;
+.gate:hover {
+  background-color: #2ea44f;
 }
 
-.switch:focus {
-  outline: 3px solid #ffe27a;
-  outline-offset: 2px;
+.teleport.tele-high,
+.teleport.pad-far {
+  background-color: #f08a24;
 }
 
-.switch:hover~.trap .spike,
-.switch:focus~.trap .spike {
-  display: none;
+.tele-high:focus {
+  background-color: #8e44ad;
+}
+
+.teleport.pad-first,
+.teleport.tele-low {
+  background-color: #2f7de1;
+}
+
+.teleport.pad-low {
+  background-color: #8e44ad;
 }
